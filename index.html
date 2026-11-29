@@ -627,6 +627,8 @@ const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 // Botão "Baixar para Windows": aparece no site (http/https), não no programa instalado nem no PC local
 const DOWNLOAD_URL = 'https://juanmarcelg.github.io/meudia/MeuDia-Instalador.exe';
 const SHOW_DOWNLOAD = /^https?:$/.test(location.protocol) && !LOCAL;
+const APK_URL = 'https://juanmarcelg.github.io/meudia/MeuDia.apk'; // app Android (gerado no PWABuilder)
+const IS_ANDROID = /android/i.test(navigator.userAgent);
 const toRoute = p => String(p).replace(/^[#/]+/, '').replace(/\//g, '-');
 function nav(p) { p = toRoute(p); if (location.hash === '#' + p) render(); else location.hash = p; }
 function setHashQuiet(p) { try { history.replaceState(null, '', '#' + toRoute(p)); } catch { } }
@@ -693,14 +695,16 @@ function focusFirst() { const el = app.querySelector('[autofocus]'); if (el) el.
 function viewLanding() {
   return `<header class="lp-head">${logo()}
     <nav class="lp-nav"><span>Recursos</span><span>Soluções</span><span>Planos</span><span>Preços</span></nav>
-    <div class="spacer"></div>${SHOW_DOWNLOAD ? `<a class="enter" href="${DOWNLOAD_URL}" target="_blank" rel="noopener">⬇️ Baixar</a>` : ''}<a class="enter" href="#login" data-a="toLogin">Entrar</a><a class="cta" href="#signup" data-a="toSignup">Comece grátis</a></header>
+    <div class="spacer"></div>${SHOW_DOWNLOAD ? `<a class="enter" href="${IS_ANDROID ? APK_URL : DOWNLOAD_URL}" target="_blank" rel="noopener">⬇️ Baixar</a>` : ''}<a class="enter" href="#login" data-a="toLogin">Entrar</a><a class="cta" href="#signup" data-a="toSignup">Comece grátis</a></header>
   <div class="lp-band">Organize sua equipe, suas finanças e seus projetos em quadros visuais — <a href="#signup" data-a="toSignup">crie sua conta grátis</a>.</div>
   <section class="lp-hero"><div>
     <h1>Organize, acompanhe e conclua tudo o que importa.</h1>
     <p>Quadros, listas e cartões para você e sua equipe saírem do caos e entregarem mais — do celular ao computador.</p>
     <form data-f="landing"><input name="email" type="email" placeholder="E-mail" required><button class="btn primary lg">Cadastre-se — é grátis!</button></form>
-    ${SHOW_DOWNLOAD ? `<div class="dl-box"><a class="btn outline lg" href="${DOWNLOAD_URL}" target="_blank" rel="noopener">⬇️ Baixar para Windows</a>
-      <span class="muted sm">Instala o MeuDia no computador, com ícone na Área de Trabalho. Grátis.</span></div>` : ''}
+    ${SHOW_DOWNLOAD ? (() => { const win = `<a class="btn outline lg" href="${DOWNLOAD_URL}" target="_blank" rel="noopener">⬇️ Baixar para Windows</a>`,
+        apk = `<a class="btn outline lg" href="${APK_URL}" rel="noopener">🤖 Baixar para Android</a>`;
+      return `<div class="dl-box"><div style="display:flex;gap:8px;flex-wrap:wrap">${IS_ANDROID ? apk + win : win + apk}</div>
+      <span class="muted sm">Instala o MeuDia no computador ou no celular Android, com ícone próprio. Grátis. No iPhone: Safari → Compartilhar → Adicionar à Tela de Início.</span></div>`; })() : ''}
   </div>
   <div class="phone"><div class="phone-in"><div class="phone-top">Hoje <span style="color:var(--primary);font-size:16px">⋯</span></div>
     <div class="phone-body">
@@ -1355,6 +1359,8 @@ const A = {
       ${ios ? `<p style="margin-bottom:10px"><b>No iPhone / iPad</b> (use o <b>Safari</b>):</p>
         <ol style="padding-left:20px;line-height:1.9"><li>Toque em <b>Compartilhar</b> (o quadrado com a setinha ↑).</li><li>Role e toque em <b>Adicionar à Tela de Início</b>.</li><li>Toque em <b>Adicionar</b>. Pronto: o ícone do MeuDia aparece na tela.</li></ol>`
       : `<p style="margin-bottom:10px"><b>No Android</b> (use o <b>Chrome</b>):</p>
+        <a class="btn primary block" href="${APK_URL}" rel="noopener" style="margin-bottom:10px">🤖 Baixar o app Android (APK)</a>
+        <p class="muted sm" style="margin-bottom:8px">Ou instale pelo próprio Chrome:</p>
         <ol style="padding-left:20px;line-height:1.9"><li>Toque nos <b>três pontinhos ⋮</b> lá em cima.</li><li>Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</li><li>Confirme. O ícone do MeuDia aparece junto com os outros apps.</li></ol>
         <p style="margin:12px 0 6px"><b>No iPhone:</b> abra este site no Safari → Compartilhar ↑ → Adicionar à Tela de Início.</p>
         <p class="muted sm">No computador: no Edge ou Chrome, clique no ícone de instalar na barra de endereço.</p>`}
