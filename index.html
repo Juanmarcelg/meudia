@@ -1029,7 +1029,7 @@ function viewBoards(ws) {
   const starred = bs.filter(b => b.starred);
   return `${u.hideTpl ? '' : `<div class="tpl-banner"><button class="x" data-a="hideTpl" title="Fechar">✕</button>
       <h2>${LOGO.replace('<svg', '<svg style="width:30px;height:30px"')} Templates do MeuDia</h2>
-      <div class="row top"><span class="muted" style="font-size:15px">Comece com um template e deixe o MeuDia montar as listas e cartões para você.</span><div class="spacer"></div><a class="btn outline" href="#templates">Ver todos</a></div>
+      <div class="row top"><span class="muted" style="font-size:15px">Comece com um template e deixe o MeuDia montar as listas para você.</span><div class="spacer"></div><a class="btn outline" href="#templates">Ver todos</a></div>
       <div class="tpl-grid">${TEMPLATES.slice(0, 4).map(t => tplCard(t)).join('')}</div></div>`}
     <section class="panel metas-panel">${metasSection()}</section>
     ${starred.length ? `<div class="sec-title"><span style="font-size:22px">☆</span> Quadros com estrela</div><div class="grid">${starred.map(tile).join('')}</div>` : ''}
@@ -1041,7 +1041,7 @@ function viewBoards(ws) {
 }
 function viewTemplates() {
   const list = TEMPLATES.filter(t => !tplCat || t.cat === tplCat);
-  return `<div class="sec-title">${I.tpl} Templates</div><p class="muted" style="margin:-8px 0 22px;font-size:15px">Escolha um modelo pronto. O MeuDia cria o quadro com as listas e alguns cartões de exemplo.</p>
+  return `<div class="sec-title">${I.tpl} Templates</div><p class="muted" style="margin:-8px 0 22px;font-size:15px">Escolha um modelo pronto. O MeuDia cria o quadro com as listas prontas e vazias, para você colocar as suas tarefas.</p>
     <h3 style="margin-bottom:12px">Categorias em destaque</h3>
     <div class="cats">${TPL_CATS.map(([n, g]) => `<button class="cat ${tplCat === n ? 'on' : ''}" style="background:${g}" data-a="tplCat" data-c="${n}">${n}</button>`).join('')}</div>
     <h3 style="margin-bottom:12px">Templates de quadros${tplCat ? ' — ' + tplCat : ''}</h3>
@@ -1427,7 +1427,7 @@ function createBoard(wsId, title, bg, tplId, image) {
   const t = TEMPLATES.find(x => x.id === tplId);
   const spec = t ? t.lists : [['A fazer', []], ['Fazendo', []], ['Concluído', []]];
   const b = { id: uid(), wsId, title, bg, image: image || null, starred: false, created: Date.now(), viewedAt: Date.now(), labelNames: {},
-    lists: spec.map(([lt, cs]) => ({ id: uid(), title: lt, cards: cs.map(ct => newCard(ct, lt)) })) };
+    lists: spec.map(([lt]) => ({ id: uid(), title: lt, cards: [] })) }; // o modelo cria só as listas, zeradas (sem cartões de exemplo)
   db.boards.push(b); save(); return b;
 }
 
