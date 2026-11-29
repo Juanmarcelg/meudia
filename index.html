@@ -1177,7 +1177,7 @@ function renderCardModal() {
       <h5>Data de entrega</h5><input type="date" id="popDue" class="inp" value="${c.due || ''}" style="margin-bottom:8px">
       <h5>Hora do lembrete <span class="muted">(opcional)</span></h5><input type="time" id="popTime" class="inp" value="${c.dueTime || ''}" style="margin-bottom:12px">
       <div class="row"><button class="btn primary block" data-a="saveDue">Salvar</button><button class="btn block" data-a="removeDue">Remover</button></div>
-      ${c.due ? `<a class="btn block gcal" style="margin:8px 0 0" href="${esc(gcalUrl(b, f.l, c))}" target="_blank" rel="noopener" data-a="gcalLog">${GCAL_ICON} Adicionar ao Google Agenda</a>
+      ${c.due ? `${gcalBtn(b, f.l, c, "block")}
         <a class="btn block wa" style="margin:8px 0 0" href="${esc(waUrl(cardWaText(b, f.l, c)))}" target="_blank" rel="noopener" data-a="waLog">${WA_ICON} Lembrete no WhatsApp</a>`
         : '<p class="muted sm" style="margin-top:8px">Depois de salvar a data, aparecem os botões do Google Agenda e do WhatsApp.</p>'}</div>`;
   if (cmPop === 'members') pop = `<div class="pop" style="top:118px"><button class="x" data-a="closePop">✕</button><h4>Membros</h4>
@@ -1210,7 +1210,7 @@ function renderCardModal() {
         ${mem.length ? `<div><h4>Membros</h4><div class="row" style="gap:4px">${mem.map(u => avatar(u)).join('')}<button class="btn sm" style="border-radius:50%;width:32px;height:32px;padding:0" data-a="pop" data-p="members">+</button></div></div>` : ''}
         ${c.labels.length ? `<div><h4>Etiquetas</h4>${c.labels.map(x => `<span class="lchip" style="background:${x}">${esc(b.labelNames[x] || '')}</span>`).join('')}<button class="btn sm" data-a="pop" data-p="labels">+</button></div>` : ''}
         ${c.due ? `<div><h4>Data de entrega</h4><span class="duechip"><input type="checkbox" data-a="toggleDone" ${c.done ? 'checked' : ''} title="Concluído">${dueLabel(c)} ${c.done ? '<span class="badge-due ok">Concluído</span>' : (dueEnd(c) < new Date() ? '<span class="badge-due late">Em atraso</span>' : '')}</span>
-          <a class="btn sm gcal" href="${esc(gcalUrl(b, f.l, c))}" target="_blank" rel="noopener" data-a="gcalLog">${GCAL_ICON} Google Agenda</a>
+          ${gcalBtn(b, f.l, c, "sm")}
           <a class="btn sm wa" href="${esc(waUrl(cardWaText(b, f.l, c)))}" target="_blank" rel="noopener" data-a="waLog">${WA_ICON} WhatsApp</a>
           <a class="btn sm" href="${esc(smsUrl(cardWaText(b, f.l, c)))}" data-a="smsLog">✉ SMS</a>
           ${GTASKS() ? `<button class="btn sm" data-a="gtask" data-c="${c.id}">✅ Google Tarefas</button>` : ''}</div>` : ''}
@@ -1247,6 +1247,12 @@ function renderCardModal() {
   const ti = document.getElementById('cmTitle'); if (ti) { ti.style.height = 'auto'; ti.style.height = ti.scrollHeight + 'px'; }
   if (keep && document.getElementById(keep) && keep !== 'cmTitle') document.getElementById(keep).focus();
   if (descEdit && keep !== 'cmDesc') { const d = document.getElementById('cmDesc'); if (d) d.focus(); }
+}
+// Botão da Google Agenda: no site (com Google) salva de verdade pela API; nos outros, abre o link pronto
+function gcalBtn(b, l, c, size) {
+  const cls = "btn gcal" + (size === "block" ? " block" : size ? " " + size : ""), st = size === "block" ? " style=\"margin:8px 0 0\"" : "";
+  if (GTASKS()) return `<button class="${cls}"${st} data-a="gcalApi" data-c="${c.id}">${GCAL_ICON} ${c.gcalId ? "Atualizar na Google Agenda ✓" : "Salvar na Google Agenda"}</button>`;
+  return `<a class="${cls}"${st} href="${esc(gcalUrl(b, l, c))}" target="_blank" rel="noopener" data-a="gcalLog">${GCAL_ICON} ${size === "block" ? "Adicionar ao Google Agenda" : "Google Agenda"}</a>`;
 }
 // Link "Adicionar ao Google Agenda": evento de dia inteiro na data de entrega (sem API, sem permissões extras)
 function gcalUrl(b, l, c) {
@@ -1339,6 +1345,7 @@ const A = {
   userMenu: t => { const u = me(); anchorMenu(t, `<h4>Conta</h4><div class="who">${avatar(u, 'lg')}<div><b>${esc(u.name)}</b><div class="muted sm">${SYNC ? '☁️ Sincronizado com sua conta do claude.ai' : esc(u.email)}</div></div></div>
     <a class="item" href="#home">Início</a><a class="item" href="#boards">Meus quadros</a><button class="item" data-a="newWs">Criar Área de Trabalho</button>
     <button class="item" data-a="waSetup">📱 Meu WhatsApp<small>${u.whats ? 'Lembretes vão para +' + esc(u.whats) : 'Salve seu número para os lembretes'}</small></button>
+    ${GTASKS() ? `<button class="item" data-a="gcalSync">📅 ${extra().gcalOn ? "Google Agenda conectada ✓" : "Conectar Google Agenda"}<small>${extra().gcalOn ? "Clique para enviar de novo os cartões com data" : "Seus cartões com data viram eventos com lembrete"}</small></button>` : ""}
     ${GH && !STANDALONE ? '<button class="item" data-a="installApp">📲 Instalar no celular / PC<small>Android, iPhone e computador</small></button>' : ''}
     <button class="item" data-a="cycleTheme">🌓 Tema: ${THEME_NAMES[u.theme || 'auto']}<small>Clique para trocar (Automático → Claro → Escuro)</small></button>
     ${SYNC ? '' : '<button class="item" data-a="profile">Perfil e visibilidade</button>'}<button class="item" data-a="exportData">Fazer backup dos dados</button><button class="item" data-a="importData">Restaurar backup</button>
@@ -1433,10 +1440,11 @@ const A = {
   quickDone: (t, e) => { e.stopPropagation(); const b = currentBoard(); const f = findCard(b, t.dataset.card); f.c.done = !f.c.done; log(f.c, f.c.done ? 'marcou este cartão como concluído' : 'marcou este cartão como não concluído'); save(); render(); },
   pop: t => { cmPop = cmPop === t.dataset.p ? null : t.dataset.p; renderCardModal(); },
   closePop: () => { cmPop = null; renderCardModal(); },
-  toggleDone: () => { const { c } = ctxCard(); c.done = !c.done; log(c, c.done ? 'marcou este cartão como concluído' : 'marcou este cartão como não concluído'); cardChanged(); },
+  toggleDone: () => { const { c } = ctxCard(); c.done = !c.done; log(c, c.done ? 'marcou este cartão como concluído' : 'marcou este cartão como não concluído'); cardChanged(); autoGCal(c); },
   toggleLabel: t => { const { c } = ctxCard(); const i = c.labels.indexOf(t.dataset.c); i > -1 ? c.labels.splice(i, 1) : c.labels.push(t.dataset.c); cardChanged(); },
   saveDue: () => { const { c } = ctxCard(); const v = document.getElementById('popDue').value; if (!v) { toast('Escolha a data primeiro.'); return; }
-    c.due = v; c.dueTime = document.getElementById('popTime').value || ''; log(c, `definiu a data de entrega para ${dueLabel(c)}`); cmPop = 'dates'; cardChanged(); toast('Data salva. Agora você pode mandar para o Google Agenda ou WhatsApp.'); },
+    c.due = v; c.dueTime = document.getElementById('popTime').value || ''; log(c, `definiu a data de entrega para ${dueLabel(c)}`); cmPop = 'dates'; cardChanged();
+    if (c.gcalId && autoGCal(c)) toast('Data salva e atualizada na Google Agenda.'); else toast('Data salva. Agora você pode mandar para o Google Agenda ou WhatsApp.'); },
   removeDue: () => { const { c } = ctxCard(); c.due = ''; c.dueTime = ''; log(c, 'removeu a data de entrega'); cmPop = null; cardChanged(); },
   waLog: () => { const { c } = ctxCard(); log(c, 'enviou um lembrete deste cartão pelo WhatsApp'); save(); setTimeout(() => { render(); renderCardModal(); }, 0); },
   waSetup: () => { closeModal(); const u = me(); openModal(`<div class="modal"><button class="x close" data-a="closeModal">✕</button><h2>${WA_ICON} Seu WhatsApp</h2>
@@ -1783,7 +1791,7 @@ function viewHoje() {
       <button class="btn primary block lg" data-a="hojeStep" data-c="${c.id}">✔ Concluir esta etapa</button>
       <div class="focus-acts">
         <a class="btn" href="#b-${cur.b.id}-c-${c.id}">✎ Abrir cartão</a>
-        ${c.due ? `<a class="btn gcal" href="${esc(gcalUrl(cur.b, cur.l, c))}" target="_blank" rel="noopener">${GCAL_ICON} Google Agenda</a>` : ''}
+        ${c.due ? gcalBtn(cur.b, cur.l, c, "") : ''}
         <a class="btn wa" href="${esc(waUrl(wt))}" target="_blank" rel="noopener">${WA_ICON} WhatsApp</a>
         <a class="btn" href="${esc(mailUrl(cur.b, cur.l, c))}">✉️ E-mail</a>
         <a class="btn" href="${esc(smsUrl(wt))}">✉ SMS</a>
@@ -1891,17 +1899,69 @@ function viewLocais() {
 }
 
 /* ---------- Google Tarefas (só no site do GitHub, com login do Google) ---------- */
-let gTok = null;
-function tasksToken() {
+const gToks = {}; // uma permissão por serviço (Tarefas, Agenda), válida enquanto a página está aberta
+function googleToken(scope) {
   return new Promise((res, rej) => {
-    if (gTok && gTok.exp > Date.now()) return res(gTok.t);
+    const k = gToks[scope]; if (k && k.exp > Date.now()) return res(k.t);
     if (!(window.google && google.accounts && google.accounts.oauth2)) return rej(new Error('o Google ainda está carregando, tente de novo'));
     google.accounts.oauth2.initTokenClient({
-      client_id: window.REA_GOOGLE_CLIENT_ID, scope: 'https://www.googleapis.com/auth/tasks',
-      callback: r => { if (r.error) return rej(new Error(r.error)); gTok = { t: r.access_token, exp: Date.now() + ((r.expires_in || 3600) - 60) * 1000 }; res(gTok.t); },
+      client_id: window.REA_GOOGLE_CLIENT_ID, scope, login_hint: (me() && me().email) || undefined,
+      callback: r => { if (r.error) return rej(new Error(r.error)); gToks[scope] = { t: r.access_token, exp: Date.now() + ((r.expires_in || 3600) - 60) * 1000 }; res(r.access_token); },
       error_callback: e => rej(new Error(e && e.type === 'popup_closed' ? 'janela fechada' : 'acesso não permitido')),
     }).requestAccessToken();
   });
+}
+const tasksToken = () => googleToken('https://www.googleapis.com/auth/tasks');
+const CAL_SCOPE = 'https://www.googleapis.com/auth/calendar.events';
+
+/* ---------- Google Agenda conectada (cria e atualiza eventos de verdade, com lembrete no celular) ---------- */
+function gcalEvent(x) {
+  const c = x.c, tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { return 'America/Sao_Paulo'; } })();
+  const ev = {
+    summary: (c.done ? '✅ ' : '🔔 ') + c.title,
+    description: [c.desc, c.checklist.length ? 'Checklist:\n' + c.checklist.map(i => (i.done ? '☑ ' : '☐ ') + i.text).join('\n') : '', `Quadro: ${x.b.title} · Lista: ${x.l.title}`, 'Criado pelo MeuDia: https://juanmarcelg.github.io/meudia/'].filter(Boolean).join('\n\n'),
+    location: c.place || undefined,
+    reminders: { useDefault: false, overrides: c.dueTime ? [{ method: 'popup', minutes: 30 }, { method: 'popup', minutes: 0 }] : [{ method: 'popup', minutes: 9 * 60 }] }, // dia inteiro: avisa às 15h do dia anterior
+    extendedProperties: { private: { meudia: c.id } },
+  };
+  if (c.dueTime) { const s = new Date(c.due + 'T' + c.dueTime + ':00'), e = new Date(s.getTime() + (Math.max(+c.est || 30, 15)) * 60000); ev.start = { dateTime: s.toISOString(), timeZone: tz }; ev.end = { dateTime: e.toISOString(), timeZone: tz }; }
+  else { const n = new Date(c.due + 'T12:00:00'); n.setDate(n.getDate() + 1); const ymd = n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); ev.start = { date: c.due }; ev.end = { date: ymd }; }
+  return ev;
+}
+// Envia (ou atualiza, se já foi enviado) um cartão com data para a Google Agenda principal
+async function pushGCal(x, tok) {
+  const base = 'https://www.googleapis.com/calendar/v3/calendars/primary/events', H = { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' };
+  const body = JSON.stringify(gcalEvent(x));
+  let r = x.c.gcalId ? await fetch(base + '/' + encodeURIComponent(x.c.gcalId), { method: 'PATCH', headers: H, body }) : null;
+  if (!r || r.status === 404 || r.status === 410) r = await fetch(base, { method: 'POST', headers: H, body }); // apagado lá: cria de novo
+  if (!r.ok) throw new Error(r.status === 403 ? 'a Google Agenda não liberou o acesso' : 'erro ' + r.status);
+  const j = await r.json(); x.c.gcalId = j.id; x.c.gcalAt = Date.now(); return j;
+}
+async function sendToGCal(cid) {
+  const x = findAny(cid); if (!x) return; if (!x.c.due) { toast('Coloque uma data no cartão primeiro (botão Datas).'); return; }
+  try {
+    const tok = await googleToken(CAL_SCOPE); const had = !!x.c.gcalId; await pushGCal(x, tok);
+    extra().gcalOn = true; log(x.c, had ? 'atualizou o evento na Google Agenda' : 'salvou este cartão na Google Agenda'); save();
+    toast(had ? '📅 Evento atualizado na Google Agenda' : '📅 Salvo na Google Agenda, com lembrete no celular'); render(); if (cardCtx) renderCardModal();
+  } catch (e) { toast('Não foi possível salvar na Google Agenda: ' + e.message, 6000); }
+}
+// Se a Agenda já está conectada nesta visita, atualiza o evento sozinho (data, hora, concluído). Devolve true se tentou.
+function autoGCal(c) {
+  const k = gToks[CAL_SCOPE]; if (!c.gcalId || !c.due || !k || k.exp <= Date.now()) return false;
+  const x = findAny(c.id); if (!x) return false;
+  pushGCal(x, k.t).then(save).catch(() => {}); return true;
+}
+// "Conectar Google Agenda": envia todos os cartões com data de hoje em diante
+async function syncAllGCal() {
+  const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+  const L = allCards().filter(x => x.c.due && !x.c.done && new Date(x.c.due + 'T23:59:59') >= hoje);
+  try {
+    const tok = await googleToken(CAL_SCOPE); let n = 0, falhas = 0;
+    extra().gcalOn = true;
+    for (const x of L) { try { await pushGCal(x, tok); n++; } catch { falhas++; } }
+    save(); render();
+    toast(L.length ? `📅 Google Agenda conectada: ${n} cartão(ões) enviados${falhas ? `, ${falhas} com erro` : ''}.` : '📅 Google Agenda conectada! Os cartões com data vão aparecer lá.', 7000);
+  } catch (e) { toast('Não foi possível conectar a Google Agenda: ' + e.message, 6000); }
 }
 async function sendToGTasks(cid) {
   const x = findAny(cid); if (!x) return;
@@ -1956,6 +2016,8 @@ Object.assign(A, {
   placeSave: t => { const ex = extra(), q = (ex.recent || [])[+t.dataset.i]; if (!q) return; ex.places = [...(ex.places || []).filter(x => x !== q), q]; locTab = 's'; save(); render(); toast('Lugar salvo'); },
   placeDel: t => { const ex = extra(); (ex.places || []).splice(+t.dataset.i, 1); save(); render(); },
   gtask: t => sendToGTasks(t.dataset.c || (cardCtx && cardCtx.c)),
+  gcalApi: (t, e) => { e.preventDefault(); sendToGCal(t.dataset.c || (cardCtx && cardCtx.c)); },
+  gcalSync: () => { closeModal(); syncAllGCal(); },
   smsLog: () => { const { c } = ctxCard(); log(c, 'enviou um lembrete deste cartão por SMS'); save(); },
   metaDone: t => { const x = findAny(t.dataset.c); if (!x) return; x.c.done = t.checked; log(x.c, x.c.done ? 'marcou esta meta como concluída' : 'marcou esta meta como não concluída'); save(); render(); toast(x.c.done ? '✅ Meta concluída' : 'Meta reaberta'); },
 });
