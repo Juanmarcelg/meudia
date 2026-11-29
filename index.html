@@ -449,6 +449,52 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;paddi
   .pop{left:16px}
 }
 @media (max-width:560px){ .lp-head .enter{display:none} .top .logo span.word{display:none} .lp-hero form{flex-direction:column} }
+/* ===== Redesign mobile: Início, atalhos coloridos, calendário e menu inferior ===== */
+.hm{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.hm-banner{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;color:#fff;
+  background:linear-gradient(120deg,#0d9488 0%,#16a34a 55%,#84cc16 100%);box-shadow:0 8px 22px rgba(22,163,74,.28)}
+.hm-banner h2{font-size:24px;margin:0;color:#fff} .hm-banner p{margin:2px 0 0;font-size:14px;opacity:.95}
+.hm-banner .sun{width:54px;height:54px;flex:none} .hm-banner .chart{position:absolute;right:12px;bottom:6px;width:64px;height:54px;opacity:.55}
+.hm-h{display:flex;align-items:center;gap:8px;margin:0 2px} .hm-h h3{font-size:17px;margin:0;flex:1;display:flex;align-items:center;gap:8px}
+.hm-h a{font-size:13px;font-weight:700;color:#15803d;white-space:nowrap} .hm-h svg{width:20px;height:20px}
+.hm-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qa{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 12px;border:0;border-radius:12px;color:#fff;font-weight:700;font-size:14px;text-align:left;cursor:pointer;
+  box-shadow:0 4px 12px rgba(15,23,42,.12);transition:transform .12s,filter .12s;width:100%}
+.qa:hover{filter:brightness(1.06)} .qa:active{transform:scale(.98)}
+.qa svg{width:24px;height:24px;flex:none} .qa span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .qa b{font-size:18px;line-height:1;opacity:.9}
+.qa.sm{min-height:42px;font-size:13.5px}
+.hm-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:-4px 0 0;padding-bottom:2px} .hm-chips::-webkit-scrollbar{display:none}
+.hm-chips a{flex:none;display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:13px}
+.hm-card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 2px 10px rgba(15,23,42,.05)}
+.hm-cal-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin:6px 0 4px}
+.hm-cal-nav b{min-width:150px;text-align:center;font-size:15px}
+.hm-cal-nav button{width:34px;height:34px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font-size:18px;cursor:pointer}
+.hm .cal-grid{gap:2px;margin:6px 0 8px} .hm .cal-d{font-weight:700;padding:7px 0 3px;min-height:40px;border-radius:50%;aspect-ratio:1;max-width:44px;margin:0 auto;width:100%;justify-content:center}
+.hm .cal-d.today{background:#16a34a;color:#fff} .hm .cal-d.sel{outline:0;background:#ccfbf1;color:#065f46} .hm .cal-d.today.sel{background:#16a34a;color:#fff;box-shadow:0 0 0 3px #bbf7d0}
+.hm-leg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;font-size:12px;color:var(--ink2)} .hm-leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
+.hm-day{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+.hm-day h4{font-size:14px;margin:0 0 6px}
+.hm-task{display:flex;align-items:center;gap:8px;padding:8px 6px;border-radius:10px;color:var(--ink)} .hm-task:hover{background:var(--soft)}
+.hm-task i{width:10px;height:10px;border-radius:50%;flex:none} .hm-task .ic{flex:none;font-size:20px;width:30px;text-align:center} button.hm-task{width:100%;border:0;background:none;text-align:left;cursor:pointer;font:inherit;min-height:52px} .hm-task span{flex:1;min-width:0} .hm-task small{color:var(--muted)}
+.hm-tpl{display:flex;align-items:center;gap:14px;width:100%;padding:16px;border:0;border-radius:16px;color:#fff;text-align:left;cursor:pointer;
+  background:linear-gradient(120deg,#0d9488,#16a34a 60%,#84cc16);box-shadow:0 6px 18px rgba(22,163,74,.25)}
+.hm-tpl svg{width:44px;height:44px;flex:none} .hm-tpl div{flex:1} .hm-tpl b{display:block;font-size:16px} .hm-tpl small{font-size:13px;opacity:.95}
+.hm-tpl .go{width:34px;height:34px;border-radius:50%;background:#fff;color:#16a34a;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;flex:none}
+.hm-more{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.hm-more .stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center} .hm-more b{display:block;font-size:20px;color:var(--primary)} .hm-more span{font-size:12px;color:var(--muted)}
+/* menu inferior fixo (celular) */
+.bnav{display:none}
+@media (max-width:900px){
+  .bnav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:40;
+    background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:6px;box-shadow:0 8px 28px rgba(15,23,42,.18)}
+  .bnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;border-radius:14px;color:var(--ink2);font-size:12px;font-weight:600}
+  .bnav a svg{width:22px;height:22px} .bnav a.on{background:#ccfbf1;color:#047857}
+  body.has-bnav{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  body.has-bnav .home .side{display:none}
+  .hm-more{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:380px){ .qa{font-size:13px;padding:10px} .qa svg{width:20px;height:20px} .hm-banner h2{font-size:21px} }
+[data-theme="dark"] .hm .cal-d.sel{background:#134e4a;color:#ccfbf1} [data-theme="dark"] .bnav a.on{background:#134e4a;color:#5eead4} [data-theme="dark"] .hm-h a{color:#4ade80}
 </style>
 </head>
 <body>
@@ -477,6 +523,24 @@ const AV_COLORS = ['#0c66e4','#4f46e5','#0f9b8e','#c9372c','#d97008','#a2479b','
 const TPL_GRAD = 'linear-gradient(135deg,#0d9488,#f59e0b)';
 const TPL_CATS = [['Negócios','linear-gradient(135deg,#0c66e4,#6e5dc6)'],['Design','linear-gradient(135deg,#e2483d,#f5a623)'],['Educação','linear-gradient(135deg,#5e4db2,#c97cf4)'],
   ['Logística','linear-gradient(135deg,#0b3d91,#00b8d9)'],['Pessoal','linear-gradient(135deg,#1f845a,#2abb7f)'],['Produtividade','linear-gradient(135deg,#44546f,#8590a2)']];
+// Atalhos coloridos do Início (categorias dos templates)
+const SVGI = p => '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + p + '</svg>';
+const HM_ICONS = {
+  'Negócios': SVGI('<path d="M9 3h6a2 2 0 0 1 2 2v1h3a2 2 0 0 1 2 2v3H2V8a2 2 0 0 1 2-2h3V5a2 2 0 0 1 2-2zm0 3h6V5H9zM2 13h8v1.5h4V13h8v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/>'),
+  'Design': SVGI('<path d="M12 2a10 10 0 0 0 0 20c1.4 0 2-1 2-2 0-1.2-1-1.6-1-2.6 0-1 .8-1.4 1.8-1.4H17a5 5 0 0 0 5-5C22 6 17.5 2 12 2zM6.5 12a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/>'),
+  'Educação': SVGI('<path d="M12 3 1 9l11 6 9-4.9V17h2V9zM5 13.2V17c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8L12 17z"/>'),
+  'Logística': SVGI('<path d="M2 5h12v10H2zM15 8h4l3 4v3h-7zM6 19a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm12 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/>'),
+  'Pessoal': SVGI('<path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-5 0-9 2.5-9 5.5V22h18v-2.5c0-3-4-5.5-9-5.5z"/>'),
+  'Produtividade': SVGI('<path d="M3 21h4v-7H3zm7 0h4v-11h-4zm7 0h4V6h-4zM20 2l-5 1 1.7 1.7-4.2 4.2-3-3L3 12.4 4.4 13.8 9.5 8.7l3 3 5.6-5.6L19.8 8z"/>'),
+};
+const HM_COLORS = { 'Negócios': 'linear-gradient(120deg,#1d4ed8,#3b82f6)', 'Design': 'linear-gradient(120deg,#ea580c,#fb923c)', 'Educação': 'linear-gradient(120deg,#7c3aed,#a855f7)',
+  'Logística': 'linear-gradient(120deg,#0284c7,#38bdf8)', 'Pessoal': 'linear-gradient(120deg,#15803d,#22c55e)', 'Produtividade': 'linear-gradient(120deg,#334155,#64748b)' };
+const NAV_I = {
+  home: SVGI('<path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/>'),
+  boards: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+  members: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 0 1 0 8M22 21c0-3-1.5-5-4-5.6"/></svg>',
+  gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+};
 const TEMPLATES = [
   {id:'proj', cat:'Produtividade', name:'Gerenciamento de projetos', desc:'Planeje etapas, responsáveis e prazos do início ao fim.', bg:'linear-gradient(135deg,#1e3c72,#2a5298)',
    lists:[['Ideias',['Levantar requisitos']],['A fazer',['Definir cronograma','Montar equipe']],['Em andamento',[]],['Revisão',[]],['Concluído',[]]]},
@@ -651,7 +715,7 @@ window.addEventListener('hashchange', () => { composer = null; editing = null; m
 /* ---------- router ---------- */
 function render() {
   if (typeof syncState !== 'undefined' && syncState.loading) return;
-  applyTheme();
+  applyTheme(); document.body.classList.toggle('has-bnav', !!me() && !/^#(login|signup|comecar)?$/.test(location.hash) && !/^#(login|signup|comecar)/.test(location.hash));
   const parts = location.hash.slice(1).split(/[\/-]/).filter(Boolean);
   const u = me();
   if (!u) {
@@ -660,7 +724,7 @@ function render() {
     app.innerHTML = viewLanding(); document.title = 'MeuDia — Organize tudo, em qualquer lugar'; return;
   }
   const ws = myWorkspaces();
-  if (!parts.length || parts[0] === 'login' || parts[0] === 'signup' || parts[0] === 'inicio') return nav(ws.length ? '/boards' : '/comecar');
+  if (!parts.length || parts[0] === 'login' || parts[0] === 'signup' || parts[0] === 'inicio') return nav(ws.length ? '/home' : '/comecar');
   if (!ws.length && parts[0] !== 'comecar') return nav('/comecar');
   if (parts[0] === 'comecar') { app.innerHTML = viewOnboard(); focusFirst(); return; }
   if (parts[0] === 'b') {
@@ -677,6 +741,7 @@ function render() {
     if (w) { openWs.add(w.id); const tab = parts[2] || 'boards'; app.innerHTML = topbar() + shell(viewWs(w, tab), 'w:' + w.id + ':' + tab); document.title = w.name + ' | MeuDia'; return; }
   }
   if (parts[0] === 'templates') { app.innerHTML = topbar() + shell(viewTemplates(), 'templates'); document.title = 'Templates | MeuDia'; return; }
+  if (parts[0] === 'config') { app.innerHTML = topbar() + shell(viewConfig(), 'config'); document.title = 'Configurações | MeuDia'; return; }
   if (parts[0] === 'home') { app.innerHTML = topbar() + shell(viewStart(), 'home'); document.title = 'Início | MeuDia'; return; }
   if (parts[0] === 'hoje') { app.innerHTML = topbar() + shell(viewHoje(), 'hoje'); document.title = 'Hoje | MeuDia'; return; }
   if (parts[0] === 'metas') {
@@ -849,7 +914,7 @@ function onGoogle(resp) {
     u.picture = p.picture || u.picture; u.googleSub = p.sub;
     if (!u.phone || !u.goal) { save(); auth.step = 'finish'; auth.pendingId = u.id; auth.email = u.email; render(); focusFirst(); return; } // primeira vez: completa o cadastro
     acceptInvites(u); startSession(u, auth.remember);
-    nav(myWorkspaces().length ? '/boards' : '/comecar');
+    nav(myWorkspaces().length ? '/home' : '/comecar');
   } catch (e) { const el = document.getElementById('authErr'); if (el) el.textContent = 'Não foi possível entrar com o Google.'; }
 }
 function acceptInvites(u) {
@@ -920,24 +985,25 @@ function topbar() {
       ${!bs.length && !cs.length ? '<p class="muted" style="padding:10px">Nada encontrado.</p>' : ''}</div>`;
   }
   const hasDot = dueSoon().length > 0;
-  return `<header class="top"><button class="top-icon" data-a="goBack" title="Voltar" aria-label="Voltar">←</button><a href="#boards">${logo()}</a>
+  return `<header class="top"><button class="top-icon" data-a="goBack" title="Voltar" aria-label="Voltar">←</button><a href="#home">${logo()}</a>
     <div class="top-search">${I.search}<input id="search" placeholder="Pesquisar" value="${esc(search)}" autocomplete="off">${res}</div>
     <button class="btn primary" data-a="createMenu">Criar</button>
     <button class="top-icon" data-a="newsMenu" title="Novidades">${I.mega}</button>
     <button class="top-icon" data-a="notifMenu" title="Notificações">${I.bell}${hasDot ? '<span class="dot"></span>' : ''}</button>
     <button class="top-icon" data-a="helpMenu" title="Ajuda">${I.help}</button>
-    <button class="avatar" data-a="userMenu" title="Conta">${avatar(me())}</button></header>`;
+    <button class="avatar" data-a="userMenu" title="Conta">${avatar(me())}</button></header>${bottomNav()}`;
 }
 
 /* ---------- shell with sidebar ---------- */
 function shell(content, active) {
   const ws = myWorkspaces();
   return `<div class="home"><aside class="side">
+      <a class="side-link ${active === 'home' ? 'on' : ''}" href="#home">${I.home} Início</a>
       <a class="side-link ${active === 'boards' ? 'on' : ''}" href="#boards">${I.boards} Quadros e Metas</a>
       <a class="side-link ${active === 'templates' ? 'on' : ''}" href="#templates">${I.tpl} Templates</a>
-      <a class="side-link ${active === 'home' ? 'on' : ''}" href="#home">${I.home} Início</a>
       <a class="side-link ${active === 'hoje' ? 'on' : ''}" href="#hoje"><span class="ico-e">☀️</span> Hoje (foco)</a>      <a class="side-link ${active === 'calendario' ? 'on' : ''}" href="#calendario"><span class="ico-e">📅</span> Calendário</a>
       <a class="side-link ${active === 'locais' ? 'on' : ''}" href="#locais"><span class="ico-e">📍</span> Locais</a>
+      <a class="side-link ${active === 'config' ? 'on' : ''}" href="#config">${I.gear} Configurações</a>
       <div class="side-sep"></div>
       <div class="side-title">Áreas de trabalho <button class="icon-btn" data-a="newWs" title="Criar Área de Trabalho">+</button></div>
       ${ws.map(w => `<div class="side-ws ${openWs.has(w.id) ? 'open' : ''}" data-a="toggleWs" data-w="${w.id}">${wsIcon(w)}<span>${esc(w.name)}</span>${I.chev}</div>
@@ -982,22 +1048,73 @@ function viewTemplates() {
     <div class="tpl-grid tpl-page" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px">${list.map(t => tplCard(t, true)).join('')}</div>`;
 }
 function viewStart() {
-  const due = dueSoon();
-  const acts = [];
-  myBoards().forEach(b => b.lists.forEach(l => l.cards.forEach(c => c.activity.forEach(a => acts.push({ a, b, c })))));
-  acts.sort((x, y) => y.a.at - x.a.at);
-  const bs = myBoards(); let nCards = 0, nDone = 0;
+  const u = me(), first = String(u.name || '').trim().split(/\s+/)[0];
+  const due = dueSoon(), bs = myBoards(); let nCards = 0, nDone = 0;
   bs.forEach(b => b.lists.forEach(l => l.cards.forEach(c => { nCards++; if (c.done) nDone++; })));
-  return `<div class="sec-title">${I.home} Início</div>
-    <div class="stats"><div><b>${bs.length}</b><span>quadros</span></div><div><b>${nCards}</b><span>cartões</span></div><div><b>${nDone}</b><span>concluídos</span></div><div><b>${due.length}</b><span>prazos próximos</span></div></div>
-    <div class="panel"><div class="row" style="margin-bottom:10px;flex-wrap:wrap"><h3 style="flex:1">🕒 Prazos próximos</h3>
-      ${due.length ? `<a class="btn sm wa" href="${esc(waUrl(dueListWaText(due)))}" target="_blank" rel="noopener">${WA_ICON} Enviar prazos no WhatsApp</a>` : ''}
-      <button class="btn sm" data-a="waSetup">📱 ${(me() || {}).whats ? 'Meu WhatsApp' : 'Configurar WhatsApp'}</button></div>
-      ${due.length ? due.map(x => `<a class="due-row" href="#b-${x.b.id}-c-${x.c.id}" style="color:inherit"><span class="badge-due ${x.late ? 'late' : 'soon'}" style="padding:2px 8px;border-radius:4px;font-size:12px">${dueLabel(x.c)}</span><b>${esc(x.c.title)}</b><span class="muted sm">${esc(x.b.title)} · ${esc(x.l.title)}</span></a>`).join('') : '<p class="muted">Nenhum prazo nos próximos 3 dias. 🎉</p>'}
-    </div>
-    <div class="panel"><h3 style="margin-bottom:6px">Atividade recente</h3>
-      ${acts.length ? acts.slice(0, 25).map(({ a, b, c }) => { const u = userById(a.uid); return `<div class="feed-item">${avatar(u, 'sm')}<div><b>${esc(u ? u.name : '?')}</b> ${a.type === 'comment' ? `comentou em <a href="#b-${b.id}-c-${c.id}">${esc(c.title)}</a>: “${esc(a.text.slice(0, 120))}”` : `${esc(a.text)} — <a href="#b-${b.id}-c-${c.id}">${esc(c.title)}</a>`}<small>${fmtDT(a.at)} · ${esc(b.title)}</small></div></div>`; }).join('') : '<p class="muted">Ainda não há atividade.</p>'}
-    </div>`;
+  const qa = (n, sm) => `<button class="qa${sm ? ' sm' : ''}" style="background:${HM_COLORS[n]}" data-a="goCat" data-c="${n}">${HM_ICONS[n]}<span>${n}</span><b>›</b></button>`;
+  // calendário do mês (mesmo calendário da página Calendário, em tamanho de celular)
+  const [y, m] = calM, firstDay = new Date(y, m, 1).getDay(), nd = new Date(y, m + 1, 0).getDate(), p = x => String(x).padStart(2, '0'), td = todayStr(), now = new Date();
+  const xs = allCards().filter(x => x.c.due);
+  const colOf = L => !L.length ? '' : L.some(x => st3(x) < 2 && dueEnd(x.c) < now) ? '#ef4444' : L.every(x => st3(x) === 2) ? '#22c55e' : L.some(x => st3(x) === 1) ? '#f59e0b' : '#3b82f6';
+  let cells = ''; for (let i = 0; i < firstDay; i++) cells += '<div></div>';
+  for (let d = 1; d <= nd; d++) { const ds = `${y}-${p(m + 1)}-${p(d)}`, col = colOf(xs.filter(x => x.c.due === ds));
+    cells += `<button class="cal-d ${ds === td ? 'today' : ''} ${ds === calSel ? 'sel' : ''}" data-a="calDay" data-d="${ds}" aria-label="Dia ${d}">${d}<i style="${col ? 'background:' + col : ''}"></i></button>`; }
+  const cap1 = t => t.charAt(0).toUpperCase() + t.slice(1), mn = cap1(new Date(y, m, 1).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }));
+  const sel = calSel || td, L = xs.filter(x => x.c.due === sel);
+  const stCol = x => st3(x) < 2 && dueEnd(x.c) < now ? '#ef4444' : ST_COL[st3(x)];
+  return `<div class="hm">
+    <section class="hm-banner"><svg class="sun" viewBox="0 0 64 64" aria-hidden="true"><g stroke="#fde047" stroke-width="4" stroke-linecap="round"><path d="M32 4v8M32 52v8M4 32h8M52 32h8M12 12l6 6M46 46l6 6M12 52l6-6M46 18l6-6"/></g><circle cx="32" cy="32" r="13" fill="#facc15"/></svg>
+      <div><h2>Olá${first ? ', ' + esc(first) : ''}!</h2><p>Organize seu dia com foco e produtividade.</p></div>
+      <svg class="chart" viewBox="0 0 64 54" aria-hidden="true"><g fill="#fff"><rect x="6" y="34" width="10" height="18" rx="2"/><rect x="22" y="26" width="10" height="26" rx="2"/><rect x="38" y="16" width="10" height="36" rx="2"/></g><path d="M6 26 22 16l10 6L56 4" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg></section>
+    <nav class="hm-chips" aria-label="Atalhos"><a href="#hoje">☀️ Hoje</a><a href="#boards">🎯 Metas</a><a href="#calendario">📅 Calendário</a><a href="#locais">📍 Locais</a><a href="#templates">⚡ Templates</a></nav>
+    <div class="hm-h"><h3>${SVGI('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>')} Acesso rápido</h3><a href="#templates">Ver todos →</a></div>
+    <div class="hm-grid">${['Negócios', 'Design', 'Educação', 'Logística', 'Pessoal', 'Produtividade'].map(n => qa(n)).join('')}</div>
+    <section class="hm-card"><div class="hm-h"><h3>📅 Calendário</h3><a href="#calendario">Ver todos →</a></div>
+      <div class="hm-cal-nav"><button data-a="calMv" data-d="-1" aria-label="Mês anterior">‹</button><b>${mn}</b><button data-a="calMv" data-d="1" aria-label="Próximo mês">›</button></div>
+      <div class="cal-grid">${['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map(x => `<small class="muted">${x}</small>`).join('')}${cells}</div>
+      <div class="hm-leg"><span><i style="background:#3b82f6"></i>A fazer</span><span><i style="background:#f59e0b"></i>Em andamento</span><span><i style="background:#22c55e"></i>Fechado</span><span><i style="background:#ef4444"></i>Atrasada</span></div>
+      <div class="hm-day"><h4>${cap1(fmtLong(sel))}</h4>
+        ${L.map(x => `<a class="hm-task" href="#b-${x.b.id}-c-${x.c.id}"><i style="background:${stCol(x)}"></i><span><b>${esc(x.c.title)}</b><br><small>${x.c.dueTime ? x.c.dueTime + ' · ' : ''}${esc(x.b.title)}</small></span></a>`).join('') || '<p class="muted sm">Nenhuma tarefa neste dia.</p>'}
+        <button class="btn sm primary" style="margin-top:6px" data-a="calNew" data-d="${sel}">+ Nova tarefa neste dia</button></div></section>
+    <div class="hm-h"><h3>${NAV_I.boards} Templates de quadros</h3><a href="#templates">Ver todos →</a></div>
+    <button class="hm-tpl" data-a="useTpl" data-t="proj"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><rect x="10" y="12" width="30" height="26" rx="4"/><path d="M6 32V10a4 4 0 0 1 4-4h24M18 22h14M18 29h8"/></svg>
+      <div><b>Gerenciamento de projetos</b><small>Planeje etapas, responsáveis e prazos.</small></div><span class="go">›</span></button>
+    <div class="hm-h"><h3>☆ Categorias em destaque</h3></div>
+    <div class="hm-grid">${['Negócios', 'Design', 'Educação', 'Logística'].map(n => qa(n, 1)).join('')}</div>
+    <div class="hm-more"><div class="stat"><b>${bs.length}</b><span>quadros</span></div><div class="stat"><b>${nCards}</b><span>cartões</span></div><div class="stat"><b>${nDone}</b><span>concluídos</span></div><div class="stat"><b>${due.length}</b><span>prazos próximos</span></div></div>
+    ${due.length ? `<section class="hm-card"><div class="hm-h"><h3>🕒 Prazos próximos</h3><a class="btn sm wa" href="${esc(waUrl(dueListWaText(due)))}" target="_blank" rel="noopener">${WA_ICON} WhatsApp</a></div>
+      ${due.map(x => `<a class="hm-task" href="#b-${x.b.id}-c-${x.c.id}"><i style="background:${x.late ? '#ef4444' : '#f59e0b'}"></i><span><b>${esc(x.c.title)}</b><br><small>${dueLabel(x.c)} · ${esc(x.b.title)}</small></span></a>`).join('')}</section>` : ''}
+  </div>`;
+}
+// Configurações (menu inferior): tudo que ajusta o aplicativo num lugar só
+function viewConfig() {
+  const u = me(), w = myWorkspaces()[0];
+  const it = (a, ico, t, sub, extraAttr = '') => `<button class="hm-task" data-a="${a}" ${extraAttr}><span class="ic">${ico}</span><span><b>${t}</b><br><small>${sub}</small></span><b>›</b></button>`;
+  return `<div class="hm"><div class="sec-title" style="margin:0">${NAV_I.gear.replace('<svg', '<svg style="width:24px;height:24px"')} Configurações</div>
+    <section class="hm-card"><div class="row" style="gap:12px">${avatar(u, 'lg')}<div style="flex:1;min-width:0"><b>${esc(u.name)}</b><div class="muted sm">${esc(u.email)}</div>${u.goal ? `<div class="muted sm">🎯 ${esc(u.goal)}</div>` : ''}</div></div></section>
+    <section class="hm-card">
+      ${SYNC ? '' : it('profile', '👤', 'Perfil', 'Nome, telefone, WhatsApp e objetivo')}
+      ${it('waSetup', '📱', 'Meu WhatsApp', u.whats ? 'Lembretes vão para +' + esc(u.whats) : 'Salve seu número para os lembretes')}
+      ${it('cycleTheme', '🌓', 'Tema: ' + THEME_NAMES[u.theme || 'auto'], 'Automático, claro ou escuro')}
+      ${GTASKS() ? it('gcalSync', '📅', extra().gcalOn ? 'Google Agenda conectada ✓' : 'Conectar Google Agenda', 'Seus cartões com data viram eventos com lembrete') : ''}
+      ${GH && !STANDALONE ? it('installApp', '📲', 'Instalar no celular / PC', 'Android, iPhone e computador') : ''}
+    </section>
+    <section class="hm-card">
+      ${w ? `<a class="hm-task" href="#w-${w.id}-settings"><span class="ic">🏢</span><span><b>Área de trabalho</b><br><small>${esc(w.name)}</small></span><b>›</b></a>` : ''}
+      ${it('newWs', '➕', 'Criar Área de Trabalho', 'Reúna sua equipe e seus quadros')}
+      ${it('exportData', '💾', 'Fazer backup dos dados', 'Guarde uma cópia dos seus quadros')}
+      ${it('importData', '📥', 'Restaurar backup', 'Volte uma cópia salva')}
+      ${it('helpMenu', '❓', 'Ajuda e atalhos', 'Como usar o MeuDia')}
+    </section>
+    ${SYNC ? '' : `<button class="btn block lg danger" data-a="logout">Sair</button>`}
+  </div>`;
+}
+// Menu inferior fixo do celular: Início, Quadros, Membros e Configurações
+function bottomNav() {
+  const h = location.hash.slice(1), w = myWorkspaces()[0];
+  const on = k => (k === 'home' && /^home/.test(h)) || (k === 'boards' && /^(boards|b-|metas|templates)/.test(h)) || (k === 'members' && /-members$/.test(h)) || (k === 'config' && (/^config/.test(h) || /-settings$/.test(h)));
+  const L = [['home', '#home', NAV_I.home, 'Início'], ['boards', '#boards', NAV_I.boards, 'Quadros'], ['members', w ? '#w-' + w.id + '-members' : '#boards', NAV_I.members, 'Membros'], ['config', '#config', NAV_I.gear, 'Configurações']];
+  return `<nav class="bnav" aria-label="Menu principal">${L.map(([k, href, ico, t]) => `<a href="${href}" class="${on(k) ? 'on' : ''}" ${on(k) ? 'aria-current="page"' : ''}>${ico}<span>${t}</span></a>`).join('')}</nav>`;
 }
 function viewWs(w, tab) {
   const head = `<div class="ws-row" style="margin-bottom:24px">${wsIcon(w, true)}<div style="margin-right:auto"><h3 style="font-size:20px">${esc(w.name)}</h3><span class="muted">${esc(w.type)}${w.desc ? ' · ' + esc(w.desc) : ''}</span></div>
@@ -1396,6 +1513,7 @@ const A = {
   copyBackup: async () => { const t = document.getElementById('bkText'); try { await navigator.clipboard.writeText(t.value); toast('Backup copiado'); } catch { t.select(); toast('Selecionei o texto: aperte Ctrl+C para copiar'); } },
   clearSearch: () => { search = ''; },
   gcalLog: () => { const { c } = ctxCard(); log(c, 'enviou este cartão para o Google Agenda'); save(); setTimeout(() => { render(); renderCardModal(); }, 0); },
+  goCat: t => { tplCat = t.dataset.c; nav('/templates'); },
   tplCat: t => { tplCat = tplCat === t.dataset.c ? '' : t.dataset.c; render(); },
   cycleTheme: () => { const u = me(); const order = ['auto', 'light', 'dark']; u.theme = order[(order.indexOf(u.theme || 'auto') + 1) % 3]; save(); closeModal(); render(); toast('Tema: ' + THEME_NAMES[u.theme]); },
   newWs: (t, e) => { e.preventDefault(); closeModal(); onb = { step: 1, wsId: null }; nav('/comecar'); },
@@ -1491,7 +1609,7 @@ const F = {
     const u = db.users.find(x => x.email.toLowerCase() === auth.email);
     if (!u || await sha(d.password, u.salt) !== u.pass) { document.getElementById('authErr').textContent = 'Senha incorreta. Tente de novo ou clique em “Esqueci minha senha”.'; return; }
     startSession(u, auth.remember); auth.step = 'email';
-    nav(myWorkspaces().length ? '/boards' : '/comecar');
+    nav(myWorkspaces().length ? '/home' : '/comecar');
   },
   async authReset(f, d) {
     const err = document.getElementById('authErr');
@@ -1501,7 +1619,7 @@ const F = {
     if (d.p1 !== d.p2) { err.textContent = 'As duas senhas não são iguais. Digite de novo.'; return; }
     u.salt = uid(); u.pass = await sha(d.p1, u.salt);
     startSession(u, auth.remember); auth.step = 'email'; toast('Nova senha salva');
-    nav(myWorkspaces().length ? '/boards' : '/comecar');
+    nav(myWorkspaces().length ? '/home' : '/comecar');
   },
   async authCreate(f, d) {
     if (db.users.some(u => u.email.toLowerCase() === auth.email)) { auth.step = 'password'; render(); return; }
@@ -1513,7 +1631,7 @@ const F = {
     db.users.push(u); acceptInvites(u); startSession(u, auth.remember); auth.step = 'email';
     if (u.address) { db.extra = db.extra || {}; if (!db.extra.home) db.extra.home = u.address; save(); }
     onb = { step: 1, wsId: null };
-    nav(myWorkspaces().length ? '/boards' : '/comecar');
+    nav(myWorkspaces().length ? '/home' : '/comecar');
   },
   authFinish(f, d) { // depois do login com Google: telefone, WhatsApp e objetivo
     const u = db.users.find(x => x.id === auth.pendingId); if (!u) { auth.step = 'email'; render(); return; }
@@ -1522,7 +1640,7 @@ const F = {
     if (u.address) { db.extra = db.extra || {}; if (!db.extra.home) db.extra.home = u.address; }
     acceptInvites(u); startSession(u, auth.remember); auth.step = 'email'; auth.pendingId = null;
     onb = { step: 1, wsId: null }; toast('Cadastro concluído');
-    nav(myWorkspaces().length ? '/boards' : '/comecar');
+    nav(myWorkspaces().length ? '/home' : '/comecar');
   },
   onb1(f, d) {
     const u = me();
