@@ -1,5 +1,6 @@
-# REA
+# MeuDia
 
-Quadros, metas, foco e lembretes (Google Agenda, Google Tarefas, WhatsApp e Google Maps).
+Quadros, metas, foco e lembretes para o dia a dia (Google Agenda, Google Tarefas, WhatsApp e Google Maps).
 
-Abra o app: https://juanmarcelg.github.io/rea/
+- Abrir o app: https://juanmarcelg.github.io/rea/
+- Política de Privacidade: https://juanmarcelg.github.io/rea/privacidade.html

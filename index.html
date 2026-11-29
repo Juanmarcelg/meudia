@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>REA — Organize tudo</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234f46e5'/%3E%3Crect x='7' y='7' width='7' height='16' rx='2' fill='white'/%3E%3Crect x='18' y='7' width='7' height='10' rx='2' fill='white'/%3E%3C/svg%3E">
+<title>MeuDia — Organize tudo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d9488'/%3E%3Crect x='7' y='7' width='7' height='16' rx='2' fill='white'/%3E%3Crect x='18' y='7' width='7' height='10' rx='2' fill='white'/%3E%3Ccircle cx='21.5' cy='22' r='3' fill='%23fde047'/%3E%3C/svg%3E">
 <script>window.REA_GOOGLE_CLIENT_ID = "19402835330-lv1l6dom247vl33v9a0r6a15b3vqvu3c.apps.googleusercontent.com";</script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 :root{
-  --primary:#4f46e5; --primary-h:#4338ca; --primary-soft:#eef0ff;
+  --primary:#0d9488; --primary-h:#0f766e; --primary-soft:#ccfbf1; --accent:#f97316;
   --ink:#172033; --ink2:#44546f; --muted:#626f86; --line:#dfe1e6; --line2:#ebecf0;
   --bg:#ffffff; --soft:#f4f5f7; --list:#f1f2f4; --danger:#c9372c; --ok:#1f845a;
   --r:10px; --shadow:0 1px 1px rgba(9,30,66,.25),0 0 1px rgba(9,30,66,.31);
@@ -49,7 +49,7 @@ h1,h2,h3,h4,p{margin:0}
 .lp-nav{display:flex;gap:26px;color:var(--ink);font-size:15px}
 .lp-nav span{cursor:default}
 .lp-head .enter{font-size:16px;color:var(--ink);padding:0 10px}
-.lp-head .cta{height:64px;padding:0 26px;background:var(--primary);color:#fff;display:flex;align-items:center;font-size:16px;font-weight:600}
+.lp-head .cta{height:64px;padding:0 26px;background:linear-gradient(135deg,var(--primary),#f97316);color:#fff;display:flex;align-items:center;font-size:16px;font-weight:600}
 .lp-head .cta:hover{background:var(--primary-h)}
 .lp-band{background:var(--primary-soft);text-align:center;padding:14px 16px;font-size:15px}
 .lp-hero{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;max-width:1200px;margin:0 auto;padding:70px 24px}
@@ -76,7 +76,7 @@ h1,h2,h3,h4,p{margin:0}
 
 /* ---------- Auth ---------- */
 .auth-bg{min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:48px 16px;background:#fafbfc;
-  background-image:radial-gradient(circle at 0 100%,#e0e3ff 0,transparent 30%),radial-gradient(circle at 100% 100%,#d6f4ec 0,transparent 30%)}
+  background-image:radial-gradient(circle at 0 100%,#ccfbf1 0,transparent 32%),radial-gradient(circle at 100% 100%,#ffedd5 0,transparent 32%)}
 .auth-card{width:100%;max-width:400px;background:#fff;border-radius:4px;box-shadow:rgba(0,0,0,.1) 0 0 10px;padding:32px 40px}
 .auth-card>.logo{display:flex;justify-content:center;font-size:34px;font-weight:600;margin-bottom:22px}
 .auth-card>.logo svg{width:44px;height:44px}
@@ -104,7 +104,7 @@ h1,h2,h3,h4,p{margin:0}
 .onb-left form{max-width:460px}
 .steps{display:flex;gap:6px;margin-bottom:6px}
 .steps i{height:4px;width:48px;border-radius:4px;background:var(--line)} .steps i.on{background:var(--primary)}
-.onb-right{background:linear-gradient(160deg,#4f46e5,#7c5fd6 55%,#2fb6a3);display:flex;align-items:center;justify-content:center;padding:40px}
+.onb-right{background:linear-gradient(160deg,#0d9488,#22c55e 50%,#f97316);display:flex;align-items:center;justify-content:center;padding:40px}
 .mock{background:rgba(255,255,255,.15);border-radius:16px;padding:18px;display:flex;gap:12px;transform:rotate(-3deg);box-shadow:0 20px 60px rgba(0,0,0,.25)}
 .mock .ml{background:var(--list);border-radius:10px;padding:10px;width:150px}
 .mock .ml b{display:block;font-size:12px;margin-bottom:8px}
@@ -416,7 +416,7 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;paddi
 .stats b{display:block;font-size:26px;color:var(--primary)} .stats span{color:var(--muted);font-size:13px}
 
 /* ---------- modo escuro ---------- */
-:root[data-theme="dark"]{--ink:#dee4ea;--ink2:#b6c2cf;--muted:#9fadbc;--line:#38414a;--line2:#2c333a;--bg:#1d2125;--soft:#2c333a;--list:#101204;--primary:#7c74ff;--primary-h:#6a61f5;--primary-soft:#2a2d55;--surface:#22272b;color-scheme:dark}
+:root[data-theme="dark"]{--ink:#dee4ea;--ink2:#b6c2cf;--muted:#9fadbc;--line:#38414a;--line2:#2c333a;--bg:#1d2125;--soft:#2c333a;--list:#101204;--primary:#2dd4bf;--primary-h:#14b8a6;--primary-soft:#134e4a;--surface:#22272b;color-scheme:dark}
 [data-theme="dark"] body{background:var(--bg)}
 [data-theme="dark"] .top,[data-theme="dark"] .lp-head,[data-theme="dark"] .auth-card,[data-theme="dark"] .onb-left,[data-theme="dark"] .tile,
 [data-theme="dark"] .card,[data-theme="dark"] .modal,[data-theme="dark"] .menu,[data-theme="dark"] .pop,[data-theme="dark"] .feat,[data-theme="dark"] .sres,
@@ -461,19 +461,19 @@ const LABELS = [
 ];
 const COVERS = ['#4bce97','#f5cd47','#fea362','#f87168','#9f8fef','#579dff','#6cc3e0','#94c748','#e774bb','#8590a2'];
 const BGS = [
-  'linear-gradient(135deg,#e9efff,#c9d8ff)','linear-gradient(135deg,#4f46e5,#a855f7)','linear-gradient(135deg,#0f9b8e,#3cba92)',
+  'linear-gradient(135deg,#e9efff,#c9d8ff)','linear-gradient(135deg,#0d9488,#f97316)','linear-gradient(135deg,#0f9b8e,#3cba92)',
   'linear-gradient(135deg,#f7797d,#fbd786)','linear-gradient(135deg,#1e3c72,#2a5298)','linear-gradient(135deg,#ee0979,#ff6a00)',
   'linear-gradient(135deg,#232526,#414345)','#0c66e4','#c98a2e','#4f8f3a','#b04632','#89609e'
 ];
 const WS_TYPES = ['Pequena empresa','Marketing','Engenharia e TI','Vendas e CRM','Recursos Humanos','Operações','Educação','Pessoal','Outro'];
 const AV_COLORS = ['#0c66e4','#4f46e5','#0f9b8e','#c9372c','#d97008','#a2479b','#1f845a'];
-const TPL_GRAD = 'linear-gradient(135deg,#4f46e5,#06b6d4)';
+const TPL_GRAD = 'linear-gradient(135deg,#0d9488,#f59e0b)';
 const TPL_CATS = [['Negócios','linear-gradient(135deg,#0c66e4,#6e5dc6)'],['Design','linear-gradient(135deg,#e2483d,#f5a623)'],['Educação','linear-gradient(135deg,#5e4db2,#c97cf4)'],
   ['Logística','linear-gradient(135deg,#0b3d91,#00b8d9)'],['Pessoal','linear-gradient(135deg,#1f845a,#2abb7f)'],['Produtividade','linear-gradient(135deg,#44546f,#8590a2)']];
 const TEMPLATES = [
   {id:'proj', cat:'Produtividade', name:'Gerenciamento de projetos', desc:'Planeje etapas, responsáveis e prazos do início ao fim.', bg:'linear-gradient(135deg,#1e3c72,#2a5298)',
    lists:[['Ideias',['Levantar requisitos']],['A fazer',['Definir cronograma','Montar equipe']],['Em andamento',[]],['Revisão',[]],['Concluído',[]]]},
-  {id:'kanban', cat:'Produtividade', name:'Kanban', desc:'O clássico: A fazer, Fazendo e Concluído.', bg:'linear-gradient(135deg,#4f46e5,#a855f7)',
+  {id:'kanban', cat:'Produtividade', name:'Kanban', desc:'O clássico: A fazer, Fazendo e Concluído.', bg:'linear-gradient(135deg,#0d9488,#f97316)',
    lists:[['A fazer',['Primeira tarefa']],['Fazendo',[]],['Concluído',[]]]},
   {id:'fin', cat:'Pessoal', name:'Renda e contas a pagar', desc:'Controle a renda, as contas do mês, vencimentos e o que já foi pago.', bg:'linear-gradient(135deg,#232526,#c98a2e)',
    lists:[['Renda do mês',['Salário']],['Contas a pagar',['Aluguel','Energia','Água','Internet','Cartão de crédito']],['Pagas',[]]]},
@@ -552,6 +552,8 @@ const ssGet = () => { try { return sessionStorage.getItem('rea:sess'); } catch {
 const ssSet = v => { try { v ? sessionStorage.setItem('rea:sess', v) : sessionStorage.removeItem('rea:sess'); } catch {} };
 function startSession(u, remember) { if (remember) { db.session = u.id; ssSet(null); } else { db.session = null; ssSet(u.id); } save(); }
 
+// Telefone no formato 55 + DDD + número (ex.: 5512987654321); vazio se inválido
+function normPhone(v) { let n = String(v || '').replace(/\D/g, ''); if (n.length === 10 || n.length === 11) n = '55' + n; return n.length >= 12 && n.length <= 13 ? n : ''; }
 async function sha(pw, salt) {
   if (!(window.crypto && crypto.subtle)) { let h = 0x811c9dc5; for (const ch of salt + ':' + pw) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return 'f' + h.toString(16); }
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + ':' + pw));
@@ -580,8 +582,8 @@ function findCard(b, cid) { for (const l of b.lists) { const i = l.cards.findInd
 const bgCss = b => b.image ? `background:url('${b.image}') center/cover` : `background:${b.bg}`;
 function log(c, text) { const u = me(); c.activity.unshift({ id: uid(), type: 'act', uid: u.id, text, at: Date.now() }); }
 
-const LOGO = `<svg viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#4f46e5"/><rect x="7" y="7" width="7" height="16" rx="2" fill="#fff"/><rect x="18" y="7" width="7" height="10" rx="2" fill="#fff"/></svg>`;
-const logo = () => `<span class="logo">${LOGO}<span class="word">REA</span></span>`;
+const LOGO = `<svg viewBox="0 0 32 32"><defs><linearGradient id="mdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d9488"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#mdg)"/><rect x="7" y="7" width="7" height="16" rx="2" fill="#fff"/><rect x="18" y="7" width="7" height="10" rx="2" fill="#fff"/><circle cx="21.5" cy="22" r="3" fill="#fde047"/></svg>`;
+const logo = () => `<span class="logo">${LOGO}<span class="word">MeuDia</span></span>`;
 const G_ICON = `<svg width="22" height="22" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>`;
 const MS_ICON = `<svg width="22" height="22" viewBox="0 0 23 23"><path fill="#f35325" d="M1 1h10v10H1z"/><path fill="#81bc06" d="M12 1h10v10H12z"/><path fill="#05a6f0" d="M1 12h10v10H1z"/><path fill="#ffba08" d="M12 12h10v10H12z"/></svg>`;
 function avatar(u, size = '') {
@@ -612,11 +614,11 @@ function applyTheme() {
 if (darkMQ && darkMQ.addEventListener) darkMQ.addEventListener('change', applyTheme);
 const THEME_NAMES = { auto: 'Automático', light: 'Claro', dark: 'Escuro' };
 
-// Rotas no formato "#b-ID-c-ID" (sem "/"), aceito também quando o REA roda como página do claude.ai
+// Rotas no formato "#b-ID-c-ID" (sem "/"), aceito também quando o MeuDia roda como página do claude.ai
 // LOCAL = rodando no PC pelo servidor (node server.js). Fora dele (link do claude.ai) o login do Google não está disponível.
 const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 // Botão "Baixar para Windows": aparece no site (http/https), não no programa instalado nem no PC local
-const DOWNLOAD_URL = 'https://github.com/juanmarcelg/rea/releases/latest/download/REA-Instalador.exe';
+const DOWNLOAD_URL = 'https://github.com/juanmarcelg/rea/releases/latest/download/MeuDia-Instalador.exe';
 const SHOW_DOWNLOAD = /^https?:$/.test(location.protocol) && !LOCAL;
 const toRoute = p => String(p).replace(/^[#/]+/, '').replace(/\//g, '-');
 function nav(p) { p = toRoute(p); if (location.hash === '#' + p) render(); else location.hash = p; }
@@ -646,7 +648,7 @@ function render() {
   if (!u) {
     if (parts[0] === 'login' || parts[0] === 'signup') { app.innerHTML = viewAuth(parts[0]); afterAuth(); return; }
     if (parts.length && parts[0] !== 'inicio') { setHashQuiet('login'); auth.step = 'email'; app.innerHTML = viewAuth('login'); afterAuth(); return; }
-    app.innerHTML = viewLanding(); document.title = 'REA — Organize tudo, em qualquer lugar'; return;
+    app.innerHTML = viewLanding(); document.title = 'MeuDia — Organize tudo, em qualquer lugar'; return;
   }
   const ws = myWorkspaces();
   if (!parts.length || parts[0] === 'login' || parts[0] === 'signup' || parts[0] === 'inicio') return nav(ws.length ? '/boards' : '/comecar');
@@ -656,27 +658,27 @@ function render() {
     const b = getBoard(parts[1]);
     if (b && ws.some(w => w.id === b.wsId)) {
       b.viewedAt = Date.now(); save();
-      app.innerHTML = topbar() + viewBoard(b); afterBoard(); document.title = b.title + ' | REA';
+      app.innerHTML = topbar() + viewBoard(b); afterBoard(); document.title = b.title + ' | MeuDia';
       if (parts[2] === 'c' && parts[3] && !cardCtx && findCard(b, parts[3])) { cardCtx = { b: b.id, c: parts[3] }; renderCardModal(); }
       return;
     }
   }
   if (parts[0] === 'w') {
     const w = ws.find(x => x.id === parts[1]);
-    if (w) { openWs.add(w.id); const tab = parts[2] || 'boards'; app.innerHTML = topbar() + shell(viewWs(w, tab), 'w:' + w.id + ':' + tab); document.title = w.name + ' | REA'; return; }
+    if (w) { openWs.add(w.id); const tab = parts[2] || 'boards'; app.innerHTML = topbar() + shell(viewWs(w, tab), 'w:' + w.id + ':' + tab); document.title = w.name + ' | MeuDia'; return; }
   }
-  if (parts[0] === 'templates') { app.innerHTML = topbar() + shell(viewTemplates(), 'templates'); document.title = 'Templates | REA'; return; }
-  if (parts[0] === 'home') { app.innerHTML = topbar() + shell(viewStart(), 'home'); document.title = 'Início | REA'; return; }
-  if (parts[0] === 'hoje') { app.innerHTML = topbar() + shell(viewHoje(), 'hoje'); document.title = 'Hoje | REA'; return; }
+  if (parts[0] === 'templates') { app.innerHTML = topbar() + shell(viewTemplates(), 'templates'); document.title = 'Templates | MeuDia'; return; }
+  if (parts[0] === 'home') { app.innerHTML = topbar() + shell(viewStart(), 'home'); document.title = 'Início | MeuDia'; return; }
+  if (parts[0] === 'hoje') { app.innerHTML = topbar() + shell(viewHoje(), 'hoje'); document.title = 'Hoje | MeuDia'; return; }
   if (parts[0] === 'metas') {
     if (parts[1] == null || !areasList()[+parts[1]]) return nav('boards');
-    app.innerHTML = topbar() + shell(viewMetas(+parts[1]), 'boards'); document.title = 'Metas | REA'; return;
+    app.innerHTML = topbar() + shell(viewMetas(+parts[1]), 'boards'); document.title = 'Metas | MeuDia'; return;
   }
-  if (parts[0] === 'calendario') { app.innerHTML = topbar() + shell(viewCal(), 'calendario'); document.title = 'Calendário | REA'; return; }
-  if (parts[0] === 'locais') { app.innerHTML = topbar() + shell(viewLocais(), 'locais'); document.title = 'Locais | REA'; return; }
+  if (parts[0] === 'calendario') { app.innerHTML = topbar() + shell(viewCal(), 'calendario'); document.title = 'Calendário | MeuDia'; return; }
+  if (parts[0] === 'locais') { app.innerHTML = topbar() + shell(viewLocais(), 'locais'); document.title = 'Locais | MeuDia'; return; }
   if (parts[0] !== 'boards') return nav('/boards');
   app.innerHTML = topbar() + shell(viewBoards(ws), 'boards');
-  document.title = 'Quadros | REA';
+  document.title = 'Quadros | MeuDia';
 }
 function focusFirst() { const el = app.querySelector('[autofocus]'); if (el) el.focus(); }
 
@@ -691,7 +693,7 @@ function viewLanding() {
     <p>Quadros, listas e cartões para você e sua equipe saírem do caos e entregarem mais — do celular ao computador.</p>
     <form data-f="landing"><input name="email" type="email" placeholder="E-mail" required><button class="btn primary lg">Cadastre-se — é grátis!</button></form>
     ${SHOW_DOWNLOAD ? `<div class="dl-box"><a class="btn outline lg" href="${DOWNLOAD_URL}" target="_blank" rel="noopener">⬇️ Baixar para Windows</a>
-      <span class="muted sm">Instala o REA no computador, com ícone na Área de Trabalho. Grátis.</span></div>` : ''}
+      <span class="muted sm">Instala o MeuDia no computador, com ícone na Área de Trabalho. Grátis.</span></div>` : ''}
   </div>
   <div class="phone"><div class="phone-in"><div class="phone-top">Hoje <span style="color:var(--primary);font-size:16px">⋯</span></div>
     <div class="phone-body">
@@ -708,13 +710,13 @@ function viewLanding() {
       <div class="feat"><div class="fi" style="background:#fff7d6">⚡</div><b>Templates</b>Comece em segundos com modelos de projetos, finanças e conteúdo.</div>
       <div class="feat"><div class="fi" style="background:#ffeceb">👥</div><b>Equipe</b>Áreas de trabalho com membros e convites por e-mail.</div>
     </div></section>
-  <footer class="lp-foot">© ${new Date().getFullYear()} REA · Feito para organizar sua vida e seu trabalho.</footer>`;
+  <footer class="lp-foot">© ${new Date().getFullYear()} MeuDia · Feito para organizar sua vida e seu trabalho.</footer>`;
 }
 
 /* ---------- auth (e-mail first) ---------- */
 function viewAuth(mode) {
   const s = mode === 'signup';
-  document.title = (s ? 'Cadastre-se' : 'Entrar') + ' | REA';
+  document.title = (s ? 'Cadastre-se' : 'Entrar') + ' | MeuDia';
   let form;
   if (auth.step === 'email') form = `
     <h1>${s ? 'Cadastre-se para continuar' : 'Entre para continuar'}</h1>
@@ -738,8 +740,11 @@ function viewAuth(mode) {
   else if (auth.step === 'reset') form = `
     <h1>Criar uma nova senha</h1>
     <div class="who-email">${I.user}<span>${esc(auth.email)}</span><a href="#" data-a="authBack">Alterar</a></div>
-    <p class="muted sm" style="margin-bottom:12px">Seus quadros ficam salvos só neste computador, então você pode criar uma nova senha aqui mesmo. Nada é apagado.</p>
+    <p class="muted sm" style="margin-bottom:12px">Para confirmar que é você, digite o <b>telefone (WhatsApp)</b> que você usou no cadastro. Seus quadros não são apagados.</p>
     <form data-f="authReset">
+      ${(() => { const ru = db.users.find(x => x.email.toLowerCase() === auth.email); return ru && ru.phone ? `<label class="lbl">Telefone cadastrado (com DDD) <em>*</em></label>
+      <input class="inp" name="phone" type="tel" inputmode="tel" placeholder="ex.: 12 98765-4321" required autocomplete="tel" autofocus>
+      <p class="muted sm" style="margin:-4px 0 10px">Termina em •••• ${esc(ru.phone.slice(-4))}</p>` : ''; })()}
       <label class="lbl">Nova senha <em>*</em></label>
       <input class="inp" name="p1" type="password" placeholder="Mínimo de 6 caracteres" minlength="6" required autocomplete="new-password" autofocus>
       <label class="lbl">Repita a nova senha <em>*</em></label>
@@ -753,8 +758,15 @@ function viewAuth(mode) {
     <form data-f="authCreate">
       <label class="lbl">Nome completo <em>*</em></label>
       <input class="inp" name="name" placeholder="Seu nome" required autocomplete="name" autofocus>
+      <label class="lbl">Telefone / WhatsApp (com DDD) <em>*</em></label>
+      <input class="inp" name="phone" type="tel" inputmode="tel" placeholder="ex.: 12 98765-4321" required autocomplete="tel">
+      <label class="lbl">Endereço <em>*</em></label>
+      <input class="inp" name="address" placeholder="Rua, número, bairro, cidade" required autocomplete="street-address">
       <label class="lbl">Senha <em>*</em></label>
       <input class="inp" name="password" type="password" placeholder="Mínimo de 6 caracteres" minlength="6" required autocomplete="new-password">
+      <label class="lbl">Repita a senha <em>*</em></label>
+      <input class="inp" name="password2" type="password" placeholder="Digite de novo" minlength="6" required autocomplete="new-password">
+      <p class="muted sm" style="margin:-2px 0 8px">O telefone serve para os lembretes no WhatsApp e para confirmar que é você se esquecer a senha.</p>
       <div class="err" id="authErr"></div>
       <button class="btn primary block lg" style="font-size:15px;padding:10px">Cadastrar</button>
     </form>`;
@@ -805,7 +817,7 @@ function acceptInvites(u) {
 
 /* ---------- onboarding ---------- */
 function viewOnboard() {
-  document.title = 'Crie sua Área de Trabalho | REA';
+  document.title = 'Crie sua Área de Trabalho | MeuDia';
   const hasWs = myWorkspaces().length > 0;
   const onbWs = onb.wsId && db.workspaces.find(x => x.id === onb.wsId);
   const stepBar = `<div class="steps">${[1,2,3].map(i => `<i class="${i <= onb.step ? 'on' : ''}"></i>`).join('')}</div>`;
@@ -822,7 +834,7 @@ function viewOnboard() {
     </form>`;
   if (onb.step === 2) body = `
     <h1>Convide sua equipe</h1>
-    <p class="lead">Adicione os e-mails dos colegas (separados por vírgula ou um por linha). Quando eles se cadastrarem no REA com esse e-mail, entram automaticamente.</p>
+    <p class="lead">Adicione os e-mails dos colegas (separados por vírgula ou um por linha). Quando eles se cadastrarem no MeuDia com esse e-mail, entram automaticamente.</p>
     <form data-f="onb2">
       <label class="field"><span>Membros da Área de Trabalho</span><textarea name="emails" rows="4" placeholder="ex.: maria@empresa.com" autofocus></textarea></label>
       <button class="btn primary block">Convidar à Área de Trabalho</button>
@@ -906,8 +918,8 @@ function viewBoards(ws) {
   const recent = bs.filter(b => b.viewedAt).sort((a, b) => b.viewedAt - a.viewedAt).slice(0, 4);
   const starred = bs.filter(b => b.starred);
   return `${u.hideTpl ? '' : `<div class="tpl-banner"><button class="x" data-a="hideTpl" title="Fechar">✕</button>
-      <h2>${LOGO.replace('<svg', '<svg style="width:30px;height:30px"')} Templates do REA</h2>
-      <div class="row top"><span class="muted" style="font-size:15px">Comece com um template e deixe o REA montar as listas e cartões para você.</span><div class="spacer"></div><a class="btn outline" href="#templates">Ver todos</a></div>
+      <h2>${LOGO.replace('<svg', '<svg style="width:30px;height:30px"')} Templates do MeuDia</h2>
+      <div class="row top"><span class="muted" style="font-size:15px">Comece com um template e deixe o MeuDia montar as listas e cartões para você.</span><div class="spacer"></div><a class="btn outline" href="#templates">Ver todos</a></div>
       <div class="tpl-grid">${TEMPLATES.slice(0, 4).map(t => tplCard(t)).join('')}</div></div>`}
     <section class="panel metas-panel">${metasSection()}</section>
     ${starred.length ? `<div class="sec-title"><span style="font-size:22px">☆</span> Quadros com estrela</div><div class="grid">${starred.map(tile).join('')}</div>` : ''}
@@ -919,7 +931,7 @@ function viewBoards(ws) {
 }
 function viewTemplates() {
   const list = TEMPLATES.filter(t => !tplCat || t.cat === tplCat);
-  return `<div class="sec-title">${I.tpl} Templates</div><p class="muted" style="margin:-8px 0 22px;font-size:15px">Escolha um modelo pronto. O REA cria o quadro com as listas e alguns cartões de exemplo.</p>
+  return `<div class="sec-title">${I.tpl} Templates</div><p class="muted" style="margin:-8px 0 22px;font-size:15px">Escolha um modelo pronto. O MeuDia cria o quadro com as listas e alguns cartões de exemplo.</p>
     <h3 style="margin-bottom:12px">Categorias em destaque</h3>
     <div class="cats">${TPL_CATS.map(([n, g]) => `<button class="cat ${tplCat === n ? 'on' : ''}" style="background:${g}" data-a="tplCat" data-c="${n}">${n}</button>`).join('')}</div>
     <h3 style="margin-bottom:12px">Templates de quadros${tplCat ? ' — ' + tplCat : ''}</h3>
@@ -1201,7 +1213,7 @@ function gcalUrl(b, l, c) {
     const s = new Date(c.due + 'T' + c.dueTime + ':00'), e = new Date(s.getTime() + 30 * 60000);
     dates = ymd(s) + hm(s) + '/' + ymd(e) + hm(e);
   } else { const next = new Date(c.due + 'T12:00:00'); next.setDate(next.getDate() + 1); dates = c.due.replace(/-/g, '') + '/' + ymd(next); }
-  const details = [c.desc, c.checklist.length ? 'Checklist:\n' + c.checklist.map(i => (i.done ? '☑ ' : '☐ ') + i.text).join('\n') : '', `Quadro: ${b.title} · Lista: ${l.title} (REA)`].filter(Boolean).join('\n\n');
+  const details = [c.desc, c.checklist.length ? 'Checklist:\n' + c.checklist.map(i => (i.done ? '☑ ' : '☐ ') + i.text).join('\n') : '', `Quadro: ${b.title} · Lista: ${l.title} (MeuDia)`].filter(Boolean).join('\n\n');
   const p = { action: 'TEMPLATE', text: '🔔 ' + c.title, dates, details };
   try { p.ctz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { }
   return 'https://calendar.google.com/calendar/render?' + new URLSearchParams(p).toString();
@@ -1213,11 +1225,11 @@ function waUrl(text) {
 }
 function cardWaText(b, l, c) {
   const pend = c.checklist.filter(i => !i.done).map(i => '• ' + i.text);
-  return [`🔔 *Lembrete REA*`, `*${c.title}*`, c.due ? `📅 Vence: ${dueLabel(c)}` : '', `📋 ${b.title} · ${l.title}`,
+  return [`🔔 *Lembrete MeuDia*`, `*${c.title}*`, c.due ? `📅 Vence: ${dueLabel(c)}` : '', `📋 ${b.title} · ${l.title}`,
     c.desc ? c.desc.slice(0, 300) : '', pend.length ? 'Falta:\n' + pend.slice(0, 10).join('\n') : ''].filter(Boolean).join('\n');
 }
 function dueListWaText(items) {
-  return ['🔔 *Prazos do REA*', ...items.map(x => `${x.late ? '⚠️' : '📅'} ${dueLabel(x.c)} — *${x.c.title}* (${x.b.title})`)].join('\n');
+  return ['🔔 *Prazos do MeuDia*', ...items.map(x => `${x.late ? '⚠️' : '📅'} ${dueLabel(x.c)} — *${x.c.title}* (${x.b.title})`)].join('\n');
 }
 const WA_ICON = '<svg width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#25d366"/><path d="M8.5 7.5c.3-.3.8-.3 1 .1l.9 1.8c.1.3 0 .6-.2.8l-.6.6c.6 1.3 1.7 2.4 3 3l.6-.6c.2-.2.5-.3.8-.2l1.8.9c.4.2.4.7.1 1l-.8.8c-.6.6-1.6.7-2.4.3-2.2-1-3.9-2.7-4.9-4.9-.4-.8-.3-1.8.3-2.4z" fill="#fff"/></svg>';
 const GCAL_ICON = '<svg width="16" height="16" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2" fill="#fff" stroke="#4285f4" stroke-width="2"/><path d="M3 9h18" stroke="#4285f4" stroke-width="2"/><text x="12" y="18.5" font-size="8" font-weight="700" text-anchor="middle" fill="#4285f4" font-family="Arial">31</text></svg>';
@@ -1271,14 +1283,14 @@ const A = {
     '<b>Criar credenciais → ID do cliente OAuth</b>, tipo <b>Aplicativo da Web</b>.',
     `Em <b>Origens JavaScript autorizadas</b>, adicione <code>http://localhost:5173</code>.`,
     'Cole o ID no arquivo <code>config.js</code> (REA_GOOGLE_CLIENT_ID).',
-    'Abra o REA pelo servidor (<code>node server.js</code>) — o Google não funciona com o arquivo aberto direto.']),
+    'Abra o MeuDia pelo servidor (<code>node server.js</code>) — o Google não funciona com o arquivo aberto direto.']),
   msHelp: () => providerHelp('Login com Microsoft', MS_ICON, [
     'O login com Microsoft precisa de um app registrado no <b>portal.azure.com</b> (Microsoft Entra ID → Registros de aplicativo).',
     'Crie o registro com plataforma <b>SPA</b> e URI de redirecionamento <code>http://localhost:5173</code>.',
-    'Esse recurso será ligado numa próxima versão do REA usando esse ID.']),
+    'Esse recurso será ligado numa próxima versão do MeuDia usando esse ID.']),
   passkeyHelp: () => providerHelp('Chave de acesso', I.key, [
     'Chaves de acesso (passkeys) exigem um servidor seguro (HTTPS) para registrar sua digital ou PIN do Windows.',
-    'Quando o REA for publicado online, essa opção poderá ser ativada.']),
+    'Quando o MeuDia for publicado online, essa opção poderá ser ativada.']),
   logout: () => { db.session = null; ssSet(null); save(); closeModal(); auth = { step: 'email', email: '', remember: true }; nav('/'); },
   userMenu: t => { const u = me(); anchorMenu(t, `<h4>Conta</h4><div class="who">${avatar(u, 'lg')}<div><b>${esc(u.name)}</b><div class="muted sm">${SYNC ? '☁️ Sincronizado com sua conta do claude.ai' : esc(u.email)}</div></div></div>
     <a class="item" href="#home">Início</a><a class="item" href="#boards">Meus quadros</a><button class="item" data-a="newWs">Criar Área de Trabalho</button>
@@ -1291,7 +1303,7 @@ const A = {
     <a class="item" href="#templates"><b>Começar com um template</b><small>Comece mais rápido com um modelo pronto.</small></a>
     <button class="item" data-a="newWs"><b>${I.user} Criar Área de Trabalho</b><small>Reúna sua equipe e seus quadros.</small></button>`),
   notifMenu: t => { const d = dueSoon(); anchorMenu(t, `<h4>Notificações</h4>${d.length ? d.map(x => `<a class="item" href="#b-${x.b.id}-c-${x.c.id}"><b>${esc(x.c.title)}</b><small>${x.late ? '⚠️ Em atraso desde' : '🕒 Vence em'} ${fmtD(x.c.due)} · ${esc(x.b.title)}</small></a>`).join('') : '<p class="muted" style="padding:8px">Nenhuma notificação. Prazos próximos aparecem aqui.</p>'}`); },
-  newsMenu: t => anchorMenu(t, `<h4>Novidades do REA</h4><div style="padding:4px 8px;line-height:1.6">✨ Templates prontos<br>💬 Comentários e atividade nos cartões<br>👥 Membros nos cartões<br>🖼️ Foto própria como fundo do quadro<br>🔎 Pesquisa de quadros e cartões</div>`),
+  newsMenu: t => anchorMenu(t, `<h4>Novidades do MeuDia</h4><div style="padding:4px 8px;line-height:1.6">✨ Templates prontos<br>💬 Comentários e atividade nos cartões<br>👥 Membros nos cartões<br>🖼️ Foto própria como fundo do quadro<br>🔎 Pesquisa de quadros e cartões</div>`),
   helpMenu: () => openModal(`<div class="modal"><button class="x close" data-a="closeModal">✕</button><h2>${I.help} Ajuda e atalhos</h2>
     <div style="line-height:2"><kbd>/</kbd> pesquisar<br><kbd>Esc</kbd> fechar janelas<br><kbd>Enter</kbd> salvar cartão/título<br><kbd>Ctrl</kbd>+<kbd>Enter</kbd> salvar comentário<br>Arraste cartões e listas para reorganizar.</div>
     <p class="muted sm" style="margin-top:12px">Seus dados ficam neste navegador. Use “Fazer backup dos dados” no menu da conta para guardar uma cópia.</p></div>`),
@@ -1416,18 +1428,23 @@ const F = {
   },
   async authReset(f, d) {
     const err = document.getElementById('authErr');
-    if (d.p1 !== d.p2) { err.textContent = 'As duas senhas não são iguais. Digite de novo.'; return; }
     const u = db.users.find(x => x.email.toLowerCase() === auth.email);
     if (!u) { auth.step = 'create'; render(); return; }
+    if (u.phone && normPhone(d.phone) !== u.phone) { err.textContent = 'Esse telefone não é o do cadastro. Confira o DDD e o número.'; return; }
+    if (d.p1 !== d.p2) { err.textContent = 'As duas senhas não são iguais. Digite de novo.'; return; }
     u.salt = uid(); u.pass = await sha(d.p1, u.salt);
     startSession(u, auth.remember); auth.step = 'email'; toast('Nova senha salva');
     nav(myWorkspaces().length ? '/boards' : '/comecar');
   },
   async authCreate(f, d) {
     if (db.users.some(u => u.email.toLowerCase() === auth.email)) { auth.step = 'password'; render(); return; }
+    const err = document.getElementById('authErr'), phone = normPhone(d.phone);
+    if (!phone) { err.textContent = 'Telefone inválido. Digite o DDD e o número, ex.: 12 98765-4321.'; return; }
+    if (d.password !== d.password2) { err.textContent = 'As duas senhas não são iguais. Digite de novo.'; return; }
     const salt = uid();
-    const u = { id: uid(), name: d.name.trim(), email: auth.email, salt, pass: await sha(d.password, salt), provider: 'email', created: Date.now() };
+    const u = { id: uid(), name: d.name.trim(), email: auth.email, phone, whats: phone, address: d.address.trim(), salt, pass: await sha(d.password, salt), provider: 'email', created: Date.now() };
     db.users.push(u); acceptInvites(u); startSession(u, auth.remember); auth.step = 'email';
+    if (u.address) { db.extra = db.extra || {}; if (!db.extra.home) db.extra.home = u.address; save(); }
     onb = { step: 1, wsId: null };
     nav(myWorkspaces().length ? '/boards' : '/comecar');
   },
@@ -1630,7 +1647,7 @@ document.addEventListener('click', e => { if (Date.now() < suppressClickUntil) {
 /* ==========================================================================
    FOCO E METAS (trazido do app "JUAN — Foco e Metas"): Hoje, Metas por áreas,
    Calendário, Locais (Google Maps), prioridade, timer de foco e lembretes.
-   Os cartões do REA são as tarefas/metas: o checklist são os "passos pequenos".
+   Os cartões do MeuDia são as tarefas/metas: o checklist são os "passos pequenos".
    ========================================================================== */
 const PRIO = { r: ['🔴', 'Prioridade máxima', '#dc2626'], y: ['🟡', 'Alerta', '#d97706'], g: ['🟢', 'Tranquilo', '#16a34a'] };
 const AREAS_DEF = [
@@ -1717,7 +1734,7 @@ function donut(f) {
     <div>${ST_NAMES.map((s, k) => `<div class="kv"><span><span style="color:${ST_COL[k]}">●</span> ${s}</span><b>${f.n[k]} (${Math.round(f.n[k] / T0 * 100)}%)</b></div>`).join('')}</div></div>`;
 }
 // E-mail: abre o programa de e-mail com o lembrete pronto
-function mailUrl(b, l, c) { return 'mailto:?subject=' + encodeURIComponent('Lembrete REA: ' + c.title) + '&body=' + encodeURIComponent(cardWaText(b, l, c).replace(/\*/g, '')); }
+function mailUrl(b, l, c) { return 'mailto:?subject=' + encodeURIComponent('Lembrete MeuDia: ' + c.title) + '&body=' + encodeURIComponent(cardWaText(b, l, c).replace(/\*/g, '')); }
 const shareBtns = x => `<a class="btn sm wa" href="${esc(waUrl(cardWaText(x.b, x.l, x.c)))}" target="_blank" rel="noopener">${WA_ICON} WhatsApp</a>
   <a class="btn sm" href="${esc(mailUrl(x.b, x.l, x.c))}">✉️ E-mail</a>`;
 // Uma meta = um cartão com área: descrição, onde vou (local), arquivos, concluída ou não, WhatsApp e e-mail
@@ -1817,7 +1834,7 @@ async function sendToGTasks(cid) {
   const x = findAny(cid); if (!x) return;
   try {
     const tok = await tasksToken();
-    const body = { title: x.c.title, notes: [x.c.desc, x.c.checklist.filter(i => !i.done).map(i => '• ' + i.text).join('\n'), `Quadro: ${x.b.title} · ${x.l.title} (REA)`].filter(Boolean).join('\n\n') };
+    const body = { title: x.c.title, notes: [x.c.desc, x.c.checklist.filter(i => !i.done).map(i => '• ' + i.text).join('\n'), `Quadro: ${x.b.title} · ${x.l.title} (MeuDia)`].filter(Boolean).join('\n\n') };
     if (x.c.due) body.due = x.c.due + 'T00:00:00.000Z';
     const r = await fetch('https://tasks.googleapis.com/tasks/v1/lists/@default/tasks', { method: 'POST', headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     if (!r.ok) throw new Error(r.status === 403 ? 'a API do Google Tarefas não está liberada' : 'erro ' + r.status);
@@ -1825,7 +1842,7 @@ async function sendToGTasks(cid) {
   } catch (e) { toast('Não foi possível enviar ao Google Tarefas: ' + e.message); }
 }
 
-/* ---------- Lembrete na tela (com o REA aberto) ---------- */
+/* ---------- Lembrete na tela (com o MeuDia aberto) ---------- */
 function checkReminders() {
   if (!me()) return; const now = new Date(); let hit = false;
   allCards().forEach(x => { const c = x.c; if (c.due && c.dueTime && !c.done && !c.reminded && dueEnd(c) <= now && now - dueEnd(c) < 864e5) { c.reminded = true; hit = true; toast('🔔 Lembrete: ' + c.title + (x.c.place ? ' · 📍 ' + x.c.place : ''), 9000); } });
@@ -1895,7 +1912,7 @@ document.addEventListener('change', e => {
   if (t.id === 'cmPlace') { const v = t.value.trim(); rememberPlace(v); set('place', v, v ? `definiu o local: ${v}` : 'removeu o local'); }
 });
 
-/* ---------- sincronização (quando o REA abre pelo link do claude.ai) ----------
+/* ---------- sincronização (quando o MeuDia abre pelo link do claude.ai) ----------
    Os dados ficam no armazenamento privado da sua conta (data/users/<seu id>/...):
    só você vê, e aparecem iguais no PC e no celular. Documentos: "core" (áreas e
    preferências), "b-<id>" (cada quadro) e "i-<id>" (foto de fundo do quadro). */
