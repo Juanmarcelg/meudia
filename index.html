@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MeuDia — Organize tudo</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0d9488">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MeuDia">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d9488'/%3E%3Crect x='7' y='7' width='7' height='16' rx='2' fill='white'/%3E%3Crect x='18' y='7' width='7' height='10' rx='2' fill='white'/%3E%3Ccircle cx='21.5' cy='22' r='3' fill='%23fde047'/%3E%3C/svg%3E">
 <script>window.REA_GOOGLE_CLIENT_ID = "19402835330-lv1l6dom247vl33v9a0r6a15b3vqvu3c.apps.googleusercontent.com";</script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -714,6 +721,34 @@ function viewLanding() {
 }
 
 /* ---------- auth (e-mail first) ---------- */
+const OBJETIVOS = ['Organizar meu dia a dia', 'Trabalho / minha empresa', 'Estudos', 'Finanças e contas', 'Saúde e exercícios', 'Projetos pessoais', 'Equipe / família'];
+// Campos do cadastro: nome, telefone, WhatsApp, objetivo e endereço (opcional). Usado no cadastro por e-mail e ao completar o login do Google.
+function profileFields(u) {
+  const ph = u.phone ? u.phone.replace(/^55/, '') : '', wa = u.whats ? u.whats.replace(/^55/, '') : '';
+  const same = !u.whats || u.whats === u.phone;
+  return `<label class="lbl">Nome completo <em>*</em></label>
+      <input class="inp" name="name" placeholder="Seu nome" required autocomplete="name" value="${esc(u.name || '')}" ${u.name ? '' : 'autofocus'}>
+      <label class="lbl">Telefone (com DDD) <em>*</em></label>
+      <input class="inp" name="phone" type="tel" inputmode="tel" placeholder="ex.: 12 98765-4321" required autocomplete="tel" value="${esc(ph)}" ${u.name ? 'autofocus' : ''}>
+      <label class="chk"><input type="checkbox" name="sameWa" ${same ? 'checked' : ''} onchange="var b=this.form.querySelector('.wa-box');b.hidden=this.checked;b.querySelector('input').required=!this.checked"> Meu WhatsApp é este mesmo número</label>
+      <div class="wa-box" ${same ? 'hidden' : ''}><label class="lbl">WhatsApp (com DDD) <em>*</em></label>
+      <input class="inp" name="whats" type="tel" inputmode="tel" placeholder="ex.: 12 98765-4321" value="${esc(same ? '' : wa)}" ${same ? '' : 'required'}></div>
+      <label class="lbl">Qual é o seu objetivo? <em>*</em></label>
+      <input class="inp" name="goal" list="goalList" placeholder="Escolha ou escreva" required maxlength="120" value="${esc(u.goal || '')}">
+      <datalist id="goalList">${OBJETIVOS.map(o => `<option value="${esc(o)}">`).join('')}</datalist>
+      <label class="lbl">Endereço <span class="muted">(opcional)</span></label>
+      <input class="inp" name="address" placeholder="Rua, número, bairro, cidade" autocomplete="street-address" value="${esc(u.address || '')}">`;
+}
+// Lê e confere os campos acima. Devolve { erro } ou os dados prontos.
+function readProfile(d) {
+  const phone = normPhone(d.phone);
+  if (!phone) return { erro: 'Telefone inválido. Digite o DDD e o número, ex.: 12 98765-4321.' };
+  const whats = d.sameWa ? phone : normPhone(d.whats);
+  if (!whats) return { erro: 'WhatsApp inválido. Digite o DDD e o número, ex.: 12 98765-4321.' };
+  const goal = String(d.goal || '').trim();
+  if (!goal) return { erro: 'Conte qual é o seu objetivo.' };
+  return { name: String(d.name || '').trim(), phone, whats, goal, address: String(d.address || '').trim() };
+}
 function viewAuth(mode) {
   const s = mode === 'signup';
   document.title = (s ? 'Cadastre-se' : 'Entrar') + ' | MeuDia';
@@ -756,20 +791,24 @@ function viewAuth(mode) {
     <h1>Crie sua conta</h1>
     <div class="who-email">${I.user}<span>${esc(auth.email)}</span><a href="#" data-a="authBack">Alterar</a></div>
     <form data-f="authCreate">
-      <label class="lbl">Nome completo <em>*</em></label>
-      <input class="inp" name="name" placeholder="Seu nome" required autocomplete="name" autofocus>
-      <label class="lbl">Telefone / WhatsApp (com DDD) <em>*</em></label>
-      <input class="inp" name="phone" type="tel" inputmode="tel" placeholder="ex.: 12 98765-4321" required autocomplete="tel">
-      <label class="lbl">Endereço <em>*</em></label>
-      <input class="inp" name="address" placeholder="Rua, número, bairro, cidade" required autocomplete="street-address">
+      ${profileFields({})}
       <label class="lbl">Senha <em>*</em></label>
       <input class="inp" name="password" type="password" placeholder="Mínimo de 6 caracteres" minlength="6" required autocomplete="new-password">
       <label class="lbl">Repita a senha <em>*</em></label>
       <input class="inp" name="password2" type="password" placeholder="Digite de novo" minlength="6" required autocomplete="new-password">
-      <p class="muted sm" style="margin:-2px 0 8px">O telefone serve para os lembretes no WhatsApp e para confirmar que é você se esquecer a senha.</p>
+      <p class="muted sm" style="margin:-2px 0 8px">O telefone serve para confirmar que é você se esquecer a senha. O WhatsApp recebe os lembretes.</p>
       <div class="err" id="authErr"></div>
       <button class="btn primary block lg" style="font-size:15px;padding:10px">Cadastrar</button>
     </form>`;
+  if (auth.step === 'finish') { const gu = db.users.find(x => x.id === auth.pendingId) || {}; form = `
+    <h1>Complete seu cadastro</h1>
+    <div class="who-email">${gu.picture ? `<img src="${esc(gu.picture)}" alt="" style="width:22px;height:22px;border-radius:50%">` : I.user}<span>${esc(gu.email || '')}</span></div>
+    <p class="muted sm" style="margin-bottom:10px">Você entrou com o Google. Falta só o telefone, o WhatsApp e o seu objetivo.</p>
+    <form data-f="authFinish">
+      ${profileFields(gu)}
+      <div class="err" id="authErr"></div>
+      <button class="btn primary block lg" style="font-size:15px;padding:10px">Concluir cadastro</button>
+    </form>`; }
   return `<div class="auth-bg"><div class="auth-card">
     <button class="back-btn" data-a="authBackBtn">← Voltar</button>
     <a href="#" data-a="toLanding">${logo()}</a>
@@ -781,7 +820,7 @@ function viewAuth(mode) {
     <div id="gbtn"></div>
     <button class="social" id="gfallback" data-a="googleHelp">${G_ICON} Google</button>
     ${LOCAL ? `<button class="social" data-a="msHelp">${MS_ICON} Microsoft</button>` : ''}` : ''}
-    <div class="auth-links">${s ? 'Já tem uma conta? <a href="#login">Entrar</a>' : 'Não tem uma conta? <a href="#signup">Cadastre-se</a>'}</div>
+    <div class="auth-links" ${auth.step === 'finish' ? 'hidden' : ''}>${s ?'Já tem uma conta? <a href="#login">Entrar</a>' : 'Não tem uma conta? <a href="#signup">Cadastre-se</a>'}</div>
     <div class="auth-foot">Seus dados ficam salvos neste navegador.</div>
   </div></div>`;
 }
@@ -804,6 +843,7 @@ function onGoogle(resp) {
     let u = db.users.find(x => x.email.toLowerCase() === String(p.email).toLowerCase());
     if (!u) { u = { id: uid(), name: p.name || p.email, email: String(p.email).toLowerCase(), provider: 'google', created: Date.now() }; db.users.push(u); }
     u.picture = p.picture || u.picture; u.googleSub = p.sub;
+    if (!u.phone || !u.goal) { save(); auth.step = 'finish'; auth.pendingId = u.id; auth.email = u.email; render(); focusFirst(); return; } // primeira vez: completa o cadastro
     acceptInvites(u); startSession(u, auth.remember);
     nav(myWorkspaces().length ? '/boards' : '/comecar');
   } catch (e) { const el = document.getElementById('authErr'); if (el) el.textContent = 'Não foi possível entrar com o Google.'; }
@@ -1295,6 +1335,7 @@ const A = {
   userMenu: t => { const u = me(); anchorMenu(t, `<h4>Conta</h4><div class="who">${avatar(u, 'lg')}<div><b>${esc(u.name)}</b><div class="muted sm">${SYNC ? '☁️ Sincronizado com sua conta do claude.ai' : esc(u.email)}</div></div></div>
     <a class="item" href="#home">Início</a><a class="item" href="#boards">Meus quadros</a><button class="item" data-a="newWs">Criar Área de Trabalho</button>
     <button class="item" data-a="waSetup">📱 Meu WhatsApp<small>${u.whats ? 'Lembretes vão para +' + esc(u.whats) : 'Salve seu número para os lembretes'}</small></button>
+    ${GH && !STANDALONE ? '<button class="item" data-a="installApp">📲 Instalar no celular / PC<small>Android, iPhone e computador</small></button>' : ''}
     <button class="item" data-a="cycleTheme">🌓 Tema: ${THEME_NAMES[u.theme || 'auto']}<small>Clique para trocar (Automático → Claro → Escuro)</small></button>
     ${SYNC ? '' : '<button class="item" data-a="profile">Perfil e visibilidade</button>'}<button class="item" data-a="exportData">Fazer backup dos dados</button><button class="item" data-a="importData">Restaurar backup</button>
     ${SYNC ? '' : '<div style="border-top:1px solid var(--line);margin:6px 0"></div><button class="item" data-a="logout">Sair</button>'}`); },
@@ -1307,9 +1348,21 @@ const A = {
   helpMenu: () => openModal(`<div class="modal"><button class="x close" data-a="closeModal">✕</button><h2>${I.help} Ajuda e atalhos</h2>
     <div style="line-height:2"><kbd>/</kbd> pesquisar<br><kbd>Esc</kbd> fechar janelas<br><kbd>Enter</kbd> salvar cartão/título<br><kbd>Ctrl</kbd>+<kbd>Enter</kbd> salvar comentário<br>Arraste cartões e listas para reorganizar.</div>
     <p class="muted sm" style="margin-top:12px">Seus dados ficam neste navegador. Use “Fazer backup dos dados” no menu da conta para guardar uma cópia.</p></div>`),
+  installApp: async () => {
+    if (installEvt) { installEvt.prompt(); const r = await installEvt.userChoice; installEvt = null; if (r.outcome === 'accepted') toast('MeuDia instalado!'); return; }
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    openModal(`<div class="modal"><button class="x close" data-a="closeModal">✕</button><h2>📲 Instalar o MeuDia</h2>
+      ${ios ? `<p style="margin-bottom:10px"><b>No iPhone / iPad</b> (use o <b>Safari</b>):</p>
+        <ol style="padding-left:20px;line-height:1.9"><li>Toque em <b>Compartilhar</b> (o quadrado com a setinha ↑).</li><li>Role e toque em <b>Adicionar à Tela de Início</b>.</li><li>Toque em <b>Adicionar</b>. Pronto: o ícone do MeuDia aparece na tela.</li></ol>`
+      : `<p style="margin-bottom:10px"><b>No Android</b> (use o <b>Chrome</b>):</p>
+        <ol style="padding-left:20px;line-height:1.9"><li>Toque nos <b>três pontinhos ⋮</b> lá em cima.</li><li>Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</li><li>Confirme. O ícone do MeuDia aparece junto com os outros apps.</li></ol>
+        <p style="margin:12px 0 6px"><b>No iPhone:</b> abra este site no Safari → Compartilhar ↑ → Adicionar à Tela de Início.</p>
+        <p class="muted sm">No computador: no Edge ou Chrome, clique no ícone de instalar na barra de endereço.</p>`}
+    </div>`);
+  },
   profile: () => { const u = me(); openModal(`<div class="modal"><button class="x close" data-a="closeModal">✕</button><h2>Perfil</h2>
-    <form data-f="profile"><label class="field"><span>Nome</span><input name="name" value="${esc(u.name)}" required></label>
-    <label class="field"><span>E-mail</span><input value="${esc(u.email)}" disabled></label>
+    <form data-f="profile" class="auth-card" style="box-shadow:none;padding:0;max-width:none;background:none">${profileFields(u)}
+    <label class="lbl">E-mail</label><input class="inp" value="${esc(u.email)}" disabled>
     <label class="upload">${I.img} Trocar foto de perfil<input type="file" accept="image/*" id="avatarFile"></label>
     <button class="btn primary block">Salvar</button></form></div>`); },
   exportData: () => {
@@ -1438,14 +1491,23 @@ const F = {
   },
   async authCreate(f, d) {
     if (db.users.some(u => u.email.toLowerCase() === auth.email)) { auth.step = 'password'; render(); return; }
-    const err = document.getElementById('authErr'), phone = normPhone(d.phone);
-    if (!phone) { err.textContent = 'Telefone inválido. Digite o DDD e o número, ex.: 12 98765-4321.'; return; }
+    const err = document.getElementById('authErr'), p = readProfile(d);
+    if (p.erro) { err.textContent = p.erro; return; }
     if (d.password !== d.password2) { err.textContent = 'As duas senhas não são iguais. Digite de novo.'; return; }
     const salt = uid();
-    const u = { id: uid(), name: d.name.trim(), email: auth.email, phone, whats: phone, address: d.address.trim(), salt, pass: await sha(d.password, salt), provider: 'email', created: Date.now() };
+    const u = { id: uid(), email: auth.email, ...p, salt, pass: await sha(d.password, salt), provider: 'email', created: Date.now() };
     db.users.push(u); acceptInvites(u); startSession(u, auth.remember); auth.step = 'email';
     if (u.address) { db.extra = db.extra || {}; if (!db.extra.home) db.extra.home = u.address; save(); }
     onb = { step: 1, wsId: null };
+    nav(myWorkspaces().length ? '/boards' : '/comecar');
+  },
+  authFinish(f, d) { // depois do login com Google: telefone, WhatsApp e objetivo
+    const u = db.users.find(x => x.id === auth.pendingId); if (!u) { auth.step = 'email'; render(); return; }
+    const p = readProfile(d); if (p.erro) { document.getElementById('authErr').textContent = p.erro; return; }
+    Object.assign(u, p, { name: p.name || u.name });
+    if (u.address) { db.extra = db.extra || {}; if (!db.extra.home) db.extra.home = u.address; }
+    acceptInvites(u); startSession(u, auth.remember); auth.step = 'email'; auth.pendingId = null;
+    onb = { step: 1, wsId: null }; toast('Cadastro concluído');
     nav(myWorkspaces().length ? '/boards' : '/comecar');
   },
   onb1(f, d) {
@@ -1466,7 +1528,7 @@ const F = {
     if (n.length < 12 || n.length > 13) { toast('Número inválido. Digite o DDD e o número, ex.: 12 98765-4321.'); return; }
     me().whats = n; save(); closeModal(); render(); toast('WhatsApp salvo');
   },
-  profile(f, d) { me().name = d.name.trim(); save(); closeModal(); render(); toast('Perfil atualizado'); },
+  profile(f, d) { const p = readProfile(d); if (p.erro) { toast(p.erro, 4000); return; } Object.assign(me(), p); save(); closeModal(); render(); toast('Perfil atualizado'); },
   newBoard(f, d) { const b = createBoard(d.ws, d.title.trim(), newBoardBg, newBoardTpl || d.tpl, newBoardImg); closeModal(); nav('/b/' + b.id); },
   addList(f, d) { const t = d.t.trim(); if (!t) return; currentBoard().lists.push({ id: uid(), title: t, cards: [] }); save(); render(); },
   addCard(f, d) {
@@ -1657,6 +1719,11 @@ const AREAS_DEF = [
 const AREA_COLORS = ['#3b82f6', '#22c55e', '#f97316', '#a855f7', '#ec4899', '#14b8a6', '#eab308', '#ef4444', '#94a3b8'];
 const ST_NAMES = ['A fazer', 'Em andamento', 'Fechado'], ST_COL = ['#3b82f6', '#f59e0b', '#22c55e'];
 const GH = /\.github\.io$/.test(location.hostname);                 // site publicado no GitHub Pages
+// App no celular (Android/iPhone): o site vira um app instalável (manifest.json + sw.js, só no GitHub)
+const STANDALONE = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+let installEvt = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
+if (GH && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 const GTASKS = () => GH && !!window.REA_GOOGLE_CLIENT_ID;           // Google Tarefas só no site (precisa de origem https)
 const todayStr = () => { const d = new Date(), p = x => String(x).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); };
 const fmtLong = ds => new Date(ds + 'T12:00:00').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
