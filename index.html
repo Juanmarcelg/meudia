@@ -618,7 +618,7 @@ const THEME_NAMES = { auto: 'Automático', light: 'Claro', dark: 'Escuro' };
 // LOCAL = rodando no PC pelo servidor (node server.js). Fora dele (link do claude.ai) o login do Google não está disponível.
 const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 // Botão "Baixar para Windows": aparece no site (http/https), não no programa instalado nem no PC local
-const DOWNLOAD_URL = 'https://github.com/juanmarcelg/rea/releases/latest/download/MeuDia-Instalador.exe';
+const DOWNLOAD_URL = 'https://juanmarcelg.github.io/rea/MeuDia-Instalador.exe';
 const SHOW_DOWNLOAD = /^https?:$/.test(location.protocol) && !LOCAL;
 const toRoute = p => String(p).replace(/^[#/]+/, '').replace(/\//g, '-');
 function nav(p) { p = toRoute(p); if (location.hash === '#' + p) render(); else location.hash = p; }
