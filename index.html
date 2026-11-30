@@ -495,6 +495,62 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;paddi
 }
 @media (max-width:380px){ .qa{font-size:13px;padding:10px} .qa svg{width:20px;height:20px} .hm-banner h2{font-size:21px} }
 [data-theme="dark"] .hm .cal-d.sel{background:#134e4a;color:#ccfbf1} [data-theme="dark"] .bnav a.on{background:#134e4a;color:#5eead4} [data-theme="dark"] .hm-h a{color:#4ade80}
+/* ===== Fluxograma: Início limpo, Nova tarefa, Tarefas, Quadros e Metas ===== */
+.mh-card{background:var(--bg);border-radius:20px;padding:14px;box-shadow:0 4px 18px rgba(15,23,42,.08);border:1px solid var(--line);color:var(--ink)}
+.mh-card-h{display:flex;align-items:center;gap:10px;margin-bottom:8px} .mh-card-h b{flex:1;font-size:16.5px} .mh-card-h svg{width:22px;height:22px} .mh-card-h .ico-e{font-size:20px}
+.mh-card-h a{color:#15803d;font-weight:600;font-size:13.5px;white-space:nowrap}
+.mh-date{color:var(--muted);font-size:13px;margin:-4px 0 10px} .mh-date::first-letter{text-transform:uppercase}
+.mh-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:6px}
+.mh-stats div{border-radius:14px;padding:10px 4px;text-align:center} .mh-stats b{display:block;font-size:22px;line-height:1.1} .mh-stats span{font-size:11.5px;font-weight:600}
+.mh-row{display:flex;align-items:center;gap:10px;padding:10px 2px;border-top:1px solid var(--line);color:var(--ink)} .mh-row i{width:10px;height:10px;border-radius:50%;flex:none}
+.mh-row span{flex:1;min-width:0} .mh-row b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14.5px} .mh-row small{color:var(--muted);font-size:12.5px} .mh-row em{font-style:normal;color:var(--muted);font-size:20px}
+.mh-empty{color:var(--muted);font-size:14px;padding:8px 2px;margin:0} .mh-more{display:block;text-align:center;padding:8px;color:#15803d;font-weight:600;font-size:13.5px}
+.mh-sub{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:8px 0 8px}
+.mh-boards{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:4px} .mh-boards::-webkit-scrollbar{display:none}
+.mh-board{flex:0 0 128px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);color:var(--ink);text-align:left;padding:0;font:inherit;cursor:pointer}
+.mh-board .th{display:block;height:52px;background-size:cover;background-position:center} .mh-board b{display:block;padding:8px 10px 0;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mh-board small{display:block;padding:0 10px 8px;color:var(--muted);font-size:12px} .mh-board.new{display:flex;align-items:center;justify-content:center;border:2px dashed #86efac;color:#15803d;font-weight:700;min-height:94px}
+.mh-meta{display:flex;align-items:center;gap:10px;padding:7px 2px;color:var(--ink)} .mh-meta .ic{width:36px;height:36px;border-radius:50%;border:2px solid;display:flex;align-items:center;justify-content:center;flex:none;font-size:17px}
+.mh-meta .tx{flex:1;min-width:0} .mh-meta .tx b{font-size:14px} .mh-meta .bar{display:block;height:7px;border-radius:9px;background:var(--line);margin-top:5px;overflow:hidden} .mh-meta .bar i{display:block;height:100%;border-radius:9px}
+.mh-meta .pc{font-weight:700;color:var(--muted);font-size:12.5px;width:38px;text-align:right}
+.nt-modal .nt-step{display:flex;align-items:center;gap:8px;font-weight:800;color:#15803d;margin:4px 0 8px} .nt-step i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px}
+.nt-modal select,.nt-modal input{width:100%}
+.tk{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.tk-h{display:flex;align-items:center;gap:10px} .tk-h>div{flex:1;min-width:0}
+.tk-f{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px} .tk-f::-webkit-scrollbar{display:none}
+.tk-f button{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 12px;font:inherit;font-weight:600;font-size:13px;cursor:pointer}
+.tk-f button.on{background:#16a34a;border-color:#16a34a;color:#fff} .tk-f small{opacity:.75}
+.tk-row{display:flex;align-items:center;gap:12px;padding:11px 2px;border-top:1px solid var(--line)} .tk-row:first-child{border-top:0}
+.tk-row input{width:20px;height:20px;accent-color:#16a34a;flex:none;margin:0} .tk-row a{flex:1;min-width:0;color:var(--ink)} .tk-row b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14.5px}
+.tk-row small{display:block;color:var(--muted);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .tk-row i{width:10px;height:10px;border-radius:50%;flex:none}
+.mh-ban2{display:flex;align-items:center;gap:12px;border-radius:22px;padding:16px 14px;color:#fff;background:radial-gradient(circle at 100% 50%,#4ade80 0,transparent 45%),linear-gradient(110deg,#0b8a46,#15a34a 60%,#22c55e);box-shadow:0 10px 24px rgba(21,128,61,.28)}
+.mh-ban2 .tr{position:relative;flex:none;width:54px;height:54px} .mh-ban2 .tr svg{width:54px;height:54px}
+.mh-ban2 .tr i{position:absolute;right:-10px;top:-6px;width:14px;height:14px;background:linear-gradient(#facc15,#facc15) 6px 0/3px 8px no-repeat,linear-gradient(#facc15,#facc15) 0 9px/8px 3px no-repeat;transform:rotate(25deg)}
+.mh-ban2 .tx{flex:1;min-width:0} .mh-ban2 h2{color:#fff;font-size:22px;margin:0;line-height:1.15} .mh-ban2 p{margin:3px 0 0;font-size:13px;line-height:1.3;color:#ecfdf5}
+.mh-ban2 button{flex:none;border:0;background:#fff;color:#166534;font:inherit;font-weight:700;font-size:13.5px;border-radius:999px;padding:10px 13px;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+.mh-card-h .gi{width:34px;height:34px;display:flex;align-items:center;justify-content:center;color:#16a34a;flex:none} .mh-card-h .gi svg{width:30px;height:30px}
+.mh-pill2{display:flex;align-items:center;gap:6px;background:#e7f8ee;color:#166534!important;border-radius:999px;padding:7px 12px;font-weight:700} .mh-pill2 svg{width:17px;height:17px}
+.mh-ok{display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 0 8px} .mh-ok svg{width:150px;height:100px} .mh-ok b{font-size:19px;margin-top:4px} .mh-ok span{color:var(--muted);font-size:14.5px}
+.mh-qm{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mh-qm a{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;border-radius:18px;padding:14px 10px;color:var(--ink)} .mh-qm a.g{background:#ecfdf3} .mh-qm a.p{background:#f5f0ff}
+.mh-qm .ic{width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center} .mh-qm .g .ic{background:#d1fadf} .mh-qm .p .ic{background:#ead9ff;color:#9333ea} .mh-qm .ic svg{width:36px;height:36px}
+.mh-qm b{font-size:15px} .mh-qm small{color:var(--muted);font-size:12.5px;line-height:1.3;flex:1}
+.mh-qm em{font-style:normal;font-weight:700;font-size:13.5px;border-radius:999px;padding:8px 0;width:100%;margin-top:6px} .mh-qm .g em{background:#c9f5d9;color:#14532d} .mh-qm .p em{background:#e5d4fb;color:#3b0764}
+.tk-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--soft);border-radius:14px;padding:4px}
+.tk-tabs button{border:0;background:none;border-radius:10px;padding:9px 4px;font:inherit;font-weight:700;font-size:13px;color:var(--ink2);cursor:pointer} .tk-tabs button.on{background:var(--bg);color:#15803d;box-shadow:0 2px 6px rgba(15,23,42,.1)}
+.tk-gcal{border:1px dashed #86efac;background:#f0fdf4;color:#166534;border-radius:14px;padding:10px 12px;font:inherit;font-weight:600;font-size:13px;text-align:left;cursor:pointer}
+.tk-bh{display:flex;align-items:center;gap:10px;margin-bottom:6px} .tk-bh .th{width:34px;height:34px;border-radius:10px;flex:none;background-size:cover} .tk-bh a{flex:1;min-width:0;color:var(--ink)} .tk-bh b{font-size:16px}
+.tk-list{margin-top:6px} .tk-lh{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding:6px 2px 2px} .tk-lh small{background:var(--soft);border-radius:9px;padding:1px 7px;margin-left:4px}
+.tk-list .tk-row:first-of-type{border-top:0} .tk-mv{flex:none;max-width:92px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:12.5px;padding:6px 4px}
+.nt-add{display:flex;flex-direction:column;gap:8px} .nt-add textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;resize:vertical;background:var(--bg);color:var(--ink)}
+.note{background:#fffbeb;border:1px solid #fde68a;border-radius:16px;padding:12px 14px;color:#422006} .note p{white-space:pre-wrap;margin:0 0 8px;font-size:14.5px} .note .row{gap:6px;flex-wrap:wrap}
+[data-theme="dark"] .note{background:#3b2f0a;border-color:#713f12;color:#fef3c7} [data-theme="dark"] .mh-qm a.g{background:#052e16} [data-theme="dark"] .mh-qm a.p{background:#2e1065} [data-theme="dark"] .tk-gcal{background:#052e16;color:#bbf7d0}
+@media (max-width:900px){ body.has-bnav .toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))} }
+.qm-head{display:none}
+@media (max-width:900px){ .qm-head{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+  .qm-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px} .qm-tabs button{border:0;border-radius:14px;padding:12px 8px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;background:#dcfce7;color:#166534}
+  .qm-tabs button+button{background:#f3e8ff;color:#6b21a8} }
+[data-theme="dark"] .qm-tabs button{background:#14532d;color:#dcfce7} [data-theme="dark"] .qm-tabs button+button{background:#3b0764;color:#f3e8ff}
 /* ===== Início do celular (igual ao modelo do usuário) ===== */
 .mh{display:none}
 @media (max-width:900px){
@@ -807,7 +863,8 @@ function render() {
   }
   if (parts[0] === 'templates') { app.innerHTML = topbar() + shell(viewTemplates(), 'templates'); document.title = 'Templates | MeuDia'; return; }
   if (parts[0] === 'config') { app.innerHTML = topbar() + shell(viewConfig(), 'config'); document.title = 'Configurações | MeuDia'; return; }
-  if (parts[0] === 'home') { app.innerHTML = topbar() + shell(viewStart(), 'home'); document.title = 'Início | MeuDia'; return; }
+  if (parts[0] === 'home') { app.innerHTML = topbar() + shell(viewStart(), 'home'); document.title = 'Início | MeuDia'; setTimeout(dailyReminder, 700); return; }
+  if (parts[0] === 'tarefas') { app.innerHTML = topbar() + shell(viewTarefas(), 'tarefas'); document.title = 'Tarefas | MeuDia'; return; }
   if (parts[0] === 'hoje') { app.innerHTML = topbar() + shell(viewHoje(), 'hoje'); document.title = 'Hoje | MeuDia'; return; }
   if (parts[0] === 'metas') {
     if (parts[1] == null || !areasList()[+parts[1]]) return nav('boards');
@@ -1071,7 +1128,7 @@ function shell(content, active) {
       <a class="side-link ${active === 'home' ? 'on' : ''}" href="#home">${I.home} Início</a>
       <a class="side-link ${active === 'boards' ? 'on' : ''}" href="#boards">${I.boards} Quadros e Metas</a>
       <a class="side-link ${active === 'templates' ? 'on' : ''}" href="#templates">${I.tpl} Templates</a>
-      <a class="side-link ${active === 'hoje' ? 'on' : ''}" href="#hoje"><span class="ico-e">☀️</span> Hoje (foco)</a>      <a class="side-link ${active === 'calendario' ? 'on' : ''}" href="#calendario"><span class="ico-e">📅</span> Calendário</a>
+      <a class="side-link ${active === 'hoje' ? 'on' : ''}" href="#hoje"><span class="ico-e">☀️</span> Hoje (foco)</a>      <a class="side-link ${active === 'tarefas' ? 'on' : ''}" href="#tarefas"><span class="ico-e">✅</span> Tarefas</a>      <a class="side-link ${active === 'calendario' ? 'on' : ''}" href="#calendario"><span class="ico-e">📅</span> Calendário</a>
       <a class="side-link ${active === 'locais' ? 'on' : ''}" href="#locais"><span class="ico-e">📍</span> Locais</a>
       <a class="side-link ${active === 'config' ? 'on' : ''}" href="#config">${I.gear} Configurações</a>
       <div class="side-sep"></div>
@@ -1097,7 +1154,9 @@ function viewBoards(ws) {
   const bs = myBoards();
   const recent = bs.filter(b => b.viewedAt).sort((a, b) => b.viewedAt - a.viewedAt).slice(0, 4);
   const starred = bs.filter(b => b.starred);
-  return `${u.hideTpl ? '' : `<div class="tpl-banner"><button class="x" data-a="hideTpl" title="Fechar">✕</button>
+  return `<div class="qm-head"><div class="sec-title" style="margin:0">${NAV_I.boards.replace('<svg', '<svg style="width:24px;height:24px"')} Quadros e Metas</div>
+      <div class="qm-tabs"><button type="button" onclick="document.querySelector('.caps').scrollIntoView({behavior:'smooth'})">📋 Meus Quadros</button><button type="button" onclick="document.querySelector('.metas-panel').scrollIntoView({behavior:'smooth'})">🎯 Minhas Metas</button></div></div>
+    ${u.hideTpl ? '' : `<div class="tpl-banner"><button class="x" data-a="hideTpl" title="Fechar">✕</button>
       <h2>${LOGO.replace('<svg', '<svg style="width:30px;height:30px"')} Templates do MeuDia</h2>
       <div class="row top"><span class="muted" style="font-size:15px">Comece com um template e deixe o MeuDia montar as listas para você.</span><div class="spacer"></div><a class="btn outline" href="#templates">Ver todos</a></div>
       <div class="tpl-grid">${TEMPLATES.slice(0, 4).map(t => tplCard(t)).join('')}</div></div>`}
@@ -1156,12 +1215,8 @@ function viewStart() {
       ${due.map(x => `<a class="hm-task" href="#b-${x.b.id}-c-${x.c.id}"><i style="background:${x.late ? '#ef4444' : '#f59e0b'}"></i><span><b>${esc(x.c.title)}</b><br><small>${dueLabel(x.c)} · ${esc(x.b.title)}</small></span></a>`).join('')}</section>` : ''}
   </div>`;
 }
-// Início do celular: cabeçalho, busca, boas-vindas, acesso rápido, calendário da semana e templates (modelo do usuário)
-const MH_TILE = { 'Negócios': ['#e3edff', '#2563eb'], 'Design': ['#efe6ff', '#9333ea'], 'Educação': ['#ffecd9', '#ea580c'], 'Logística': ['#dcf5e3', '#16a34a'], 'Pessoal': ['#d6f1ee', '#0d9488'], 'Produtividade': ['#ebe5ff', '#7c3aed'] };
-const DOW3 = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'], MON3 = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
-const MH_FOLDER = (c1, c2) => `<svg viewBox="0 0 120 92" aria-hidden="true"><path d="M12 22a8 8 0 0 1 8-8h24l8 8h48a8 8 0 0 1 8 8v44a8 8 0 0 1-8 8H20a8 8 0 0 1-8-8z" fill="${c1}"/>
-  <rect x="28" y="16" width="54" height="46" rx="5" fill="#fff" transform="rotate(-7 55 39)"/><rect x="38" y="20" width="54" height="46" rx="5" fill="#f1f5f9" transform="rotate(5 65 43)"/>
-  <path d="M8 44a6 6 0 0 1 6-6h94a6 6 0 0 1 6 7l-7 33a8 8 0 0 1-8 6H22a8 8 0 0 1-8-7z" fill="${c2}"/></svg>`;
+// Início do celular (fluxograma): saudação + Nova tarefa, resumo de Hoje, Quadros e Metas juntos e o menu de baixo
+const MON3 = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
 const MH_CLIP = `<svg viewBox="0 0 130 120" aria-hidden="true"><g stroke="#fde047" stroke-width="4" stroke-linecap="round"><path d="M8 34l9 4M16 16l6 8M32 6l2 10"/></g>
   <g transform="rotate(9 68 62)"><rect x="38" y="20" width="66" height="84" rx="10" fill="#0f766e"/><rect x="34" y="16" width="66" height="84" rx="10" fill="#f8fafc"/>
   <rect x="53" y="8" width="28" height="15" rx="5" fill="#475569"/><circle cx="67" cy="12" r="3" fill="#f8fafc"/>
@@ -1170,35 +1225,110 @@ const MH_CLIP = `<svg viewBox="0 0 130 120" aria-hidden="true"><g stroke="#fde04
   <g fill="#a5b4fc"><rect x="61" y="38" width="30" height="6" rx="3"/><rect x="61" y="60" width="30" height="6" rx="3"/><rect x="61" y="82" width="22" height="6" rx="3"/></g></g>
   <circle cx="104" cy="94" r="23" fill="#1d4ed8"/><circle cx="104" cy="94" r="18" fill="#fff"/><path d="M104 82v12l8 5" stroke="#1e3a8a" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>`;
 function viewStartMob(first) {
-  const td = todayStr(), sel = calSel || td, sd = new Date(sel + 'T12:00:00'), p = x => String(x).padStart(2, '0');
-  const ds = d => `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
-  const L = allCards().filter(x => x.c.due === sel), nAnd = L.filter(x => st3(x) === 1).length, nOk = L.filter(x => st3(x) === 2).length;
-  const s0 = new Date(sd); s0.setDate(sd.getDate() - sd.getDay());
-  let wk = ''; for (let i = 0; i < 14; i++) { const d = new Date(s0); d.setDate(s0.getDate() + i); const k = ds(d);
-    wk += `<button class="${k === sel ? 'on' : ''} ${k === td ? 'td' : ''}" data-a="calDay" data-d="${k}" aria-label="Dia ${d.getDate()}">${d.getDate()}</button>`; }
-  const tpls = TEMPLATES.slice(0, 4), arts = [['#d1fae5,#a7f3d0', '#0f766e', '#34d399'], ['#dbeafe,#bfdbfe', '#1d4ed8', '#60a5fa'], ['#ffedd5,#fed7aa', '#c2410c', '#fb923c'], ['#ede9fe,#ddd6fe', '#6d28d9', '#a78bfa']];
-  const hasDot = dueSoon().length > 0;
+  const td = todayStr(), now = new Date(), xs = allCards(), p = x => String(x).padStart(2, '0');
+  const late = x => st3(x) < 2 && x.c.due && dueEnd(x.c) < now;
+  const H = xs.filter(x => st3(x) < 2 && x.c.due && x.c.due <= td).sort((a, b) => (a.c.due + (a.c.dueTime || '')).localeCompare(b.c.due + (b.c.dueTime || '')));
+  const nLate = H.filter(late).length, nHoje = H.length - nLate, nOk = xs.filter(x => x.c.due === td && st3(x) === 2).length;
+  const bs = myBoards(), A = areasList(), w = myWorkspaces()[0], hasDot = dueSoon().length > 0;
+  const nCards = b => b.lists.reduce((n, l) => n + l.cards.length, 0);
+  const row = x => `<a class="mh-row" href="#b-${x.b.id}-c-${x.c.id}"><i style="background:${late(x) ? '#ef4444' : ST_COL[st3(x)]}"></i><span><b>${esc(x.c.title)}</b>
+    <small>${late(x) ? '⚠️ Atrasada · ' : x.c.dueTime ? x.c.dueTime + ' · ' : ''}${esc(x.b.title)}</small></span><em>›</em></a>`;
+  const CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+  const ALVO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="13" r="8"/><circle cx="11" cy="13" r="4.2"/><circle cx="11" cy="13" r="1" fill="currentColor"/><path d="M11 13 20 4M17 3.5V7h3.5"/></svg>';
+  const TROFEU = '<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M20 8h24v14a12 12 0 0 1-24 0z"/><path d="M20 13H10v4a10 10 0 0 0 10 10M44 13h10v4a10 10 0 0 1-10 10M32 34v10M22 54h20l-3-10H25z"/><path d="m32 14 2 4 4 .5-3 3 .8 4-3.8-2-3.8 2 .8-4-3-3 4-.5z" fill="#fff" stroke-width="1.5"/></svg>';
+  const QUADRO = '<svg viewBox="0 0 48 40" fill="none" stroke="#16a34a" stroke-width="4"><rect x="3" y="3" width="42" height="34" rx="3"/><path d="M17 3v34M31 3v34"/><g fill="#16a34a" stroke="none"><rect x="8" y="9" width="4" height="6" rx="1"/><rect x="22" y="9" width="4" height="6" rx="1"/><rect x="36" y="9" width="4" height="6" rx="1"/></g></svg>';
   return `<div class="mh">
     <div class="mh-top"><a href="#home" class="mh-logo" aria-label="MeuDia"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a>
-      <div class="mh-brand"><b>MeuDia</b><small>Seu dia mais produtivo ⭐</small></div>
+      <div class="mh-brand"><b>MeuDia</b><small>Organize, planeje, conquiste!</small></div>
       <button class="mh-ic" data-a="notifMenu" aria-label="Notificações">${I.bell}${hasDot ? '<span class="dot"></span>' : ''}</button>
       <a class="mh-ic g" href="#config" aria-label="Configurações">${NAV_I.gear}</a></div>
-    <div class="mh-sbar"><div class="mh-search">${I.search}<input id="msearch" placeholder="Buscar tarefas, quadros..." value="${esc(search)}" autocomplete="off">${searchRes()}</div>
-      <button class="mh-plus" data-a="createMenu" aria-label="Criar"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
-    <section class="mh-ban"><div><h2>Olá${first ? ', ' + esc(first) : ''}! 👋</h2><p>Organize seu dia com foco e produtividade.</p><button data-a="calNew" data-d="${td}">Criar tarefa →</button></div>${MH_CLIP}</section>
-    <div class="mh-h"><h3>${SVGI('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>')} Acesso rápido</h3><a href="#templates">Ver todos →</a></div>
-    <div class="mh-qa">${Object.keys(MH_TILE).map(n => `<button style="background:${MH_TILE[n][0]}" data-a="goCat" data-c="${n}"><span style="color:${MH_TILE[n][1]};display:flex">${HM_ICONS[n]}</span><span${n === 'Produtividade' ? ' style="color:#6d28d9"' : ''}>${n}</span></button>`).join('')}</div>
-    <section class="mh-cal"><div class="mh-cal-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Calendário</b>
-        <a class="mh-pill" href="#calendario">${DOW3[sd.getDay()]}, ${sd.getDate()} ${MON3[sd.getMonth()]} ⌄</a></div>
-      <div class="mh-cal-b"><div class="mh-big"><b>${sd.getDate()}</b><span>${MON3[sd.getMonth()]}</span></div>
-        <div class="mh-st"><span><i style="background:#3b82f6"></i>${L.length} ${L.length === 1 ? 'tarefa' : 'tarefas'}</span><span><i style="background:#f59e0b"></i>${nAnd} em andamento</span><span><i style="background:#22c55e"></i>${nOk} ${nOk === 1 ? 'concluída' : 'concluídas'}</span></div>
-        <div class="mh-wk">${['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map(x => `<small>${x}</small>`).join('')}${wk}</div></div></section>
-    <div class="mh-h"><h3>${NAV_I.boards} Templates de quadros</h3><a href="#templates">Ver todos →</a></div>
-    <div class="mh-tpls" onscroll="var w=this.firstElementChild.offsetWidth+12,i=Math.round(this.scrollLeft/w);this.nextElementSibling.querySelectorAll('i').forEach(function(e,j){e.classList.toggle('on',j===i)})">
-      ${tpls.map((t, i) => `<button class="mh-tpl" data-a="useTpl" data-t="${t.id}"><span class="art" style="background:linear-gradient(135deg,${arts[i][0]})">${MH_FOLDER(arts[i][1], arts[i][2])}</span>
-        <span class="tx"><b>${esc(t.name)}</b><small>${esc(t.desc)}</small></span><span class="go">›</span></button>`).join('')}</div>
-    <div class="mh-dots">${tpls.map((t, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>
+    <section class="mh-ban2"><span class="tr">${TROFEU}<i></i></span><div class="tx"><h2>Olá${first ? ', ' + esc(first) : ''}!</h2><p>Seu dia mais produtivo começa agora.</p></div><button data-a="newTask">+ Nova tarefa</button></section>
+    <section class="mh-card"><div class="mh-card-h"><span class="gi">${CAL}</span><b>Hoje</b><a class="mh-pill2" href="#hoje">${CAL} ${new Date().getDate()} ${MON3[new Date().getMonth()]}</a></div>
+      ${H.length ? H.slice(0, 4).map(row).join('') + `<a class="mh-more" href="#tarefas">${H.length > 4 ? 'Ver mais ' + (H.length - 4) + ' em Tarefas' : 'Ver todas as tarefas'} →</a>`
+        : `<div class="mh-ok"><svg viewBox="0 0 160 110" aria-hidden="true"><g fill="#dcfce7"><ellipse cx="45" cy="60" rx="38" ry="24"/><ellipse cx="118" cy="40" rx="30" ry="28"/><circle cx="12" cy="40" r="6"/><circle cx="135" cy="92" r="7"/></g>
+          <g fill="none" stroke="#16a34a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><rect x="58" y="16" width="44" height="60" rx="5"/><path d="M70 12h20v9H70zM68 38h24M68 50h24M68 62h14"/></g><circle cx="102" cy="74" r="15" fill="#16a34a"/><path d="m95 74 5 5 9-9" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <b>Tudo em dia!</b><span>Você não tem tarefas para hoje.</span></div>`}</section>
+    <section class="mh-card"><div class="mh-card-h"><span class="gi">${ALVO}</span><b>Quadros e Metas</b><a href="#tarefas">Ver tudo →</a></div>
+      <div class="mh-qm"><a href="#boards" class="g"><span class="ic">${QUADRO}</span><b>Meus Quadros</b><small>Organize suas tarefas por categorias.</small><em>Acessar →</em></a>
+        <a href="#boards" onclick="setTimeout(function(){var e=document.querySelector('.metas-panel');if(e)e.scrollIntoView()},120)" class="p"><span class="ic">${ALVO}</span><b>Minhas Metas</b><small>Defina e acompanhe seus objetivos.</small><em>Acessar →</em></a></div></section>
   </div>`;
+}
+// Nova tarefa → Organizar (quadro/lista e categoria) → Acompanhar (aparece no Hoje e em Tarefas)
+function newTaskModal(pre = {}) {
+  const bs = myBoards().filter(b => b.lists.length);
+  if (!bs.length) { toast('Crie um quadro primeiro (menu Quadros → Criar novo quadro).'); return; }
+  const last = pre.list || extra().lastList;
+  const opts = bs.map(b => `<optgroup label="${esc(b.title)}">${b.lists.map(l => `<option value="${l.id}" ${l.id === last ? 'selected' : ''}>${esc(b.title)} › ${esc(l.title)}</option>`).join('')}</optgroup>`).join('');
+  openModal(`<div class="modal nt-modal"><button class="x close" data-a="closeModal">✕</button><h2>+ Nova tarefa</h2>
+    <form data-f="newTask">
+      <div class="nt-step"><i>1</i> Criar</div>
+      <label class="field"><span>O que você vai fazer?</span><input name="title" required maxlength="300" placeholder="ex.: Consulta médica" autofocus></label>
+      <div class="nt-step"><i>2</i> Organizar</div>
+      <label class="field"><span>Quadro e lista</span><select name="list">${opts}</select></label>
+      <label class="field"><span>Categoria (Metas)</span><select name="area"><option value="">— Sem categoria —</option>${areasList().map(a => `<option ${pre.area === a.n ? 'selected' : ''}>${esc(a.i)} ${esc(a.n)}</option>`).join('')}</select></label>
+      <label class="field"><span>Data de entrega</span><input type="date" name="due" value="${pre.due != null ? pre.due : todayStr()}"></label>
+      <div class="nt-step"><i>3</i> Acompanhar</div>
+      <p class="muted sm" style="margin:0 0 14px">A tarefa aparece no <b>Hoje</b> e em <b>Tarefas</b>. Depois você pode pôr etiquetas, checklist, membros, WhatsApp e Agenda.</p>
+      <button class="btn primary block lg">Criar tarefa</button></form></div>`);
+}
+// Tarefas: lista e acompanhamento de todas as tarefas, com filtros
+let tkF = 'todas';
+function viewTarefas() {
+  const td = todayStr(), now = new Date(), xs = allCards();
+  const late = x => st3(x) < 2 && x.c.due && dueEnd(x.c) < now;
+  const FL = [['todas', 'Todas', () => true], ['hoje', 'Hoje', x => x.c.due === td], ['atrasadas', 'Atrasadas', late], ['afazer', 'A fazer', x => st3(x) === 0], ['andamento', 'Em andamento', x => st3(x) === 1], ['feitas', 'Concluídas', x => st3(x) === 2]];
+  const cur = FL.find(x => x[0] === tkF) || FL[0];
+  const L = xs.filter(cur[2]).sort((a, b) => (st3(a) === 2) - (st3(b) === 2) || (a.c.due || '9999').localeCompare(b.c.due || '9999'));
+  const n = [0, 0, 0]; xs.forEach(x => n[st3(x)]++); const pc = xs.length ? Math.round(n[2] / xs.length * 100) : 0;
+  return `<div class="tk">
+    <div class="tk-h"><div><div class="sec-title" style="margin:0">✅ Tarefas</div><span class="muted sm">Lista e acompanhamento</span></div><button class="btn primary" data-a="newTask">+ Nova tarefa</button></div>
+    <section class="mh-card"><div class="row"><b style="flex:1">Progresso geral</b><b>${pc}%</b></div><div class="prog ${pc === 100 ? 'full' : ''}" style="margin:8px 0 12px"><div style="width:${pc}%"></div></div>
+      <div class="mh-stats" style="margin:0"><div style="background:#e3edff;color:#1d4ed8"><b>${n[0]}</b><span>a fazer</span></div><div style="background:#fef3c7;color:#b45309"><b>${n[1]}</b><span>em andamento</span></div><div style="background:#dcfce7;color:#15803d"><b>${n[2]}</b><span>concluídas</span></div></div></section>
+    <nav class="tk-tabs">${[['lista', '📋 Lista'], ['quadros', '🗂 Por quadro'], ['notas', '📝 Anotações']].map(([k, t]) => `<button class="${tkV === k ? 'on' : ''}" data-a="tkV" data-k="${k}">${t}</button>`).join('')}</nav>
+    ${GTASKS() ? `<button class="tk-gcal" data-a="gcalSync">📅 ${extra().gcalOn ? 'Google Agenda conectada ✓ — as tarefas com data vão sozinhas' : 'Conectar Google Agenda: tarefas com data vão sozinhas, com aviso no celular e por e-mail'}</button>` : ''}
+    ${tkV === 'notas' ? notesBox() : tkV === 'quadros' ? byBoard() : `
+    <nav class="tk-f" aria-label="Filtros">${FL.map(x => `<button class="${x === cur ? 'on' : ''}" data-a="tkF" data-k="${x[0]}">${x[1]} <small>${xs.filter(x[2]).length}</small></button>`).join('')}</nav>
+    <section class="mh-card">${L.map(x => tkRow(x)).join('') || '<p class="mh-empty">Nenhuma tarefa aqui. Toque em <b>+ Nova tarefa</b> para começar.</p>'}</section>`}
+  </div>`;
+  function tkRow(x, mv) { const ok = st3(x) === 2; return `<div class="tk-row"><input type="checkbox" data-a="tkDone" data-c="${x.c.id}" ${ok ? 'checked' : ''} aria-label="Concluir ${esc(x.c.title)}">
+      <a href="#b-${x.b.id}-c-${x.c.id}"><b class="${ok ? 'strike' : ''}">${esc(x.c.title)}</b><small>${late(x) ? '⚠️ ' : ''}${x.c.due ? dueLabel(x.c) + ' · ' : ''}${mv ? '' : esc(x.b.title) + ' › '}${esc(x.l.title)}${x.c.area ? ' · ' + esc(x.c.area) : ''}</small></a>
+      ${mv ? `<select class="tk-mv" data-mv="${x.c.id}" aria-label="Mover ${esc(x.c.title)}" title="Mover para outro quadro ou lista"><option value="">Mover ↕</option>${listOpts(x.l.id)}</select>` : `<i style="background:${late(x) ? '#ef4444' : ST_COL[st3(x)]}" title="${late(x) ? 'Atrasada' : ST_NAMES[st3(x)]}"></i>`}</div>`; }
+  // Quadros + tarefas juntos: cada quadro com as suas listas e tarefas; dá para mover a tarefa para outro quadro ou lista
+  function byBoard() { const w = myWorkspaces()[0]; return myBoards().map(b => `<section class="mh-card tk-board"><div class="tk-bh"><span class="th" style="${bgCss(b)}"></span><a href="#b-${b.id}"><b>${esc(b.title)}</b></a><button class="btn sm" data-a="newTaskIn" data-b="${b.id}">+ Tarefa</button></div>
+      ${b.lists.map((l, li) => `<div class="tk-list"><div class="tk-lh">${esc(l.title)} <small>${l.cards.length}</small></div>${l.cards.map(c => tkRow({ b, l, li, c }, 1)).join('') || '<p class="mh-empty sm">Vazia</p>'}</div>`).join('')}</section>`).join('')
+      + (w ? `<button class="btn block" data-a="newBoard" data-w="${w.id}">+ Novo quadro</button>` : ''); }
+}
+let tkV = 'lista';
+function listOpts(sel) { return myBoards().map(b => `<optgroup label="${esc(b.title)}">${b.lists.map(l => `<option value="${l.id}" ${l.id === sel ? 'disabled' : ''}>${esc(b.title)} › ${esc(l.title)}</option>`).join('')}</optgroup>`).join(''); }
+// move uma tarefa para outra lista (de qualquer quadro)
+function moveCardTo(cid, lid) {
+  const x = findAny(cid); if (!x) return null; let to = null, tb = null;
+  myBoards().forEach(b => b.lists.forEach(l => { if (l.id === lid) { to = l; tb = b; } }));
+  if (!to || to === x.l) return null;
+  x.l.cards.splice(x.l.cards.indexOf(x.c), 1); to.cards.push(x.c);
+  log(x.c, tb === x.b ? `moveu este cartão de ${x.l.title} para ${to.title}` : `moveu este cartão para o quadro ${tb.title} (${to.title})`); save(); return { b: tb, l: to, c: x.c };
+}
+// Anotações rápidas (ficam guardadas no aparelho / na conta)
+function notesBox() {
+  const N = extra().notes || [];
+  return `<section class="mh-card"><form data-f="addNote" class="nt-add"><textarea name="t" rows="3" maxlength="2000" placeholder="Escreva uma anotação... (ideias, recados, lista de compras)" required></textarea><button class="btn primary">Salvar anotação</button></form></section>
+    ${N.map(n => `<div class="note"><p>${esc(n.t)}</p><div class="row"><small class="muted" style="flex:1">${fmtDT(n.at)}</small>
+      <a class="btn sm wa" href="${esc(waUrl(n.t))}" target="_blank" rel="noopener">${WA_ICON} Enviar</a><button class="btn sm" data-a="noteTask" data-i="${n.id}">➜ Virar tarefa</button><button class="x" data-a="delNote" data-i="${n.id}" title="Apagar">🗑</button></div></div>`).join('') || '<p class="mh-empty" style="text-align:center">Nenhuma anotação ainda.</p>'}`;
+}
+// Lembrete do dia: aparece uma vez por dia ao abrir o app (e como notificação do celular, se você permitir)
+function dailyReminder() {
+  const u = me(); if (!u || modalRoot.innerHTML) return; const ex = extra(), td = todayStr(); if (ex.lastDaily === td) return;
+  ex.lastDaily = td; save(); const now = new Date();
+  const H = allCards().filter(x => st3(x) < 2 && x.c.due && x.c.due <= td), late = H.filter(x => dueEnd(x.c) < now).length;
+  const first = String(u.name || '').trim().split(/\s+/)[0];
+  const msg = H.length ? `Você tem ${H.length - late} ${H.length - late === 1 ? 'tarefa' : 'tarefas'} para hoje${late ? ' e ' + late + ' atrasada' + (late > 1 ? 's' : '') : ''}.` : 'Você não tem tarefas para hoje. Aproveite para planejar!';
+  if (ex.dailyNotif && 'Notification' in window && Notification.permission === 'granted') {
+    const o = { body: msg, icon: 'icon-192.png', tag: 'meudia-dia' };
+    (navigator.serviceWorker && navigator.serviceWorker.ready ? navigator.serviceWorker.ready.then(r => r.showNotification('☀️ Bom dia' + (first ? ', ' + first : '') + '!', o)) : Promise.reject()).catch(() => { try { new Notification('☀️ MeuDia', o); } catch { } });
+  }
+  openModal(`<div class="modal"><button class="x close" data-a="closeModal">✕</button><h2>☀️ Seu lembrete do dia</h2><p style="margin-bottom:12px">${esc(msg)}</p>
+    ${H.slice(0, 5).map(x => `<a class="mh-row" href="#b-${x.b.id}-c-${x.c.id}"><i style="background:${dueEnd(x.c) < now ? '#ef4444' : ST_COL[st3(x)]}"></i><span><b>${esc(x.c.title)}</b><small>${dueLabel(x.c)} · ${esc(x.b.title)}</small></span><em>›</em></a>`).join('')}
+    <div class="row" style="margin-top:14px"><a class="btn primary block" href="#tarefas">Ver minhas tarefas</a>${H.length ? `<a class="btn wa" href="${esc(waUrl(dueListWaText(H.map(x => ({ ...x, late: dueEnd(x.c) < now })))))}" target="_blank" rel="noopener">${WA_ICON}</a>` : ''}</div></div>`);
 }
 // Configurações (menu inferior): tudo que ajusta o aplicativo num lugar só
 function viewConfig() {
@@ -1211,6 +1341,7 @@ function viewConfig() {
       ${it('waSetup', '📱', 'Meu WhatsApp', u.whats ? 'Lembretes vão para +' + esc(u.whats) : 'Salve seu número para os lembretes')}
       ${it('cycleTheme', '🌓', 'Tema: ' + THEME_NAMES[u.theme || 'auto'], 'Automático, claro ou escuro')}
       ${GTASKS() ? it('gcalSync', '📅', extra().gcalOn ? 'Google Agenda conectada ✓' : 'Conectar Google Agenda', 'Seus cartões com data viram eventos com lembrete') : ''}
+      ${it('dailyNotif', '🔔', 'Lembrete do dia: ' + (extra().dailyNotif ? 'ligado ✓' : 'desligado'), 'Notificação no celular com as tarefas do dia')}
       ${GH && !STANDALONE ? it('installApp', '📲', 'Instalar no celular / PC', 'Android, iPhone e computador') : ''}
     </section>
     <section class="hm-card">
@@ -1226,8 +1357,8 @@ function viewConfig() {
 // Menu inferior fixo do celular: Início, Quadros, Membros e Configurações
 function bottomNav() {
   const h = location.hash.slice(1), w = myWorkspaces()[0];
-  const on = k => (k === 'home' && /^home/.test(h)) || (k === 'boards' && /^(boards|b-|metas|templates|w-)/.test(h) && !/-settings$/.test(h)) || (k === 'tasks' && /^(hoje|calendario|locais)/.test(h)) || (k === 'config' && (/^config/.test(h) || /-settings$/.test(h)));
-  const L = [['home', '#home', NAV_I.home, 'Início'], ['boards', '#boards', NAV_I.boards, 'Quadros'], ['tasks', '#hoje', NAV_I.tasks, 'Tarefas'], ['config', '#config', NAV_I.gear, 'Configurações']];
+  const on = k => (k === 'home' && /^home/.test(h)) || (k === 'boards' && /^(boards|b-|metas|templates|w-)/.test(h) && !/-settings$/.test(h)) || (k === 'tasks' && /^(tarefas|hoje|calendario|locais)/.test(h)) || (k === 'config' && (/^config/.test(h) || /-settings$/.test(h)));
+  const L = [['home', '#home', NAV_I.home, 'Início'], ['boards', '#boards', NAV_I.boards, 'Quadros'], ['tasks', '#tarefas', NAV_I.tasks, 'Tarefas'], ['config', '#config', NAV_I.gear, 'Configurações']];
   return `<nav class="bnav" aria-label="Menu principal">${L.map(([k, href, ico, t]) => `<a href="${href}" class="${on(k) ? 'on' : ''}" ${on(k) ? 'aria-current="page"' : ''}>${ico}<span>${t}</span></a>`).join('')}</nav>`;
 }
 function viewWs(w, tab) {
@@ -1424,7 +1555,7 @@ function renderCardModal() {
 
   const html = `<div class="modal card-modal">
     ${c.cover ? `<div class="cm-cover" style="background:${c.cover}"></div>` : ''}
-    <div class="cm-top"><span class="muted">${esc(b.title)} ›</span><select id="cmMove" title="Mover para a lista">${b.lists.map(l => `<option value="${l.id}" ${l.id === f.l.id ? 'selected' : ''}>${esc(l.title)}</option>`).join('')}</select>
+    <div class="cm-top"><span class="muted">${esc(b.title)} ›</span><select id="cmMove" title="Mover para outra lista ou quadro">${myBoards().map(b2 => `<optgroup label="${esc(b2.title)}">${b2.lists.map(l => `<option value="${l.id}" ${l.id === f.l.id ? 'selected' : ''}>${b2 === b ? '' : esc(b2.title) + ' › '}${esc(l.title)}</option>`).join('')}</optgroup>`).join('')}</select>
       <div class="spacer"></div><button class="x" data-a="copyCard" title="Copiar cartão">⧉</button><button class="x" data-a="delCard" title="Excluir cartão">🗑</button><button class="x" data-a="closeModal" title="Fechar">✕</button></div>
     <div class="cm-cols"><div class="cm-left">
       <div class="cm-title-row"><button class="circle ${c.done ? 'on' : ''}" data-a="toggleDone" title="${c.done ? 'Marcar como não concluído' : 'Marcar como concluído'}">${c.done ? '✓' : ''}</button>
@@ -1832,7 +1963,9 @@ document.addEventListener('change', async e => {
     r.readAsDataURL(file); return;
   }
   if (t.dataset.lname) { render(); if (cardCtx) renderCardModal(); return; }
+  if (t.dataset && t.dataset.mv) { const r = t.value && moveCardTo(t.dataset.mv, t.value); if (r) { render(); toast('↕ Tarefa movida para ' + r.b.title + ' › ' + r.l.title); } return; }
   if (!cardCtx) return;
+  if (t.id === 'cmMove' && !ctxCard().b.lists.some(x => x.id === t.value)) { const r = moveCardTo(ctxCard().c.id, t.value); if (r) { cardCtx = null; nav('b-' + r.b.id + '-c-' + r.c.id); toast('↕ Movida para o quadro ' + r.b.title); } return; }
   if (t.id === 'cmMove') {
     const { b, l, i, c } = ctxCard(); const to = b.lists.find(x => x.id === t.value);
     if (to && to !== l) { l.cards.splice(i, 1); to.cards.push(c); log(c, `moveu este cartão de ${l.title} para ${to.title}`); cardChanged(); }
@@ -2161,7 +2294,7 @@ function gcalEvent(x) {
     summary: (c.done ? '✅ ' : '🔔 ') + c.title,
     description: [c.desc, c.checklist.length ? 'Checklist:\n' + c.checklist.map(i => (i.done ? '☑ ' : '☐ ') + i.text).join('\n') : '', `Quadro: ${x.b.title} · Lista: ${x.l.title}`, 'Criado pelo MeuDia: https://juanmarcelg.github.io/meudia/'].filter(Boolean).join('\n\n'),
     location: c.place || undefined,
-    reminders: { useDefault: false, overrides: c.dueTime ? [{ method: 'popup', minutes: 30 }, { method: 'popup', minutes: 0 }] : [{ method: 'popup', minutes: 9 * 60 }] }, // dia inteiro: avisa às 15h do dia anterior
+    reminders: { useDefault: false, overrides: c.dueTime ? [{ method: 'popup', minutes: 30 }, { method: 'popup', minutes: 0 }, { method: 'email', minutes: 60 }] : [{ method: 'popup', minutes: 9 * 60 }, { method: 'email', minutes: 9 * 60 }] }, // dia inteiro: avisa às 15h do dia anterior
     extendedProperties: { private: { meudia: c.id } },
   };
   if (c.dueTime) { const s = new Date(c.due + 'T' + c.dueTime + ':00'), e = new Date(s.getTime() + (Math.max(+c.est || 30, 15)) * 60000); ev.start = { dateTime: s.toISOString(), timeZone: tz }; ev.end = { dateTime: e.toISOString(), timeZone: tz }; }
@@ -2225,7 +2358,19 @@ setInterval(checkReminders, 30000); setTimeout(checkReminders, 3000);
 
 Object.assign(A, {
   hojeFocus: t => { focusId = t.dataset.c; render(); },
-  hojeNew: () => newCardIn({ title: 'Nova tarefa' }),
+  hojeNew: () => newTaskModal(),
+  newTask: () => newTaskModal(),
+  tkF: t => { tkF = t.dataset.k; render(); },
+  tkV: t => { tkV = t.dataset.k; render(); },
+  newTaskIn: t => { const b = getBoard(t.dataset.b); newTaskModal({ list: b && b.lists[0] && b.lists[0].id }); },
+  delNote: t => { const ex = extra(); ex.notes = (ex.notes || []).filter(n => n.id !== t.dataset.i); save(); render(); },
+  noteTask: t => { const n = (extra().notes || []).find(n => n.id === t.dataset.i); if (!n) return; newTaskModal(); const i = document.querySelector('.nt-modal input[name=title]'); if (i) i.value = n.t.slice(0, 300); },
+  dailyNotif: async () => { const ex = extra();
+    if (ex.dailyNotif) { ex.dailyNotif = false; save(); render(); toast('Lembrete do dia no celular desligado.'); return; }
+    if (!('Notification' in window)) { toast('Este aparelho não aceita notificações. O lembrete aparece ao abrir o app.'); ex.dailyNotif = false; save(); return; }
+    const p = await Notification.requestPermission(); ex.dailyNotif = p === 'granted'; save(); render();
+    toast(p === 'granted' ? '🔔 Pronto! O lembrete do dia vai aparecer quando você abrir o MeuDia.' : 'Notificações bloqueadas. Libere nas configurações do celular.'); },
+  tkDone: t => { const x = findAny(t.dataset.c); if (!x) return; x.c.done = t.checked; log(x.c, x.c.done ? 'marcou este cartão como concluído' : 'marcou este cartão como não concluído'); save(); render(); autoGCal(x.c); toast(x.c.done ? '✅ Tarefa concluída' : 'Tarefa reaberta'); },
   hojeItem: t => { const x = findAny(t.dataset.c); if (!x) return; const it = x.c.checklist.find(i => i.id === t.dataset.i); it.done = t.checked; if (it.done) log(x.c, `concluiu “${it.text}”`); save(); render(); },
   hojeStep: async t => {
     const x = findAny(t.dataset.c); if (!x) return; const it = x.c.checklist.find(i => !i.done);
@@ -2246,10 +2391,10 @@ Object.assign(A, {
     allCards().forEach(x => { if ((x.c.area || '').toLowerCase() === a.n.toLowerCase()) x.c.area = 'Outros'; });
     A2.splice(+t.dataset.i, 1); save(); nav('metas');
   },
-  areaNewCard: t => { const a = areasList()[+t.dataset.i]; newCardIn({ title: 'Nova meta', area: a ? a.n : '' }); },
+  areaNewCard: t => { const a = areasList()[+t.dataset.i]; newTaskModal({ area: a ? a.n : '' }); },
   calDay: t => { calSel = t.dataset.d; render(); },
   calMv: t => { let [y, m] = calM; m += +t.dataset.d; if (m < 0) { m = 11; y--; } if (m > 11) { m = 0; y++; } calM = [y, m]; render(); },
-  calNew: t => newCardIn({ title: 'Nova tarefa', due: t.dataset.d }),
+  calNew: t => newTaskModal({ due: t.dataset.d }),
   locTab: t => { locTab = t.dataset.t; render(); },
   mapGo: () => rememberPlace(document.getElementById('mapQ').value),
   placeRecent: t => rememberPlace(t.dataset.q),
@@ -2262,6 +2407,14 @@ Object.assign(A, {
   metaDone: t => { const x = findAny(t.dataset.c); if (!x) return; x.c.done = t.checked; log(x.c, x.c.done ? 'marcou esta meta como concluída' : 'marcou esta meta como não concluída'); save(); render(); toast(x.c.done ? '✅ Meta concluída' : 'Meta reaberta'); },
 });
 Object.assign(F, {
+  addNote(f, d) { const t = String(d.t || '').trim(); if (!t) return; const ex = extra(); ex.notes = [{ id: uid(), t, at: Date.now() }, ...(ex.notes || [])]; save(); render(); toast('📝 Anotação salva'); },
+  newTask(f, d) {
+    const x = myBoards().map(b => ({ b, l: b.lists.find(l => l.id === d.list) })).find(x => x.l); if (!x) return;
+    const a = areasList().find(a => d.area && d.area.endsWith(a.n));
+    const c = newCard(d.title.trim() || 'Nova tarefa', x.l.title); if (a) c.area = a.n; if (d.due) c.due = d.due;
+    x.l.cards.push(c); extra().lastList = x.l.id; save(); closeModal();
+    nav('b-' + x.b.id + '-c-' + c.id); toast(extra().gcalOn && c.due ? '✅ Tarefa criada e enviada para a Google Agenda!' : '✅ Tarefa criada! Acompanhe no Hoje e em Tarefas.', 3500); if (c.due) autoGCal(c);
+  },
   areaSave(f, d) {
     const A2 = areasList(), name = d.n.trim(); if (!name) return;
     const dup = A2.findIndex(a => a.n.toLowerCase() === name.toLowerCase());
