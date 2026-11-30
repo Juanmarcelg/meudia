@@ -495,6 +495,64 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;paddi
 }
 @media (max-width:380px){ .qa{font-size:13px;padding:10px} .qa svg{width:20px;height:20px} .hm-banner h2{font-size:21px} }
 [data-theme="dark"] .hm .cal-d.sel{background:#134e4a;color:#ccfbf1} [data-theme="dark"] .bnav a.on{background:#134e4a;color:#5eead4} [data-theme="dark"] .hm-h a{color:#4ade80}
+/* ===== Início do celular (igual ao modelo do usuário) ===== */
+.mh{display:none}
+@media (max-width:900px){
+  .hm-desk{display:none!important}
+  body.on-home header.top{display:none}
+  .mh{display:flex;flex-direction:column;gap:16px;position:relative;isolation:isolate;max-width:560px;margin:0 auto;padding-top:4px}
+  .mh::before{content:'';position:absolute;top:-30px;right:-6px;width:210px;height:150px;border-radius:50%;background:radial-gradient(closest-side,#bbf7d0,transparent);opacity:.75;z-index:-1;pointer-events:none}
+  .bnav{border-radius:26px;padding:6px;border:0;box-shadow:0 6px 26px rgba(15,23,42,.14)}
+  .bnav a{position:relative;border-radius:18px;font-size:12.5px}
+  .bnav a.on{background:linear-gradient(180deg,#f0fdf4,#dcfce7);color:#15803d}
+  .bnav a.on::after{content:'';position:absolute;bottom:3px;left:24%;right:24%;height:3px;border-radius:3px;background:#16a34a}
+}
+.mh-top{display:flex;align-items:center;gap:10px}
+.mh-logo{width:50px;height:50px;border-radius:15px;background:linear-gradient(135deg,#22c55e,#15803d);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(22,163,74,.35);flex:none}
+.mh-logo svg{width:30px;height:30px}
+.mh-brand{flex:1;min-width:0;color:var(--ink)} .mh-brand b{display:block;font-size:24px;font-weight:800;line-height:1.1} .mh-brand small{font-size:13.5px;color:var(--muted);white-space:nowrap}
+.mh-ic{position:relative;width:42px;height:42px;border-radius:50%;border:0;background:none;color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0}
+.mh-ic svg{width:24px;height:24px} .mh-ic.g{background:#e3f4ec;color:#1f2937}
+.mh-ic .dot{position:absolute;top:6px;right:8px;width:10px;height:10px;border-radius:50%;background:#ef4444;border:2px solid var(--bg)}
+.mh-sbar{display:flex;gap:10px;align-items:center}
+.mh-search{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:#eef1f6;border-radius:999px;padding:0 16px;height:46px}
+.mh-search>svg{width:20px;height:20px;color:var(--ink);flex:none}
+.mh-search input{border:0!important;background:none!important;outline:0;box-shadow:none!important;flex:1;min-width:0;font-size:15px;color:var(--ink);padding:0;height:100%}
+.mh-search .sres{top:calc(100% + 6px);z-index:30}
+.mh-plus{width:48px;height:48px;border-radius:50%;border:0;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;cursor:pointer;box-shadow:0 6px 14px rgba(22,163,74,.35);flex:none;display:flex;align-items:center;justify-content:center;padding:0}
+.mh-plus svg{width:24px;height:24px}
+.mh-ban{position:relative;overflow:hidden;border-radius:22px;padding:20px 18px 18px;color:#fff;min-height:150px;
+  background:radial-gradient(circle at 62% 125%,#4ade80 0,transparent 42%),radial-gradient(circle at 100% 0,#34d399 0,transparent 38%),linear-gradient(120deg,#0b5e45,#137a4a 45%,#1f9d4f);box-shadow:0 10px 24px rgba(21,128,61,.3)}
+.mh-ban>div{position:relative;z-index:1;max-width:60%}
+.mh-ban h2{color:#fff;font-size:28px;margin:0 0 4px;line-height:1.15} .mh-ban p{margin:0 0 12px;font-size:14.5px;line-height:1.3;color:#f0fdf4}
+.mh-ban button{border:0;background:#fff;color:#166534;font:inherit;font-weight:700;font-size:14px;border-radius:999px;padding:9px 16px;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+.mh-ban svg{position:absolute;right:2px;bottom:2px;width:42%;max-width:160px}
+.mh-h{display:flex;align-items:center;gap:8px;color:var(--ink)} .mh-h h3{flex:1;margin:0;font-size:17px;display:flex;align-items:center;gap:10px} .mh-h svg{width:22px;height:22px}
+.mh-h a{color:#15803d;font-weight:600;font-size:13.5px;white-space:nowrap}
+.mh-qa{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mh-qa button{border:0;border-radius:14px;padding:14px 4px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;font:inherit;font-weight:600;font-size:13px;color:#1f2937;cursor:pointer;min-width:0}
+.mh-qa button:active{transform:scale(.97)} .mh-qa svg{width:30px;height:30px}
+.mh-qa span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mh-cal{background:var(--bg);border-radius:20px;padding:14px 12px;box-shadow:0 4px 18px rgba(15,23,42,.08);border:1px solid var(--line);color:var(--ink)}
+.mh-cal-h{display:flex;align-items:center;gap:10px;margin-bottom:12px} .mh-cal-h b{flex:1;font-size:16px} .mh-cal-h>svg{width:24px;height:24px}
+.mh-pill{background:#eef1f6;border-radius:999px;padding:6px 10px;font-size:12.5px;font-weight:600;color:#166534;white-space:nowrap}
+.mh-cal-b{display:flex;align-items:center}
+.mh-big{padding-right:10px;border-right:1px solid var(--line);flex:none} .mh-big b{display:block;font-size:40px;line-height:1;font-weight:800} .mh-big span{color:#16a34a;font-weight:700;font-size:18px}
+.mh-st{padding:0 8px;border-right:1px solid var(--line);font-size:11.5px;display:flex;flex-direction:column;gap:7px;flex:none;white-space:nowrap}
+.mh-st i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.mh-wk{flex:1;display:grid;grid-template-columns:repeat(7,1fr);gap:4px 0;padding-left:4px;text-align:center;min-width:0}
+.mh-wk small{color:var(--muted);font-size:11px;font-weight:600}
+.mh-wk button{border:0;background:none;font:inherit;font-size:12px;color:var(--ink);padding:4px 0;border-radius:8px;cursor:pointer;min-width:0}
+.mh-wk button.td{background:#16a34a;color:#fff;font-weight:700} .mh-wk button.on:not(.td){background:#dcfce7;color:#166534;font-weight:700}
+.mh-tpls{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 0 6px} .mh-tpls::-webkit-scrollbar{display:none}
+.mh-tpl{flex:0 0 100%;scroll-snap-align:start;display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:0 12px 0 0;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:var(--ink);box-shadow:0 4px 14px rgba(15,23,42,.07)}
+.mh-tpl .art{width:38%;align-self:stretch;display:flex;align-items:center;justify-content:center;border-radius:18px;min-height:100px;flex:none}
+.mh-tpl .art svg{width:84%}
+.mh-tpl .tx{flex:1;min-width:0} .mh-tpl b{display:block;font-size:16px;line-height:1.2} .mh-tpl small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--muted);font-size:12.5px;margin-top:4px}
+.mh-tpl .go{width:36px;height:36px;border-radius:50%;background:#eef1f6;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none;color:#1f2937}
+.mh-dots{display:flex;justify-content:center;gap:6px;margin-top:-8px} .mh-dots i{width:8px;height:8px;border-radius:999px;background:#d1d5db;transition:width .2s} .mh-dots i.on{width:18px;background:#16a34a}
+[data-theme="dark"] .mh-search,[data-theme="dark"] .mh-pill,[data-theme="dark"] .mh-tpl .go{background:#1f2937;color:var(--ink)} [data-theme="dark"] .mh-ic.g{background:#14532d;color:#dcfce7}
+[data-theme="dark"] .mh-wk button.on:not(.td){background:#14532d;color:#dcfce7} [data-theme="dark"] .bnav a.on{background:#14532d;color:#86efac}
 </style>
 </head>
 <body>
@@ -537,6 +595,7 @@ const HM_COLORS = { 'Negócios': 'linear-gradient(120deg,#1d4ed8,#3b82f6)', 'Des
   'Logística': 'linear-gradient(120deg,#0284c7,#38bdf8)', 'Pessoal': 'linear-gradient(120deg,#15803d,#22c55e)', 'Produtividade': 'linear-gradient(120deg,#334155,#64748b)' };
 const NAV_I = {
   home: SVGI('<path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/>'),
+  tasks: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-5M10 20v-8M15 20V9M20 20V5"/><circle cx="20" cy="3" r=".6" fill="currentColor"/></svg>',
   boards: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
   members: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 0 1 0 8M22 21c0-3-1.5-5-4-5.6"/></svg>',
   gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
@@ -716,6 +775,7 @@ window.addEventListener('hashchange', () => { composer = null; editing = null; m
 function render() {
   if (typeof syncState !== 'undefined' && syncState.loading) return;
   applyTheme(); document.body.classList.toggle('has-bnav', !!me() && !/^#(login|signup|comecar)?$/.test(location.hash) && !/^#(login|signup|comecar)/.test(location.hash));
+  document.body.classList.toggle('on-home', !!me() && /^#home/.test(location.hash));
   const parts = location.hash.slice(1).split(/[\/-]/).filter(Boolean);
   const u = me();
   if (!u) {
@@ -975,6 +1035,18 @@ function dueSoon() {
   return out.sort((a, b) => a.c.due < b.c.due ? -1 : 1);
 }
 function topbar() {
+  const res = searchRes();
+  const hasDot = dueSoon().length > 0;
+  return `<header class="top"><button class="top-icon" data-a="goBack" title="Voltar" aria-label="Voltar">←</button><a href="#home">${logo()}</a>
+    <div class="top-search">${I.search}<input id="search" placeholder="Pesquisar" value="${esc(search)}" autocomplete="off">${res}</div>
+    <button class="btn primary" data-a="createMenu">Criar</button>
+    <button class="top-icon" data-a="newsMenu" title="Novidades">${I.mega}</button>
+    <button class="top-icon" data-a="notifMenu" title="Notificações">${I.bell}${hasDot ? '<span class="dot"></span>' : ''}</button>
+    <button class="top-icon" data-a="helpMenu" title="Ajuda">${I.help}</button>
+    <button class="avatar" data-a="userMenu" title="Conta">${avatar(me())}</button></header>${bottomNav()}`;
+}
+// resultados da pesquisa (usados no topo do computador e na busca do Início do celular)
+function searchRes() {
   const q = search.trim().toLowerCase();
   let res = '';
   if (q) {
@@ -984,14 +1056,7 @@ function topbar() {
       ${cs.length ? `<h5>Cartões</h5>${cs.slice(0, 8).map(x => `<a href="#b-${x.b.id}-c-${x.c.id}" data-a="clearSearch">${I.check}<span><b>${esc(x.c.title)}</b><br><span class="muted sm">${esc(x.b.title)} · ${esc(x.l.title)}</span></span></a>`).join('')}` : ''}
       ${!bs.length && !cs.length ? '<p class="muted" style="padding:10px">Nada encontrado.</p>' : ''}</div>`;
   }
-  const hasDot = dueSoon().length > 0;
-  return `<header class="top"><button class="top-icon" data-a="goBack" title="Voltar" aria-label="Voltar">←</button><a href="#home">${logo()}</a>
-    <div class="top-search">${I.search}<input id="search" placeholder="Pesquisar" value="${esc(search)}" autocomplete="off">${res}</div>
-    <button class="btn primary" data-a="createMenu">Criar</button>
-    <button class="top-icon" data-a="newsMenu" title="Novidades">${I.mega}</button>
-    <button class="top-icon" data-a="notifMenu" title="Notificações">${I.bell}${hasDot ? '<span class="dot"></span>' : ''}</button>
-    <button class="top-icon" data-a="helpMenu" title="Ajuda">${I.help}</button>
-    <button class="avatar" data-a="userMenu" title="Conta">${avatar(me())}</button></header>${bottomNav()}`;
+  return res;
 }
 
 /* ---------- shell with sidebar ---------- */
@@ -1062,7 +1127,7 @@ function viewStart() {
   const cap1 = t => t.charAt(0).toUpperCase() + t.slice(1), mn = cap1(new Date(y, m, 1).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }));
   const sel = calSel || td, L = xs.filter(x => x.c.due === sel);
   const stCol = x => st3(x) < 2 && dueEnd(x.c) < now ? '#ef4444' : ST_COL[st3(x)];
-  return `<div class="hm">
+  return viewStartMob(first) + `<div class="hm hm-desk">
     <section class="hm-banner"><svg class="sun" viewBox="0 0 64 64" aria-hidden="true"><g stroke="#fde047" stroke-width="4" stroke-linecap="round"><path d="M32 4v8M32 52v8M4 32h8M52 32h8M12 12l6 6M46 46l6 6M12 52l6-6M46 18l6-6"/></g><circle cx="32" cy="32" r="13" fill="#facc15"/></svg>
       <div><h2>Olá${first ? ', ' + esc(first) : ''}!</h2><p>Organize seu dia com foco e produtividade.</p></div>
       <svg class="chart" viewBox="0 0 64 54" aria-hidden="true"><g fill="#fff"><rect x="6" y="34" width="10" height="18" rx="2"/><rect x="22" y="26" width="10" height="26" rx="2"/><rect x="38" y="16" width="10" height="36" rx="2"/></g><path d="M6 26 22 16l10 6L56 4" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg></section>
@@ -1084,6 +1149,50 @@ function viewStart() {
     <div class="hm-more"><div class="stat"><b>${bs.length}</b><span>quadros</span></div><div class="stat"><b>${nCards}</b><span>cartões</span></div><div class="stat"><b>${nDone}</b><span>concluídos</span></div><div class="stat"><b>${due.length}</b><span>prazos próximos</span></div></div>
     ${due.length ? `<section class="hm-card"><div class="hm-h"><h3>🕒 Prazos próximos</h3><a class="btn sm wa" href="${esc(waUrl(dueListWaText(due)))}" target="_blank" rel="noopener">${WA_ICON} WhatsApp</a></div>
       ${due.map(x => `<a class="hm-task" href="#b-${x.b.id}-c-${x.c.id}"><i style="background:${x.late ? '#ef4444' : '#f59e0b'}"></i><span><b>${esc(x.c.title)}</b><br><small>${dueLabel(x.c)} · ${esc(x.b.title)}</small></span></a>`).join('')}</section>` : ''}
+  </div>`;
+}
+// Início do celular: cabeçalho, busca, boas-vindas, acesso rápido, calendário da semana e templates (modelo do usuário)
+const MH_TILE = { 'Negócios': ['#e3edff', '#2563eb'], 'Design': ['#efe6ff', '#9333ea'], 'Educação': ['#ffecd9', '#ea580c'], 'Logística': ['#dcf5e3', '#16a34a'], 'Pessoal': ['#d6f1ee', '#0d9488'], 'Produtividade': ['#ebe5ff', '#7c3aed'] };
+const DOW3 = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'], MON3 = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+const MH_FOLDER = (c1, c2) => `<svg viewBox="0 0 120 92" aria-hidden="true"><path d="M12 22a8 8 0 0 1 8-8h24l8 8h48a8 8 0 0 1 8 8v44a8 8 0 0 1-8 8H20a8 8 0 0 1-8-8z" fill="${c1}"/>
+  <rect x="28" y="16" width="54" height="46" rx="5" fill="#fff" transform="rotate(-7 55 39)"/><rect x="38" y="20" width="54" height="46" rx="5" fill="#f1f5f9" transform="rotate(5 65 43)"/>
+  <path d="M8 44a6 6 0 0 1 6-6h94a6 6 0 0 1 6 7l-7 33a8 8 0 0 1-8 6H22a8 8 0 0 1-8-7z" fill="${c2}"/></svg>`;
+const MH_CLIP = `<svg viewBox="0 0 130 120" aria-hidden="true"><g stroke="#fde047" stroke-width="4" stroke-linecap="round"><path d="M8 34l9 4M16 16l6 8M32 6l2 10"/></g>
+  <g transform="rotate(9 68 62)"><rect x="38" y="20" width="66" height="84" rx="10" fill="#0f766e"/><rect x="34" y="16" width="66" height="84" rx="10" fill="#f8fafc"/>
+  <rect x="53" y="8" width="28" height="15" rx="5" fill="#475569"/><circle cx="67" cy="12" r="3" fill="#f8fafc"/>
+  <g fill="#16a34a"><rect x="42" y="34" width="14" height="14" rx="3"/><rect x="42" y="56" width="14" height="14" rx="3"/><rect x="42" y="78" width="14" height="14" rx="3"/></g>
+  <g stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M45 41l3 3 5-6M45 63l3 3 5-6M45 85l3 3 5-6"/></g>
+  <g fill="#a5b4fc"><rect x="61" y="38" width="30" height="6" rx="3"/><rect x="61" y="60" width="30" height="6" rx="3"/><rect x="61" y="82" width="22" height="6" rx="3"/></g></g>
+  <circle cx="104" cy="94" r="23" fill="#1d4ed8"/><circle cx="104" cy="94" r="18" fill="#fff"/><path d="M104 82v12l8 5" stroke="#1e3a8a" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>`;
+function viewStartMob(first) {
+  const td = todayStr(), sel = calSel || td, sd = new Date(sel + 'T12:00:00'), p = x => String(x).padStart(2, '0');
+  const ds = d => `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+  const L = allCards().filter(x => x.c.due === sel), nAnd = L.filter(x => st3(x) === 1).length, nOk = L.filter(x => st3(x) === 2).length;
+  const s0 = new Date(sd); s0.setDate(sd.getDate() - sd.getDay());
+  let wk = ''; for (let i = 0; i < 14; i++) { const d = new Date(s0); d.setDate(s0.getDate() + i); const k = ds(d);
+    wk += `<button class="${k === sel ? 'on' : ''} ${k === td ? 'td' : ''}" data-a="calDay" data-d="${k}" aria-label="Dia ${d.getDate()}">${d.getDate()}</button>`; }
+  const tpls = TEMPLATES.slice(0, 4), arts = [['#d1fae5,#a7f3d0', '#0f766e', '#34d399'], ['#dbeafe,#bfdbfe', '#1d4ed8', '#60a5fa'], ['#ffedd5,#fed7aa', '#c2410c', '#fb923c'], ['#ede9fe,#ddd6fe', '#6d28d9', '#a78bfa']];
+  const hasDot = dueSoon().length > 0;
+  return `<div class="mh">
+    <div class="mh-top"><a href="#home" class="mh-logo" aria-label="MeuDia"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a>
+      <div class="mh-brand"><b>MeuDia</b><small>Seu dia mais produtivo ⭐</small></div>
+      <button class="mh-ic" data-a="notifMenu" aria-label="Notificações">${I.bell}${hasDot ? '<span class="dot"></span>' : ''}</button>
+      <a class="mh-ic g" href="#config" aria-label="Configurações">${NAV_I.gear}</a></div>
+    <div class="mh-sbar"><div class="mh-search">${I.search}<input id="msearch" placeholder="Buscar tarefas, quadros..." value="${esc(search)}" autocomplete="off">${searchRes()}</div>
+      <button class="mh-plus" data-a="createMenu" aria-label="Criar"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
+    <section class="mh-ban"><div><h2>Olá${first ? ', ' + esc(first) : ''}! 👋</h2><p>Organize seu dia com foco e produtividade.</p><button data-a="calNew" data-d="${td}">Criar tarefa →</button></div>${MH_CLIP}</section>
+    <div class="mh-h"><h3>${SVGI('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>')} Acesso rápido</h3><a href="#templates">Ver todos →</a></div>
+    <div class="mh-qa">${Object.keys(MH_TILE).map(n => `<button style="background:${MH_TILE[n][0]}" data-a="goCat" data-c="${n}"><span style="color:${MH_TILE[n][1]};display:flex">${HM_ICONS[n]}</span><span${n === 'Produtividade' ? ' style="color:#6d28d9"' : ''}>${n}</span></button>`).join('')}</div>
+    <section class="mh-cal"><div class="mh-cal-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Calendário</b>
+        <a class="mh-pill" href="#calendario">${DOW3[sd.getDay()]}, ${sd.getDate()} ${MON3[sd.getMonth()]} ⌄</a></div>
+      <div class="mh-cal-b"><div class="mh-big"><b>${sd.getDate()}</b><span>${MON3[sd.getMonth()]}</span></div>
+        <div class="mh-st"><span><i style="background:#3b82f6"></i>${L.length} ${L.length === 1 ? 'tarefa' : 'tarefas'}</span><span><i style="background:#f59e0b"></i>${nAnd} em andamento</span><span><i style="background:#22c55e"></i>${nOk} ${nOk === 1 ? 'concluída' : 'concluídas'}</span></div>
+        <div class="mh-wk">${['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map(x => `<small>${x}</small>`).join('')}${wk}</div></div></section>
+    <div class="mh-h"><h3>${NAV_I.boards} Templates de quadros</h3><a href="#templates">Ver todos →</a></div>
+    <div class="mh-tpls" onscroll="var w=this.firstElementChild.offsetWidth+12,i=Math.round(this.scrollLeft/w);this.nextElementSibling.querySelectorAll('i').forEach(function(e,j){e.classList.toggle('on',j===i)})">
+      ${tpls.map((t, i) => `<button class="mh-tpl" data-a="useTpl" data-t="${t.id}"><span class="art" style="background:linear-gradient(135deg,${arts[i][0]})">${MH_FOLDER(arts[i][1], arts[i][2])}</span>
+        <span class="tx"><b>${esc(t.name)}</b><small>${esc(t.desc)}</small></span><span class="go">›</span></button>`).join('')}</div>
+    <div class="mh-dots">${tpls.map((t, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>
   </div>`;
 }
 // Configurações (menu inferior): tudo que ajusta o aplicativo num lugar só
@@ -1112,8 +1221,8 @@ function viewConfig() {
 // Menu inferior fixo do celular: Início, Quadros, Membros e Configurações
 function bottomNav() {
   const h = location.hash.slice(1), w = myWorkspaces()[0];
-  const on = k => (k === 'home' && /^home/.test(h)) || (k === 'boards' && /^(boards|b-|metas|templates)/.test(h)) || (k === 'members' && /-members$/.test(h)) || (k === 'config' && (/^config/.test(h) || /-settings$/.test(h)));
-  const L = [['home', '#home', NAV_I.home, 'Início'], ['boards', '#boards', NAV_I.boards, 'Quadros'], ['members', w ? '#w-' + w.id + '-members' : '#boards', NAV_I.members, 'Membros'], ['config', '#config', NAV_I.gear, 'Configurações']];
+  const on = k => (k === 'home' && /^home/.test(h)) || (k === 'boards' && /^(boards|b-|metas|templates|w-)/.test(h) && !/-settings$/.test(h)) || (k === 'tasks' && /^(hoje|calendario|locais)/.test(h)) || (k === 'config' && (/^config/.test(h) || /-settings$/.test(h)));
+  const L = [['home', '#home', NAV_I.home, 'Início'], ['boards', '#boards', NAV_I.boards, 'Quadros'], ['tasks', '#hoje', NAV_I.tasks, 'Tarefas'], ['config', '#config', NAV_I.gear, 'Configurações']];
   return `<nav class="bnav" aria-label="Menu principal">${L.map(([k, href, ico, t]) => `<a href="${href}" class="${on(k) ? 'on' : ''}" ${on(k) ? 'aria-current="page"' : ''}>${ico}<span>${t}</span></a>`).join('')}</nav>`;
 }
 function viewWs(w, tab) {
@@ -1693,7 +1802,7 @@ document.addEventListener('submit', e => {
 /* ---------- inputs ---------- */
 document.addEventListener('input', e => {
   const t = e.target;
-  if (t.id === 'search') { search = t.value; const pos = t.selectionStart; render(); const s = document.getElementById('search'); if (s) { s.focus(); s.setSelectionRange(pos, pos); } }
+  if (t.id === 'search' || t.id === 'msearch') { search = t.value; const pos = t.selectionStart, sid = t.id; render(); const s = document.getElementById(sid); if (s) { s.focus(); s.setSelectionRange(pos, pos); } }
   if (t.id === 'cmTitle') { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }
   if (t.dataset.lname) { const b = cardCtx ? getBoard(cardCtx.b) : currentBoard(); if (b) { b.labelNames[t.dataset.lname] = t.value.trim(); save(); } }
 });
