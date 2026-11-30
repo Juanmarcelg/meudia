@@ -503,6 +503,11 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;paddi
   .mh{display:flex;flex-direction:column;gap:16px;position:relative;isolation:isolate;max-width:560px;margin:0 auto;padding-top:4px}
   .mh::before{content:'';position:absolute;top:-30px;right:-6px;width:210px;height:150px;border-radius:50%;background:radial-gradient(closest-side,#bbf7d0,transparent);opacity:.75;z-index:-1;pointer-events:none}
   .bnav{border-radius:26px;padding:6px;border:0;box-shadow:0 6px 26px rgba(15,23,42,.14)}
+  /* janela da tarefa cabe inteira na tela do celular (nada cortado do lado direito) */
+  .overlay:has(.card-modal){padding:10px 8px 96px}
+  .card-modal{max-width:100%;min-width:0} .cm-cols{grid-template-columns:minmax(0,1fr)} .cm-left,.cm-right{min-width:0}
+  .cm-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} .cm-fields select,.cm-fields input{min-width:0;max-width:100%}
+  .cm-meta>div{min-width:0;max-width:100%} .cm-meta .row,.cm-meta>div{flex-wrap:wrap}
   .bnav a{position:relative;border-radius:18px;font-size:12.5px}
   .bnav a.on{background:linear-gradient(180deg,#f0fdf4,#dcfce7);color:#15803d}
   .bnav a.on::after{content:'';position:absolute;bottom:3px;left:24%;right:24%;height:3px;border-radius:3px;background:#16a34a}
@@ -1084,7 +1089,7 @@ function tile(b) {
 }
 function tplCard(t, big) {
   return `<div><button class="tpl" style="background:${TPL_GRAD}" data-a="useTpl" data-t="${t.id}"><b>${esc(t.name)}</b>
-    <div class="mini">${t.lists.slice(0, 4).map(([, cs]) => `<i>${Array.from({length: Math.max(1, Math.min(3, cs.length))}, () => '<s></s>').join('')}</i>`).join('')}</div><span class="arr">↗</span></button>
+    <div class="mini">${t.lists.slice(0, 4).map(() => '<i></i>').join('')}</div><span class="arr">↗</span></button>
     ${big ? `<p class="tpl-desc">${esc(t.desc)}</p>` : ''}</div>`;
 }
 function viewBoards(ws) {
@@ -1650,10 +1655,10 @@ const A = {
   removeImg: () => { const b = currentBoard(); b.image = null; save(); render(); boardMenu(); },
   copyBoard: () => { const b = currentBoard(); const cp = JSON.parse(JSON.stringify(b)); cp.id = uid(); cp.title += ' (cópia)'; cp.starred = false; cp.lists.forEach(l => { l.id = uid(); l.cards.forEach(c => c.id = uid()); }); db.boards.push(cp); save(); closeModal(); nav('/b/' + cp.id); },
   delBoard: async () => { const b = currentBoard(); if (!(await ask(`Excluir o quadro "${b.title}"?`))) return; db.boards = db.boards.filter(x => x !== b); save(); closeModal(); nav('/w/' + b.wsId); },
-  openComposer: t => { composer = t.dataset.k; editing = null; render(); },
+  openComposer: t => { if (t.dataset.k !== 'list') return newCardInList(t.dataset.k); composer = t.dataset.k; editing = null; render(); },
   closeComposer: () => { composer = null; render(); },
   listMenu: t => listMenu(t.dataset.l),
-  openComposerFromMenu: t => { closeModal(); composer = t.dataset.l; render(); },
+  openComposerFromMenu: t => { closeModal(); newCardInList(t.dataset.l); },
   copyList: t => {
     const b = currentBoard(); const i = b.lists.findIndex(x => x.id === t.dataset.l); const src = b.lists[i];
     const copy = JSON.parse(JSON.stringify(src)); copy.id = uid(); copy.title = src.title + ' (cópia)';
@@ -1987,8 +1992,16 @@ function newCardIn(fields) {
   const b = myBoards()[0];
   if (!b || !b.lists.length) { toast('Crie um quadro primeiro (menu Quadros → Criar novo quadro).'); return; }
   const l = b.lists[0]; const c = newCard(fields.title || 'Nova tarefa', l.title); Object.assign(c, fields); l.cards.push(c); save();
-  nav('b-' + b.id + '-c-' + c.id);
+  nav('b-' + b.id + '-c-' + c.id); selTitleSoon();
 }
+// "Adicionar um cartão": já abre a Nova tarefa completa (etiquetas, datas, checklist, membros, WhatsApp, Agenda...)
+function newCardInList(lid) {
+  const b = myBoards().find(x => x.lists.some(l => l.id === lid)); if (!b) return;
+  const l = b.lists.find(x => x.id === lid); const c = newCard('Nova tarefa', l.title); c.due = todayStr(); l.cards.push(c); save();
+  composer = null; editing = null; nav('b-' + b.id + '-c-' + c.id); selTitleSoon();
+}
+// deixa o título "Nova tarefa" selecionado para a pessoa já digitar o nome dela
+function selTitleSoon() { setTimeout(() => { const e = document.getElementById('cmTitle'); if (e && e.value === 'Nova tarefa') { e.focus(); e.select(); } }, 200); }
 
 /* ---------- Hoje ---------- */
 let focusId = null, locTab = 'r', calSel = null;
