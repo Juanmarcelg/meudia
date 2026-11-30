@@ -521,7 +521,7 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;paddi
 .tk-f button{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 12px;font:inherit;font-weight:600;font-size:13px;cursor:pointer}
 .tk-f button.on{background:#16a34a;border-color:#16a34a;color:#fff} .tk-f small{opacity:.75}
 .tk-row{display:flex;align-items:center;gap:12px;padding:11px 2px;border-top:1px solid var(--line)} .tk-row:first-child{border-top:0}
-.tk-row input{width:20px;height:20px;accent-color:#16a34a;flex:none;margin:0} .tk-row a{flex:1;min-width:0;color:var(--ink)} .tk-row b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14.5px}
+.tk-row>input{width:20px;height:20px;accent-color:#16a34a;flex:none;margin:0} .tk-row a{flex:1;min-width:0;color:var(--ink)} .tk-row b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14.5px}
 .tk-row small{display:block;color:var(--muted);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .tk-row i{width:10px;height:10px;border-radius:50%;flex:none}
 .mh-ban2{display:flex;align-items:center;gap:12px;border-radius:22px;padding:16px 14px;color:#fff;background:radial-gradient(circle at 100% 50%,#4ade80 0,transparent 45%),linear-gradient(110deg,#0b8a46,#15a34a 60%,#22c55e);box-shadow:0 10px 24px rgba(21,128,61,.28)}
 .mh-ban2 .tr{position:relative;flex:none;width:54px;height:54px} .mh-ban2 .tr svg{width:54px;height:54px}
@@ -546,6 +546,11 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;paddi
 .note{background:#fffbeb;border:1px solid #fde68a;border-radius:16px;padding:12px 14px;color:#422006} .note p{white-space:pre-wrap;margin:0 0 8px;font-size:14.5px} .note .row{gap:6px;flex-wrap:wrap}
 [data-theme="dark"] .note{background:#3b2f0a;border-color:#713f12;color:#fef3c7} [data-theme="dark"] .mh-qm a.g{background:#052e16} [data-theme="dark"] .mh-qm a.p{background:#2e1065} [data-theme="dark"] .tk-gcal{background:#052e16;color:#bbf7d0}
 @media (max-width:900px){ body.has-bnav .toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))} }
+.qc{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 2px} .qc .btn{padding:5px 10px}
+.qc-late{width:100%;color:#b91c1c;font-weight:700;font-size:12.5px}
+.qc-d{display:flex;align-items:center;gap:4px;font-size:12.5px;color:var(--muted);font-weight:600} .qc-d input{border:1px solid var(--line);border-radius:8px;padding:4px 6px;font:inherit;font-size:13px;background:var(--bg);color:var(--ink);max-width:140px}
+.qc select{border:1px solid var(--line);border-radius:8px;padding:5px 6px;font:inherit;font-size:13px;background:var(--bg);color:var(--ink)}
+.tk-main{flex:1;min-width:0} .tk-main>a{display:block;color:var(--ink)} .tk-row{align-items:flex-start} .tk-row>input{margin-top:3px} .tk-row>i{margin-top:6px}
 .qm-head{display:none}
 @media (max-width:900px){ .qm-head{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
   .qm-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px} .qm-tabs button{border:0;border-radius:14px;padding:12px 8px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;background:#dcfce7;color:#166534}
@@ -1076,7 +1081,7 @@ function viewOnboard() {
     <p class="lead">Comece do zero ou escolha um template.</p>
     <form data-f="onb3">
       <label class="field"><span>Título do quadro</span><input name="title" placeholder="ex.: Planejamento" required maxlength="80" autofocus></label>
-      <label class="field"><span>Começar com</span><select name="tpl"><option value="">Quadro básico (A fazer, Fazendo, Concluído)</option>${TEMPLATES.map(t => `<option value="${t.id}">Template: ${esc(t.name)}</option>`).join('')}</select></label>
+      <label class="field"><span>Começar com</span><select name="tpl"><option value="">Quadro em branco (você cria tudo do zero)</option>${TEMPLATES.map(t => `<option value="${t.id}">Template: ${esc(t.name)}</option>`).join('')}</select></label>
       <span class="field"><span>Tela de fundo</span></span>
       <div class="bg-pick">${BGS.map(bg => `<button type="button" class="${bg === newBoardBg ? 'on' : ''}" style="background:${bg}" data-a="pickBgOnb" data-bg="${esc(bg)}"></button>`).join('')}</div>
       <button class="btn primary block">Criar quadro e começar</button>
@@ -1255,10 +1260,10 @@ function viewStartMob(first) {
 }
 // Nova tarefa → Organizar (quadro/lista e categoria) → Acompanhar (aparece no Hoje e em Tarefas)
 function newTaskModal(pre = {}) {
-  const bs = myBoards().filter(b => b.lists.length);
+  const bs = myBoards();
   if (!bs.length) { toast('Crie um quadro primeiro (menu Quadros → Criar novo quadro).'); return; }
   const last = pre.list || extra().lastList;
-  const opts = bs.map(b => `<optgroup label="${esc(b.title)}">${b.lists.map(l => `<option value="${l.id}" ${l.id === last ? 'selected' : ''}>${esc(b.title)} › ${esc(l.title)}</option>`).join('')}</optgroup>`).join('');
+  const opts = bs.map(b => `<optgroup label="${esc(b.title)}">${b.lists.map(l => `<option value="${l.id}" ${l.id === last ? 'selected' : ''}>${esc(b.title)} › ${esc(l.title)}</option>`).join('') || `<option value="new:${b.id}">${esc(b.title)} › (cria a lista Tarefas)</option>`}</optgroup>`).join('');
   openModal(`<div class="modal nt-modal"><button class="x close" data-a="closeModal">✕</button><h2>+ Nova tarefa</h2>
     <form data-f="newTask">
       <div class="nt-step"><i>1</i> Criar</div>
@@ -1291,7 +1296,7 @@ function viewTarefas() {
     <section class="mh-card">${L.map(x => tkRow(x)).join('') || '<p class="mh-empty">Nenhuma tarefa aqui. Toque em <b>+ Nova tarefa</b> para começar.</p>'}</section>`}
   </div>`;
   function tkRow(x, mv) { const ok = st3(x) === 2; return `<div class="tk-row"><input type="checkbox" data-a="tkDone" data-c="${x.c.id}" ${ok ? 'checked' : ''} aria-label="Concluir ${esc(x.c.title)}">
-      <a href="#b-${x.b.id}-c-${x.c.id}"><b class="${ok ? 'strike' : ''}">${esc(x.c.title)}</b><small>${late(x) ? '⚠️ ' : ''}${x.c.due ? dueLabel(x.c) + ' · ' : ''}${mv ? '' : esc(x.b.title) + ' › '}${esc(x.l.title)}${x.c.area ? ' · ' + esc(x.c.area) : ''}</small></a>
+      <div class="tk-main"><a href="#b-${x.b.id}-c-${x.c.id}"><b class="${ok ? 'strike' : ''}">${esc(x.c.title)}</b><small>${late(x) ? '⚠️ ' : ''}${x.c.due ? dueLabel(x.c) + ' · ' : ''}${mv ? '' : esc(x.b.title) + ' › '}${esc(x.l.title)}${x.c.area ? ' · ' + esc(x.c.area) : ''}</small></a>${quickCtl(x)}</div>
       ${mv ? `<select class="tk-mv" data-mv="${x.c.id}" aria-label="Mover ${esc(x.c.title)}" title="Mover para outro quadro ou lista"><option value="">Mover ↕</option>${listOpts(x.l.id)}</select>` : `<i style="background:${late(x) ? '#ef4444' : ST_COL[st3(x)]}" title="${late(x) ? 'Atrasada' : ST_NAMES[st3(x)]}"></i>`}</div>`; }
   // Quadros + tarefas juntos: cada quadro com as suas listas e tarefas; dá para mover a tarefa para outro quadro ou lista
   function byBoard() { const w = myWorkspaces()[0]; return myBoards().map(b => `<section class="mh-card tk-board"><div class="tk-bh"><span class="th" style="${bgCss(b)}"></span><a href="#b-${b.id}"><b>${esc(b.title)}</b></a><button class="btn sm" data-a="newTaskIn" data-b="${b.id}">+ Tarefa</button></div>
@@ -1489,7 +1494,7 @@ function newBoardModal(wsId, tplId) {
       <label class="upload">${I.img} Usar uma foto do computador<input type="file" accept="image/*" id="bgFileNew"></label>
       <label class="field"><span>Título do quadro *</span><input name="title" required maxlength="80" value="${t ? esc(t.name) : ''}" autofocus></label>
       <label class="field"><span>Área de trabalho</span><select name="ws">${ws.map(w => `<option value="${w.id}" ${w.id === wsId ? 'selected' : ''}>${esc(w.name)}</option>`).join('')}</select></label>
-      ${t ? '' : `<label class="field"><span>Começar com</span><select name="tpl"><option value="">Quadro básico</option>${TEMPLATES.map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select></label>`}
+      ${t ? '' : `<label class="field"><span>Começar com</span><select name="tpl"><option value="">Quadro em branco</option>${TEMPLATES.map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select></label>`}
       <button class="btn primary block">Criar</button>
     </form></div>`);
 }
@@ -1670,7 +1675,7 @@ function newCard(title, listTitle) {
 }
 function createBoard(wsId, title, bg, tplId, image) {
   const t = TEMPLATES.find(x => x.id === tplId);
-  const spec = t ? t.lists : [['A fazer', []], ['Fazendo', []], ['Concluído', []]];
+  const spec = t ? t.lists : []; // quadro em branco: a pessoa cria as listas dela
   const b = { id: uid(), wsId, title, bg, image: image || null, starred: false, created: Date.now(), viewedAt: Date.now(), labelNames: {},
     lists: spec.map(([lt]) => ({ id: uid(), title: lt, cards: [] })) }; // o modelo cria só as listas, zeradas (sem cartões de exemplo)
   db.boards.push(b); save(); return b;
@@ -1963,6 +1968,9 @@ document.addEventListener('change', async e => {
     r.readAsDataURL(file); return;
   }
   if (t.dataset.lname) { render(); if (cardCtx) renderCardModal(); return; }
+  if (t.dataset && t.dataset.due !== undefined && t.type === 'date') { setDue(t.dataset.due, t.value); return; }
+  if (t.dataset && t.dataset.st) { setSt(t.dataset.st, +t.value); return; }
+  if (t.dataset && t.dataset.toarea) { const a = areasList()[+t.dataset.toarea], x = t.value && findAny(t.value); if (a && x) { x.c.area = a.n; log(x.c, 'colocou esta tarefa na meta ' + a.n); save(); render(); toast('🎯 ' + x.c.title + ' agora está em ' + a.n); } return; }
   if (t.dataset && t.dataset.mv) { const r = t.value && moveCardTo(t.dataset.mv, t.value); if (r) { render(); toast('↕ Tarefa movida para ' + r.b.title + ' › ' + r.l.title); } return; }
   if (!cardCtx) return;
   if (t.id === 'cmMove' && !ctxCard().b.lists.some(x => x.id === t.value)) { const r = moveCardTo(ctxCard().c.id, t.value); if (r) { cardCtx = null; nav('b-' + r.b.id + '-c-' + r.c.id); toast('↕ Movida para o quadro ' + r.b.title); } return; }
@@ -2113,11 +2121,11 @@ const mapsDir = q => 'https://www.google.com/maps/dir/?api=1&destination=' + enc
 const mapBtns = q => `<a class="btn sm" href="${esc(mapsQ(q))}" target="_blank" rel="noopener" data-a="placeRecent" data-q="${esc(q)}">🗺 Abrir no Maps</a><a class="btn sm primary" href="${esc(mapsDir(q))}" target="_blank" rel="noopener" data-a="placeRecent" data-q="${esc(q)}">🧭 Como chegar</a>`;
 function smsUrl(text) { const n = String((me() || {}).whats || '').replace(/\D/g, ''); return 'sms:' + (n ? '+' + n : '') + '?body=' + encodeURIComponent(text); }
 const extra = () => (db.extra = db.extra || {});
-function areasList() { const ex = extra(); if (!Array.isArray(ex.areas) || !ex.areas.length) ex.areas = AREAS_DEF.map(a => ({ ...a })); return ex.areas; }
+function areasList() { const ex = extra(); if (!Array.isArray(ex.areas)) ex.areas = []; return ex.areas; } // começa zerado
 function allCards() { const out = []; myBoards().forEach(b => b.lists.forEach((l, li) => l.cards.forEach(c => out.push({ b, l, li, c })))); return out; }
 function findAny(cid) { for (const b of myBoards()) { const f = findCard(b, cid); if (f) return { b, ...f }; } return null; }
 // Situação: concluído ou última lista = Fechado; primeira lista = A fazer; listas do meio = Em andamento
-function st3(x) { if (x.c.done) return 2; const n = x.b.lists.length; if (n > 1 && x.li === n - 1) return 2; return x.li === 0 ? 0 : 1; }
+function st3(x) { if (x.c.done) return 2; const n = x.b.lists.length; if (n > 1 && x.li === n - 1) return 2; if (n < 3 && x.c.st === 1) return 1; return x.li === 0 ? 0 : 1; } // quadro com 1 ou 2 listas: "Em andamento" fica guardado na tarefa
 function inArea(c, a) { const k = (c.area || '').toLowerCase(); if (!k) return false; return areasList().some(x => x.n.toLowerCase() === k) ? k === a.n.toLowerCase() : a.n === 'Outros'; }
 function areaInfo(a) { const xs = allCards().filter(x => inArea(x.c, a)); const n = [0, 0, 0]; xs.forEach(x => n[st3(x)]++); return { xs, n, p: xs.length ? Math.round(xs.reduce((s, x) => s + (st3(x) === 2 ? 100 : cprog(x.c)), 0) / xs.length) : 0 }; }
 function rememberPlace(q) { q = String(q || '').trim(); if (!q) return; const ex = extra(); ex.recent = [q, ...(ex.recent || []).filter(x => x !== q)].slice(0, 8); save(); }
@@ -2201,9 +2209,25 @@ function metaCard(x) {
     ${c.place ? `<a class="meta-line" href="${esc(mapsDir(c.place))}" target="_blank" rel="noopener" data-a="placeRecent" data-q="${esc(c.place)}">📍 Onde vou: ${esc(c.place)}</a>` : ''}
     ${c.attachments.length ? `<div class="meta-line">📎 ${c.attachments.length} arquivo(s): ${c.attachments.slice(0, 3).map(a => esc(a.name)).join(', ')}</div>` : ''}
     <small class="muted">${ck ? `☑ ${c.checklist.filter(i => i.done).length}/${ck} passos · ` : ''}${esc(x.b.title)} · ${esc(x.l.title)}</small>
+    ${quickCtl(x)}
     <label class="chk" style="margin:4px 0"><input type="checkbox" data-a="metaDone" data-c="${c.id}" ${c.done ? 'checked' : ''}> ${c.done ? '✅ Concluída' : 'Marcar como concluída'}</label>
     <div class="row" style="flex-wrap:wrap;gap:6px">${shareBtns(x)}<a class="btn sm" href="#b-${x.b.id}-c-${c.id}">✎ Abrir</a></div>
   </div>`;
+}
+// Controles rápidos de uma tarefa: data (pôr no dia), Hoje/Amanhã e situação (A fazer / Em andamento / Concluída)
+function quickCtl(x) {
+  const c = x.c, st = st3(x), late = st < 2 && c.due && dueEnd(c) < new Date();
+  return `<div class="qc">${late ? '<span class="qc-late">⚠️ Atrasada: escolha um novo dia</span>' : ''}
+    <label class="qc-d"><span>📅 Dia</span><input type="date" data-due="${c.id}" value="${c.due || ''}" aria-label="Dia da tarefa ${esc(c.title)}"></label>
+    <button class="btn sm" data-a="qDay" data-c="${c.id}" data-d="0">Hoje</button><button class="btn sm" data-a="qDay" data-c="${c.id}" data-d="1">Amanhã</button>
+    <select data-st="${c.id}" aria-label="Situação">${ST_NAMES.map((n, k) => `<option value="${k}" ${k === st ? 'selected' : ''}>${k === 2 ? 'Concluída' : n}</option>`).join('')}</select></div>`;
+}
+function setDue(cid, ds) { const x = findAny(cid); if (!x) return; x.c.due = ds || null; if (!ds) x.c.dueTime = null; log(x.c, ds ? 'colocou esta tarefa no dia ' + fmtD(ds) : 'removeu a data'); save(); render(); if (ds) autoGCal(x.c); toast(ds ? '📅 Tarefa colocada em ' + fmtLong(ds) : 'Data removida'); }
+function setSt(cid, k) {
+  const x = findAny(cid); if (!x) return; const L = x.b.lists;
+  if (k === 2) { x.c.done = true; } else { x.c.done = false; x.c.st = k; const to = L[k === 0 ? 0 : Math.min(1, L.length - 1)];
+    if (to && to !== x.l && !(k === 1 && L.length < 3 && L.indexOf(to) === L.length - 1)) { x.l.cards.splice(x.l.cards.indexOf(x.c), 1); to.cards.push(x.c); } }
+  log(x.c, 'mudou a situação para ' + (k === 2 ? 'Concluída' : ST_NAMES[k])); save(); render(); autoGCal(x.c); toast('Situação: ' + (k === 2 ? '✅ Concluída' : ST_NAMES[k]));
 }
 // Seção de Metas que aparece junto com os Quadros
 function metasSection() {
@@ -2211,6 +2235,7 @@ function metasSection() {
   return `<div class="row" style="margin-bottom:12px;flex-wrap:wrap"><div class="sec-title" style="margin:0;flex:1">🎯 Metas por área</div>
       <span class="muted sm">${all.length} metas · <span style="color:${ST_COL[0]}">${tot[0]} a fazer</span> · <span style="color:${ST_COL[1]}">${tot[1]} em andamento</span> · <span style="color:${ST_COL[2]}">${tot[2]} fechadas</span></span>
       <button class="btn sm primary" data-a="areaForm">+ Nova área</button></div>
+    ${A.length ? '' : '<p class="muted" style="margin:4px 0 8px">Nenhuma meta ainda. Toque em <b>+ Nova área</b> (ex.: Saúde, Estudos, Trabalho) e depois coloque suas tarefas nela.</p>'}
     <div class="area-grid">${A.map((a, i) => { const f = areaInfo(a); return `<a class="area-card" href="#metas-${i}"><span class="area-ico" style="border-color:${a.c}">${esc(a.i)}</span>
       <div class="area-body"><b>${esc(a.n)}</b><div class="prog" style="margin:6px 0 4px"><div style="width:${f.p}%;background:${a.c}"></div></div>
       <span class="muted sm">${f.p}% · ${f.n[0]} a fazer · ${f.n[1]} andamento · ${f.n[2]} fechadas</span></div></a>`; }).join('')}</div>`;
@@ -2225,7 +2250,8 @@ function viewMetas(idx) {
     <div class="panel"><div class="row"><b style="flex:1">Progresso da área</b><b>${f.p}%</b></div><div class="prog" style="margin:8px 0"><div style="width:${f.p}%;background:${a.c}"></div></div><span class="muted sm">${f.xs.length} metas no total</span>${donut(f)}</div>
     <div class="area-cols">${ST_NAMES.map((s, k) => { const L = f.xs.filter(x => st3(x) === k); return `<div class="area-col" style="border-top-color:${ST_COL[k]}"><b style="color:${ST_COL[k]}">${s} (${L.length})</b>
       ${L.map(metaCard).join('') || '<p class="muted sm">Nenhuma.</p>'}</div>`; }).join('')}</div>
-    <button class="btn primary" data-a="areaNewCard" data-i="${idx}">+ Nova meta em ${esc(a.n)}</button>`;
+    <div class="row" style="flex-wrap:wrap;gap:8px"><button class="btn primary" data-a="areaNewCard" data-i="${idx}">+ Nova meta em ${esc(a.n)}</button>
+      <select class="inp" data-toarea="${idx}" style="max-width:100%;flex:1;min-width:200px"><option value="">➕ Colocar uma tarefa que já existe aqui…</option>${allCards().filter(x => !inArea(x.c, a)).map(x => `<option value="${x.c.id}">${esc(x.c.title)} (${esc(x.b.title)})</option>`).join('')}</select></div>`;
 }
 function areaFormModal(idx) {
   const a = idx != null ? areasList()[idx] : { n: '', i: '⭐', c: AREA_COLORS[0], d: '' };
@@ -2362,6 +2388,7 @@ Object.assign(A, {
   newTask: () => newTaskModal(),
   tkF: t => { tkF = t.dataset.k; render(); },
   tkV: t => { tkV = t.dataset.k; render(); },
+  qDay: t => { const d = new Date(); d.setDate(d.getDate() + +t.dataset.d); const p = n => String(n).padStart(2, '0'); setDue(t.dataset.c, d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate())); },
   newTaskIn: t => { const b = getBoard(t.dataset.b); newTaskModal({ list: b && b.lists[0] && b.lists[0].id }); },
   delNote: t => { const ex = extra(); ex.notes = (ex.notes || []).filter(n => n.id !== t.dataset.i); save(); render(); },
   noteTask: t => { const n = (extra().notes || []).find(n => n.id === t.dataset.i); if (!n) return; newTaskModal(); const i = document.querySelector('.nt-modal input[name=title]'); if (i) i.value = n.t.slice(0, 300); },
@@ -2409,6 +2436,7 @@ Object.assign(A, {
 Object.assign(F, {
   addNote(f, d) { const t = String(d.t || '').trim(); if (!t) return; const ex = extra(); ex.notes = [{ id: uid(), t, at: Date.now() }, ...(ex.notes || [])]; save(); render(); toast('📝 Anotação salva'); },
   newTask(f, d) {
+    if (String(d.list).startsWith('new:')) { const nb = getBoard(d.list.slice(4)); if (nb) { const nl = { id: uid(), title: 'Tarefas', cards: [] }; nb.lists.push(nl); d.list = nl.id; } }
     const x = myBoards().map(b => ({ b, l: b.lists.find(l => l.id === d.list) })).find(x => x.l); if (!x) return;
     const a = areasList().find(a => d.area && d.area.endsWith(a.n));
     const c = newCard(d.title.trim() || 'Nova tarefa', x.l.title); if (a) c.area = a.n; if (d.due) c.due = d.due;
