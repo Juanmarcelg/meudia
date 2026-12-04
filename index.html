@@ -596,6 +596,13 @@ details.mh-card summary{cursor:pointer;list-style:none;padding:2px 0 8px} detail
 .nt-item.ok p{text-decoration:line-through;color:var(--muted)} .nt-acts{display:flex;gap:2px;flex:none} .nt-acts .x{font-size:15px}
 .nt-done summary{cursor:pointer;color:var(--muted);font-weight:700;font-size:13px;padding:10px 2px 4px}
 [data-theme="dark"] .mt-empty{background:#2e1065;color:#ede9fe}
+.mh-av{display:flex;align-items:center;gap:12px;border-radius:20px;padding:14px;background:linear-gradient(120deg,#fff7ed,#fef3c7);border:1px solid #fde68a;color:#422006}
+.mh-av .bell{font-size:28px;flex:none;animation:bell 2.4s 3s ease-in-out infinite;transform-origin:50% 10%} .mh-av div{flex:1;min-width:0} .mh-av b{display:block;font-size:15px} .mh-av small{display:block;font-size:12.5px;line-height:1.35;color:#713f12;margin-top:2px}
+.mh-av button{flex:none;border:0;border-radius:999px;padding:10px 14px;font:inherit;font-weight:700;font-size:13.5px;background:#16a34a;color:#fff;cursor:pointer;box-shadow:0 4px 10px rgba(22,163,74,.3)}
+.mh-av.soft{background:linear-gradient(120deg,#eff6ff,#ecfdf5);border-color:#bfdbfe;color:#1e3a8a} .mh-av.soft small{color:#1e40af}
+.mh-avok{font-size:13px;font-weight:600;color:#166534;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;padding:9px 12px;text-align:center}
+@keyframes bell{0%,100%{transform:rotate(0)}5%{transform:rotate(14deg)}10%{transform:rotate(-12deg)}15%{transform:rotate(8deg)}20%{transform:rotate(0)}}
+[data-theme="dark"] .mh-av{background:#422006;border-color:#713f12;color:#fef3c7} [data-theme="dark"] .mh-av small{color:#fde68a} [data-theme="dark"] .mh-avok{background:#052e16;color:#bbf7d0;border-color:#14532d}
 .qm-head{display:none}
 @media (max-width:900px){ .qm-head{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
   .qm-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px} .qm-tabs button{border:0;border-radius:14px;padding:12px 8px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;background:#dcfce7;color:#166534}
@@ -714,6 +721,7 @@ const HM_COLORS = { 'Negócios': 'linear-gradient(120deg,#1d4ed8,#3b82f6)', 'Des
   'Logística': 'linear-gradient(120deg,#0284c7,#38bdf8)', 'Pessoal': 'linear-gradient(120deg,#15803d,#22c55e)', 'Produtividade': 'linear-gradient(120deg,#334155,#64748b)' };
 const NAV_I = {
   home: SVGI('<path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/>'),
+  notes: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>',
   tasks: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-5M10 20v-8M15 20V9M20 20V5"/><circle cx="20" cy="3" r=".6" fill="currentColor"/></svg>',
   boards: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
   members: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 0 1 0 8M22 21c0-3-1.5-5-4-5.6"/></svg>',
@@ -922,7 +930,9 @@ function render() {
   if (parts[0] === 'templates') { app.innerHTML = topbar() + shell(viewTemplates(), 'templates'); document.title = 'Templates | MeuDia'; return; }
   if (parts[0] === 'config') { app.innerHTML = topbar() + shell(viewConfig(), 'config'); document.title = 'Configurações | MeuDia'; return; }
   if (parts[0] === 'home') { app.innerHTML = topbar() + shell(viewStart(), 'home'); document.title = 'Início | MeuDia'; setTimeout(dailyReminder, document.getElementById('splash') ? 2900 : 700); return; }
-  if (parts[0] === 'tarefas') { app.innerHTML = topbar() + shell(viewTarefas(), 'tarefas'); document.title = 'Tarefas | MeuDia'; return; }
+  if (parts[0] === 'notas') { app.innerHTML = topbar() + shell(viewNotas(), 'notas'); document.title = 'Anotações | MeuDia'; return; }
+  if (parts[0] === 'tarefas') return nav('notas');
+  if (parts[0] === 'metas') return nav('boards');
   if (parts[0] === 'hoje') { app.innerHTML = topbar() + shell(viewHoje(), 'hoje'); document.title = 'Hoje | MeuDia'; return; }
   if (parts[0] === 'metas') {
     if (parts[1] == null || !areasList()[+parts[1]]) return nav('boards');
@@ -1184,9 +1194,9 @@ function shell(content, active) {
   const ws = myWorkspaces();
   return `<div class="home"><aside class="side">
       <a class="side-link ${active === 'home' ? 'on' : ''}" href="#home">${I.home} Início</a>
-      <a class="side-link ${active === 'boards' ? 'on' : ''}" href="#boards">${I.boards} Quadros e Metas</a>
+      <a class="side-link ${active === 'boards' ? 'on' : ''}" href="#boards">${I.boards} Quadros</a>
       <a class="side-link ${active === 'templates' ? 'on' : ''}" href="#templates">${I.tpl} Templates</a>
-      <a class="side-link ${active === 'hoje' ? 'on' : ''}" href="#hoje"><span class="ico-e">☀️</span> Hoje (foco)</a>      <a class="side-link ${active === 'tarefas' ? 'on' : ''}" href="#tarefas"><span class="ico-e">✅</span> Tarefas</a>      <a class="side-link ${active === 'calendario' ? 'on' : ''}" href="#calendario"><span class="ico-e">📅</span> Calendário</a>
+      <a class="side-link ${active === 'hoje' ? 'on' : ''}" href="#hoje"><span class="ico-e">☀️</span> Hoje (foco)</a>      <a class="side-link ${active === 'notas' ? 'on' : ''}" href="#notas"><span class="ico-e">📝</span> Anotações</a>      <a class="side-link ${active === 'calendario' ? 'on' : ''}" href="#calendario"><span class="ico-e">📅</span> Calendário</a>
       <a class="side-link ${active === 'locais' ? 'on' : ''}" href="#locais"><span class="ico-e">📍</span> Locais</a>
       <a class="side-link ${active === 'config' ? 'on' : ''}" href="#config">${I.gear} Configurações</a>
       <div class="side-sep"></div>
@@ -1212,13 +1222,11 @@ function viewBoards(ws) {
   const bs = myBoards();
   const recent = bs.filter(b => b.viewedAt).sort((a, b) => b.viewedAt - a.viewedAt).slice(0, 4);
   const starred = bs.filter(b => b.starred);
-  return `<div class="qm-head"><div class="sec-title" style="margin:0">${NAV_I.boards.replace('<svg', '<svg style="width:24px;height:24px"')} Quadros e Metas</div>
-      <div class="qm-tabs"><button type="button" onclick="document.querySelector('.caps').scrollIntoView({behavior:'smooth'})">📋 Meus Quadros</button><button type="button" onclick="document.querySelector('.metas-panel').scrollIntoView({behavior:'smooth'})">🎯 Minhas Metas</button></div></div>
+  return `<div class="qm-head"><div class="sec-title" style="margin:0">${NAV_I.boards.replace('<svg', '<svg style="width:24px;height:24px"')} Meus Quadros</div></div>
     ${u.hideTpl ? '' : `<div class="tpl-banner"><button class="x" data-a="hideTpl" title="Fechar">✕</button>
       <h2>${LOGO.replace('<svg', '<svg style="width:30px;height:30px"')} Templates do MeuDia</h2>
       <div class="row top"><span class="muted" style="font-size:15px">Comece com um template e deixe o MeuDia montar as listas para você.</span><div class="spacer"></div><a class="btn outline" href="#templates">Ver todos</a></div>
       <div class="tpl-grid">${TEMPLATES.slice(0, 4).map(t => tplCard(t)).join('')}</div></div>`}
-    <section class="panel metas-panel">${metasSection()}</section>
     ${starred.length ? `<div class="sec-title"><span style="font-size:22px">☆</span> Quadros com estrela</div><div class="grid">${starred.map(tile).join('')}</div>` : ''}
     ${recent.length ? `<div class="sec-title">${I.clock} Visualizado recentemente</div><div class="grid">${recent.map(tile).join('')}</div>` : ''}
     <div class="caps">Suas áreas de trabalho</div>
@@ -1253,7 +1261,7 @@ function viewStart() {
     <section class="hm-banner"><svg class="sun" viewBox="0 0 64 64" aria-hidden="true"><g stroke="#fde047" stroke-width="4" stroke-linecap="round"><path d="M32 4v8M32 52v8M4 32h8M52 32h8M12 12l6 6M46 46l6 6M12 52l6-6M46 18l6-6"/></g><circle cx="32" cy="32" r="13" fill="#facc15"/></svg>
       <div><h2>Olá${first ? ', ' + esc(first) : ''}!</h2><p>Organize seu dia com foco e produtividade.</p></div>
       <svg class="chart" viewBox="0 0 64 54" aria-hidden="true"><g fill="#fff"><rect x="6" y="34" width="10" height="18" rx="2"/><rect x="22" y="26" width="10" height="26" rx="2"/><rect x="38" y="16" width="10" height="36" rx="2"/></g><path d="M6 26 22 16l10 6L56 4" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg></section>
-    <nav class="hm-chips" aria-label="Atalhos"><a href="#hoje">☀️ Hoje</a><a href="#boards">🎯 Metas</a><a href="#calendario">📅 Calendário</a><a href="#locais">📍 Locais</a><a href="#templates">⚡ Templates</a></nav>
+    <nav class="hm-chips" aria-label="Atalhos"><a href="#hoje">☀️ Hoje</a><a href="#notas">📝 Anotações</a><a href="#calendario">📅 Calendário</a><a href="#locais">📍 Locais</a><a href="#templates">⚡ Templates</a></nav>
     <div class="hm-h"><h3>${SVGI('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>')} Acesso rápido</h3><a href="#templates">Ver todos →</a></div>
     <div class="hm-grid">${['Negócios', 'Design', 'Educação', 'Logística', 'Pessoal', 'Produtividade'].map(n => qa(n)).join('')}</div>
     <section class="hm-card"><div class="hm-h"><h3>📅 Calendário</h3><a href="#calendario">Ver todos →</a></div>
@@ -1287,7 +1295,7 @@ function viewStartMob(first) {
   const late = x => st3(x) < 2 && x.c.due && dueEnd(x.c) < now;
   const H = xs.filter(x => st3(x) < 2 && x.c.due && x.c.due <= td).sort((a, b) => (a.c.due + (a.c.dueTime || '')).localeCompare(b.c.due + (b.c.dueTime || '')));
   const nLate = H.filter(late).length, nHoje = H.length - nLate, nOk = xs.filter(x => x.c.due === td && st3(x) === 2).length;
-  const bs = myBoards(), A = areasList(), w = myWorkspaces()[0], hasDot = dueSoon().length > 0;
+  const bs = myBoards(), w = myWorkspaces()[0], hasDot = dueSoon().length > 0;
   const nCards = b => b.lists.reduce((n, l) => n + l.cards.length, 0);
   const row = x => `<a class="mh-row" href="#b-${x.b.id}-c-${x.c.id}"><i style="background:${late(x) ? '#ef4444' : ST_COL[st3(x)]}"></i><span><b>${esc(x.c.title)}</b>
     <small>${late(x) ? '⚠️ Atrasada · ' : x.c.dueTime ? x.c.dueTime + ' · ' : ''}${esc(x.b.title)}</small></span><em>›</em></a>`;
@@ -1301,16 +1309,25 @@ function viewStartMob(first) {
       <button class="mh-ic" data-a="notifMenu" aria-label="Notificações">${I.bell}${hasDot ? '<span class="dot"></span>' : ''}</button>
       <a class="mh-ic g" href="#config" aria-label="Configurações">${NAV_I.gear}</a></div>
     <section class="mh-ban2"><span class="tr">${TROFEU}<i></i></span><div class="tx"><h2>Olá${first ? ', ' + esc(first) : ''}!</h2><p>Seu dia mais produtivo começa agora.</p></div><button data-a="newTask">+ Nova tarefa</button></section>
+    ${avisoCard()}
     <section class="mh-card"><div class="mh-card-h"><span class="gi">${CAL}</span><b>Hoje</b><a class="mh-pill2" href="#hoje">${CAL} ${new Date().getDate()} ${MON3[new Date().getMonth()]}</a></div>
-      ${H.length ? H.slice(0, 4).map(row).join('') + `<a class="mh-more" href="#tarefas">${H.length > 4 ? 'Ver mais ' + (H.length - 4) + ' em Tarefas' : 'Ver todas as tarefas'} →</a>`
+      ${H.length ? H.slice(0, 4).map(row).join('') + `<a class="mh-more" href="#hoje">${H.length > 4 ? 'Ver mais ' + (H.length - 4) : 'Ver o meu dia'} →</a>`
         : `<div class="mh-ok"><svg viewBox="0 0 160 110" aria-hidden="true"><g fill="#dcfce7"><ellipse cx="45" cy="60" rx="38" ry="24"/><ellipse cx="118" cy="40" rx="30" ry="28"/><circle cx="12" cy="40" r="6"/><circle cx="135" cy="92" r="7"/></g>
           <g fill="none" stroke="#16a34a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><rect x="58" y="16" width="44" height="60" rx="5"/><path d="M70 12h20v9H70zM68 38h24M68 50h24M68 62h14"/></g><circle cx="102" cy="74" r="15" fill="#16a34a"/><path d="m95 74 5 5 9-9" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <b>Tudo em dia!</b><span>Você não tem tarefas para hoje.</span></div>`}</section>
-    <section class="mh-card"><div class="mh-card-h"><span class="gi">${ALVO}</span><b>Quadros e Metas</b><a href="#tarefas">Ver tudo →</a></div>
-      <div class="mh-qm"><a href="#boards" class="g"><span class="ic">${QUADRO}</span><b>Meus Quadros</b><small>Organize suas tarefas por categorias.</small><em>Acessar →</em></a>
-        <a href="#boards" onclick="setTimeout(function(){var e=document.querySelector('.metas-panel');if(e)e.scrollIntoView()},120)" class="p"><span class="ic">${ALVO}</span><b>Minhas Metas</b><small>Defina e acompanhe seus objetivos.</small><em>Acessar →</em></a></div></section>
+    <section class="mh-card"><div class="mh-card-h"><span class="gi">${NAV_I.boards}</span><b>Meus Quadros</b><a href="#boards">Ver todos →</a></div>
+      <div class="mh-boards">${bs.map(b => `<a class="mh-board" href="#b-${b.id}"><span class="th" style="${bgCss(b)}"></span><b>${esc(b.title)}</b><small>${nCards(b)} ${nCards(b) === 1 ? 'tarefa' : 'tarefas'}</small></a>`).join('')}
+        ${w ? `<button class="mh-board new" data-a="newBoard" data-w="${w.id}">+ Novo quadro</button>` : ''}</div></section>
     ${notesBox(true)}
   </div>`;
+}
+// Cartão "Receba avisos no celular": um toque conecta a Google Agenda (aviso todo dia + na hora de cada tarefa, com o app fechado)
+function avisoCard() {
+  if (!GTASKS()) return ''; const ex = extra(), td = todayStr();
+  if (!ex.gcalOn || !ex.dailyOn) return `<section class="mh-av"><span class="bell">🔔</span><div><b>Receba avisos no celular</b><small>Toque uma vez e conecte a sua Google Agenda. Depois o celular avisa todo dia às ${ex.dailyHour || '08:00'} e na hora de cada tarefa, mesmo com o MeuDia fechado.</small></div><button data-a="avisosOn">Ligar avisos</button></section>`;
+  const n = allCards().filter(x => x.c.due && x.c.due >= td && !x.c.done && !x.c.gcalId).length;
+  return n ? `<section class="mh-av soft"><span class="bell">📅</span><div><b>${n} ${n === 1 ? 'tarefa nova' : 'tarefas novas'} para a Agenda</b><small>Mande para a Google Agenda para o celular avisar na hora.</small></div><button data-a="avisosOn">Enviar</button></section>`
+    : `<div class="mh-avok">🔔 Avisos ligados: todo dia às ${ex.dailyHour || '08:00'} e na hora de cada tarefa.</div>`;
 }
 // Nova tarefa → Organizar (quadro/lista e categoria) → Acompanhar (aparece no Hoje e em Tarefas)
 function newTaskModal(pre = {}) {
@@ -1324,7 +1341,6 @@ function newTaskModal(pre = {}) {
       <label class="field"><span>O que você vai fazer?</span><input name="title" required maxlength="300" placeholder="ex.: Consulta médica" autofocus></label>
       <div class="nt-step"><i>2</i> Organizar</div>
       <label class="field"><span>Quadro e lista</span><select name="list">${opts}</select></label>
-      <label class="field"><span>Categoria (Metas)</span><select name="area"><option value="">— Sem categoria —</option>${areasList().map(a => `<option ${pre.area === a.n ? 'selected' : ''}>${esc(a.i)} ${esc(a.n)}</option>`).join('')}</select></label>
       <label class="field"><span>Data de entrega</span><input type="date" name="due" value="${pre.due != null ? pre.due : todayStr()}"></label>
       <div class="nt-step"><i>3</i> Acompanhar</div>
       <p class="muted sm" style="margin:0 0 14px">A tarefa aparece no <b>Hoje</b> e em <b>Tarefas</b>. Depois você pode pôr etiquetas, checklist, membros, WhatsApp e Agenda.</p>
@@ -1367,12 +1383,15 @@ function moveCardTo(cid, lid) {
   x.l.cards.splice(x.l.cards.indexOf(x.c), 1); to.cards.push(x.c);
   log(x.c, tb === x.b ? `moveu este cartão de ${x.l.title} para ${to.title}` : `moveu este cartão para o quadro ${tb.title} (${to.title})`); save(); return { b: tb, l: to, c: x.c };
 }
+function viewNotas() {
+  return `<div class="tk"><div class="tk-h"><div><div class="sec-title" style="margin:0">📝 Anotações</div><span class="muted sm">Anote rapidinho o que vier na cabeça</span></div></div>${notesBox()}</div>`;
+}
 // Anotações rápidas, do jeito do Google Tarefas: escreve, marca como feita, manda para o Google Tarefas
 function notesBox(mini) {
   const N = extra().notes || [], open = N.filter(n => !n.done), done = N.filter(n => n.done);
   const item = n => `<div class="nt-item ${n.done ? 'ok' : ''}"><input type="checkbox" data-a="noteDone" data-i="${n.id}" ${n.done ? 'checked' : ''} aria-label="Feita"><p>${esc(n.t)}</p>
-    ${mini ? '' : `<span class="nt-acts">${GTASKS() ? `<button class="x" data-a="noteGT" data-i="${n.id}" title="Mandar para o Google Tarefas">✅</button>` : ''}<a class="x" href="${esc(waUrl(n.t))}" target="_blank" rel="noopener" title="Mandar no WhatsApp">${WA_ICON}</a><button class="x" data-a="noteTask" data-i="${n.id}" title="Virar tarefa">➜</button><button class="x" data-a="delNote" data-i="${n.id}" title="Apagar">🗑</button></span>`}</div>`;
-  return `<section class="mh-card nt-box">${mini ? `<div class="mh-card-h"><span class="ico-e">📝</span><b>Anotações</b><a href="#tarefas" data-a="goNotes">Ver todas →</a></div>` : ''}
+    ${mini ? '' : `<span class="nt-acts"><a class="x" href="${esc(waUrl(n.t))}" target="_blank" rel="noopener" title="Mandar no WhatsApp">${WA_ICON}</a><button class="x" data-a="noteTask" data-i="${n.id}" title="Virar tarefa">➜</button><button class="x" data-a="delNote" data-i="${n.id}" title="Apagar">🗑</button></span>`}</div>`;
+  return `<section class="mh-card nt-box">${mini ? `<div class="mh-card-h"><span class="ico-e">📝</span><b>Anotações</b><a href="#notas" data-a="goNotes">Ver todas →</a></div>` : ''}
     <form data-f="addNote" class="nt-add1"><span>＋</span><input name="t" maxlength="500" placeholder="Adicionar uma anotação" autocomplete="off" required></form>
     ${(mini ? open.slice(0, 3) : open).map(item).join('') || (mini ? '' : '<p class="mh-empty">Nada anotado. Escreva acima e aperte Enter.</p>')}
     ${!mini && done.length ? `<details class="nt-done"><summary>Concluídas (${done.length})</summary>${done.map(item).join('')}<button class="btn sm" data-a="clearNotes">Apagar concluídas</button></details>` : ''}</section>`;
@@ -1390,7 +1409,7 @@ function dailyReminder() {
   }
   openModal(`<div class="modal"><button class="x close" data-a="closeModal">✕</button><h2>☀️ Seu lembrete do dia</h2><p style="margin-bottom:12px">${esc(msg)}</p>
     ${H.slice(0, 5).map(x => `<a class="mh-row" href="#b-${x.b.id}-c-${x.c.id}"><i style="background:${dueEnd(x.c) < now ? '#ef4444' : ST_COL[st3(x)]}"></i><span><b>${esc(x.c.title)}</b><small>${dueLabel(x.c)} · ${esc(x.b.title)}</small></span><em>›</em></a>`).join('')}
-    <div class="row" style="margin-top:14px"><a class="btn primary block" href="#tarefas">Ver minhas tarefas</a>${H.length ? `<a class="btn wa" href="${esc(waUrl(dueListWaText(H.map(x => ({ ...x, late: dueEnd(x.c) < now })))))}" target="_blank" rel="noopener">${WA_ICON}</a>` : ''}</div></div>`);
+    <div class="row" style="margin-top:14px"><a class="btn primary block" href="#hoje">Ver minhas tarefas</a>${H.length ? `<a class="btn wa" href="${esc(waUrl(dueListWaText(H.map(x => ({ ...x, late: dueEnd(x.c) < now })))))}" target="_blank" rel="noopener">${WA_ICON}</a>` : ''}</div></div>`);
 }
 // Configurações (menu inferior): tudo que ajusta o aplicativo num lugar só
 function viewConfig() {
@@ -1419,8 +1438,8 @@ function viewConfig() {
 // Menu inferior fixo do celular: Início, Quadros, Membros e Configurações
 function bottomNav() {
   const h = location.hash.slice(1), w = myWorkspaces()[0];
-  const on = k => (k === 'home' && /^home/.test(h)) || (k === 'boards' && /^(boards|b-|metas|templates|w-)/.test(h) && !/-settings$/.test(h)) || (k === 'tasks' && /^(tarefas|hoje|calendario|locais)/.test(h)) || (k === 'config' && (/^config/.test(h) || /-settings$/.test(h)));
-  const L = [['home', '#home', NAV_I.home, 'Início'], ['boards', '#boards', NAV_I.boards, 'Quadros'], ['tasks', '#tarefas', NAV_I.tasks, 'Tarefas'], ['config', '#config', NAV_I.gear, 'Configurações']];
+  const on = k => (k === 'home' && /^home/.test(h)) || (k === 'boards' && /^(boards|b-|metas|templates|w-)/.test(h) && !/-settings$/.test(h)) || (k === 'notes' && /^notas/.test(h)) || (k === 'config' && (/^config/.test(h) || /-settings$/.test(h)));
+  const L = [['home', '#home', NAV_I.home, 'Início'], ['boards', '#boards', NAV_I.boards, 'Quadros'], ['notes', '#notas', NAV_I.notes, 'Anotações'], ['config', '#config', NAV_I.gear, 'Configurações']];
   return `<nav class="bnav" aria-label="Menu principal">${L.map(([k, href, ico, t]) => `<a href="${href}" class="${on(k) ? 'on' : ''}" ${on(k) ? 'aria-current="page"' : ''}>${ico}<span>${t}</span></a>`).join('')}</nav>`;
 }
 function viewWs(w, tab) {
@@ -1638,12 +1657,11 @@ function renderCardModal() {
           ${gcalBtn(b, f.l, c, "sm")}
           <a class="btn sm wa" href="${esc(waUrl(cardWaText(b, f.l, c)))}" target="_blank" rel="noopener" data-a="waLog">${WA_ICON} WhatsApp</a>
           <a class="btn sm" href="${esc(smsUrl(cardWaText(b, f.l, c)))}" data-a="smsLog">✉ SMS</a>
-          ${GTASKS() ? `<button class="btn sm" data-a="gtask" data-c="${c.id}">✅ Google Tarefas</button>` : ''}</div>` : ''}
+</div>` : ''}
       </div>` : ''}
-      <div class="cm-sec"><div class="cm-sec-h"><span class="ico-e">🎯</span><h3>Prioridade, área e local</h3></div>
+      <div class="cm-sec"><div class="cm-sec-h"><span class="ico-e">🎯</span><h3>Prioridade e local</h3></div>
         <div class="cm-sec-body cm-fields">
           <label><span>Prioridade</span><select id="cmPrio">${Object.entries(PRIO).map(([k, v]) => `<option value="${k}" ${(c.prio || 'g') === k ? 'selected' : ''}>${v[0]} ${v[1]}</option>`).join('')}</select></label>
-          <label><span>Área (Metas)</span><select id="cmArea"><option value="">— Sem área —</option>${areasList().map(a => `<option ${c.area === a.n ? 'selected' : ''}>${esc(a.n)}</option>`).join('')}</select></label>
           <label><span>Tempo estimado (min)</span><input id="cmEst" type="number" min="0" inputmode="numeric" value="${c.est || ''}" placeholder="ex.: 30"></label>
           <label class="wide"><span>Local / endereço (Google Maps)</span><input id="cmPlace" list="cmPlaces" value="${esc(c.place || '')}" placeholder="ex.: Hospital Municipal, São José dos Campos"><datalist id="cmPlaces">${[...new Set([...(extra().places || []), ...(extra().recent || [])])].map(p => `<option value="${esc(p)}">`).join('')}</datalist></label>
           ${c.place ? `<div class="wide row" style="flex-wrap:wrap">${mapBtns(c.place)}</div>` : ''}
@@ -2237,7 +2255,6 @@ function viewHoje() {
         <a class="btn" href="${esc(mailUrl(cur.b, cur.l, c))}">✉️ E-mail</a>
         <a class="btn" href="${esc(smsUrl(wt))}">✉ SMS</a>
         ${c.place ? `<a class="btn" href="${esc(mapsDir(c.place))}" target="_blank" rel="noopener" data-a="placeRecent" data-q="${esc(c.place)}">📍 Como chegar</a>` : ''}
-        ${GTASKS() ? `<button class="btn" data-a="gtask" data-c="${c.id}">✅ Google Tarefas</button>` : ''}
       </div></div>`;
   }
   const plan = open.slice(0, 3).map((x, i) => `<button class="plan-row ${cur && x.c.id === cur.c.id ? 'on' : ''}" data-a="hojeFocus" data-c="${x.c.id}"><b class="num" style="background:${PRIO[x.c.prio || 'g'][2]}">${i + 1}</b><span>${esc(x.c.title)}</span></button>`).join('') || '<p class="muted">Nada pendente.</p>';
@@ -2424,7 +2441,7 @@ function autoGCal(c) {
 async function ensureDailyGCal(tok) {
   const ex = extra(), h = ex.dailyHour || '08:00', tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { return 'America/Sao_Paulo'; } })();
   const [hh, mm] = h.split(':').map(Number), fim = String(hh).padStart(2, '0') + ':' + String(Math.min(59, mm + 15)).padStart(2, '0');
-  const ev = { summary: '☀️ MeuDia: veja suas tarefas de hoje', description: 'Aviso diário do MeuDia. Abra: https://juanmarcelg.github.io/meudia/#tarefas',
+  const ev = { summary: '☀️ MeuDia: veja suas tarefas de hoje', description: 'Aviso diário do MeuDia. Abra: https://juanmarcelg.github.io/meudia/#hoje',
     start: { dateTime: todayStr() + 'T' + h + ':00', timeZone: tz }, end: { dateTime: todayStr() + 'T' + fim + ':00', timeZone: tz }, recurrence: ['RRULE:FREQ=DAILY'],
     reminders: { useDefault: false, overrides: [{ method: 'popup', minutes: 0 }] }, extendedProperties: { private: { meudia: 'daily' } } };
   const base = 'https://www.googleapis.com/calendar/v3/calendars/primary/events', H = { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' };
@@ -2479,7 +2496,10 @@ Object.assign(A, {
   newTask: () => newTaskModal(),
   tkF: t => { tkF = t.dataset.k; render(); },
   tkV: t => { tkV = t.dataset.k; render(); },
-  goNotes: (t, e) => { if (e) e.preventDefault(); tkV = 'notas'; if (location.hash === '#tarefas') render(); else nav('tarefas'); },
+  goNotes: (t, e) => { if (e) e.preventDefault(); nav('notas'); },
+  avisosOn: async () => { const ex = extra(); ex.dailyOn = true; ex.dailyHour = ex.dailyHour || '08:00'; save();
+    await syncAllGCal(); if ('Notification' in window && Notification.permission === 'default') { try { ex.dailyNotif = (await Notification.requestPermission()) === 'granted'; save(); } catch { } }
+    if (extra().gcalOn) toast('🔔 Avisos ligados! Todo dia às ' + ex.dailyHour + ' e na hora de cada tarefa o celular avisa, pela Google Agenda.', 7000); render(); },
   noteDone: t => { const n = (extra().notes || []).find(n => n.id === t.dataset.i); if (!n) return; n.done = t.checked; save(); render(); },
   clearNotes: () => { const ex = extra(); ex.notes = (ex.notes || []).filter(n => !n.done); save(); render(); },
   noteGT: async t => { const n = (extra().notes || []).find(n => n.id === t.dataset.i); if (!n) return;
@@ -2551,7 +2571,7 @@ Object.assign(F, {
     const a = areasList().find(a => d.area && d.area.endsWith(a.n));
     const c = newCard(d.title.trim() || 'Nova tarefa', x.l.title); if (a) c.area = a.n; if (d.due) c.due = d.due;
     x.l.cards.push(c); extra().lastList = x.l.id; save(); closeModal();
-    nav('b-' + x.b.id + '-c-' + c.id); toast(extra().gcalOn && c.due ? '✅ Tarefa criada e enviada para a Google Agenda!' : '✅ Tarefa criada! Acompanhe no Hoje e em Tarefas.', 3500); if (c.due) autoGCal(c);
+    nav('b-' + x.b.id + '-c-' + c.id); toast(extra().gcalOn && c.due ? '✅ Tarefa criada e enviada para a Google Agenda!' : '✅ Tarefa criada! Acompanhe no Início e no quadro.', 3500); if (c.due) autoGCal(c);
   },
   areaSave(f, d) {
     const A2 = areasList(), name = d.n.trim(); if (!name) return;
