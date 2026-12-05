@@ -801,6 +801,7 @@ let warned = false;
 let SYNC = false; // true quando os dados estão sincronizados com a sua conta do claude.ai
 function save() {
   if (SYNC) scheduleSync();
+  if (window.MeuDiaApp) { clearTimeout(save.av); save.av = setTimeout(() => nativeAvisos(), 700); }
   try { localStorage.setItem(KEY, JSON.stringify(db)); }
   catch (e) { if (!warned) { warned = true; toast('O espaço de armazenamento do navegador está cheio. Remova algumas fotos de fundo ou anexos.'); } }
 }
@@ -1072,7 +1073,7 @@ function viewAuth(mode) {
     <button class="back-btn" data-a="authBackBtn">← Voltar</button>
     <a href="#" data-a="toLanding">${logo()}</a>
     ${form}
-    ${auth.step === 'email' && (LOCAL || (GH && window.REA_GOOGLE_CLIENT_ID)) ? `
+    ${auth.step === 'email' && !window.MeuDiaApp && (LOCAL || (GH && window.REA_GOOGLE_CLIENT_ID)) ? `
     ${LOCAL ? `<div class="or">Ou entrar com:</div>
     <button class="social" data-a="passkeyHelp">${I.key} Chave de acesso</button>` : ''}
     <div class="or">Ou prossiga com:</div>
@@ -1086,7 +1087,7 @@ function viewAuth(mode) {
 function afterAuth() { focusFirst(); if (auth.step === 'email') setupGoogle(); }
 function setupGoogle(tries = 0) {
   const id = window.REA_GOOGLE_CLIENT_ID;
-  if (!id || location.protocol === 'file:') return;
+  if (!id || location.protocol === 'file:' || window.MeuDiaApp) return;
   if (!(window.google && google.accounts && google.accounts.id)) { if (tries < 40) setTimeout(() => setupGoogle(tries + 1), 150); return; }
   const box = document.getElementById('gbtn'); if (!box) return;
   if (GH) google.accounts.id.initialize({ client_id: id, callback: onGoogle }); // site do GitHub: janela do Google (sem servidor)
@@ -1323,6 +1324,7 @@ function viewStartMob(first) {
 }
 // Cartão "Receba avisos no celular": um toque conecta a Google Agenda (aviso todo dia + na hora de cada tarefa, com o app fechado)
 function avisoCard() {
+  if (APP) return appAvisoCard();
   if (!GTASKS()) return ''; const ex = extra(), td = todayStr();
   if (!ex.gcalOn || !ex.dailyOn) return `<section class="mh-av"><span class="bell">🔔</span><div><b>Receba avisos no celular</b><small>Toque uma vez e conecte a sua Google Agenda. Depois o celular avisa todo dia às ${ex.dailyHour || '08:00'} e na hora de cada tarefa, mesmo com o MeuDia fechado.</small></div><button data-a="avisosOn">Ligar avisos</button></section>`;
   const n = allCards().filter(x => x.c.due && x.c.due >= td && !x.c.done && !x.c.gcalId).length;
@@ -1422,8 +1424,8 @@ function viewConfig() {
       ${it('waSetup', '📱', 'Meu WhatsApp', u.whats ? 'Lembretes vão para +' + esc(u.whats) : 'Salve seu número para os lembretes')}
       ${it('cycleTheme', '🌓', 'Tema: ' + THEME_NAMES[u.theme || 'auto'], 'Automático, claro ou escuro')}
       ${GTASKS() ? it('gcalSync', '📅', extra().gcalOn ? 'Google Agenda conectada ✓' : 'Conectar Google Agenda', 'Seus cartões com data viram eventos com lembrete') : ''}
-      ${it('dailyNotif', '🔔', 'Aviso do dia no celular: ' + (extra().dailyOn ? 'ligado ✓ às ' + (extra().dailyHour || '08:00') : 'desligado'), 'Todo dia o celular avisa para ver suas tarefas')}
-      ${GH && !STANDALONE ? it('installApp', '📲', 'Instalar no celular / PC', 'Android, iPhone e computador') : ''}
+      ${APP ? it('appAvisos', '🔔', 'Avisos no celular: ' + (extra().avOff ? 'desligados' : 'ligados ✓'), avResumo()) : it('dailyNotif', '🔔', 'Aviso do dia no celular: ' + (extra().dailyOn ? 'ligado ✓ às ' + (extra().dailyHour || '08:00') : 'desligado'), 'Todo dia o celular avisa para ver suas tarefas')}
+      ${GH && !STANDALONE && !APP ? it('installApp', '📲', 'Instalar no celular / PC', 'Android, iPhone e computador') : ''}
     </section>
     <section class="hm-card">
       ${w ? `<a class="hm-task" href="#w-${w.id}-settings"><span class="ic">🏢</span><span><b>Área de trabalho</b><br><small>${esc(w.name)}</small></span><b>›</b></a>` : ''}
@@ -2189,7 +2191,8 @@ const STANDALONE = matchMedia('(display-mode: standalone)').matches || navigator
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 if (GH && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
-const GTASKS = () => GH && !!window.REA_GOOGLE_CLIENT_ID;           // Google Tarefas só no site (precisa de origem https)
+const APP = !!window.MeuDiaApp;                                     // dentro do app Android do MeuDia (avisos de verdade)
+const GTASKS = () => GH && !APP && !!window.REA_GOOGLE_CLIENT_ID;           // Google Tarefas só no site (precisa de origem https)
 const todayStr = () => { const d = new Date(), p = x => String(x).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); };
 const fmtLong = ds => new Date(ds + 'T12:00:00').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
 const prioTag = c => { const p = PRIO[c.prio || 'g']; return `<span class="ptag" style="color:${p[2]}">${p[0]} ${p[1]}</span>`; };
@@ -2481,6 +2484,65 @@ async function sendToGTasks(cid) {
     log(x.c, 'enviou este cartão para o Google Tarefas'); save(); toast('✅ Enviado para o Google Tarefas'); render(); if (cardCtx) renderCardModal();
   } catch (e) { toast('Não foi possível enviar ao Google Tarefas: ' + e.message); }
 }
+
+/* ---------- Avisos de verdade no app Android do MeuDia (com o ícone do MeuDia, mesmo com o app fechado) ---------- */
+const avCfg = () => { const ex = extra(); return { manha: ex.dailyHour || '08:00', noite: ex.nightHour || '20:00', antes: ex.avAntes == null ? 15 : +ex.avAntes, off: !!ex.avOff }; };
+function avResumo() { const c = avCfg(); return c.off ? 'Toque para ligar' : 'Manhã ' + c.manha + ' · ' + (c.antes ? c.antes + ' min antes e ' : '') + 'na hora · noite ' + c.noite; }
+function appPermitido() { try { return window.MeuDiaApp.permitido() !== false; } catch { return true; } }
+function appAvisoCard() {
+  const c = avCfg();
+  if (c.off) return '<section class="mh-av"><span class="bell">🔔</span><div><b>Avisos desligados</b><small>Ligue para o celular avisar suas tarefas.</small></div><button data-a="appAvisos">Ligar</button></section>';
+  if (!appPermitido()) return '<section class="mh-av"><span class="bell">🔔</span><div><b>Permita os avisos do MeuDia</b><small>O celular está bloqueando as notificações do app. Toque e ligue "Permitir notificações".</small></div><button data-a="appPermitir">Permitir</button></section>';
+  return '<div class="mh-avok" data-a="appAvisos" style="cursor:pointer">🔔 Avisos ligados: ' + c.manha + ' de manhã, ' + (c.antes ? c.antes + ' min antes e ' : '') + 'na hora de cada tarefa, e ' + c.noite + ' o que ficou.</div>';
+}
+function nativeAvisos() {
+  if (!window.MeuDiaApp) return; const u = me(); const c = avCfg(), out = [], now = Date.now();
+  if (u && !c.off) {
+    const first = String(u.name || '').trim().split(/\s+/)[0], p = n => String(n).padStart(2, '0');
+    const ymd = d => d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()), at = (ds, hm) => new Date(ds + 'T' + hm + ':00').getTime();
+    const pend = allCards().filter(x => st3(x) < 2 && x.c.due).sort((a, b) => (a.c.due + (a.c.dueTime || '99')).localeCompare(b.c.due + (b.c.dueTime || '99')));
+    const nomes = L => L.slice(0, 4).map(x => (x.c.dueTime ? x.c.dueTime + ' ' : '') + x.c.title).join(', ') + (L.length > 4 ? ' e mais ' + (L.length - 4) : '');
+    const qt = (n, s) => n + ' ' + s + (n === 1 ? '' : 's');
+    const oi = '☀️ Bom dia' + (first ? ', ' + first : '') + '!';
+    for (let k = 0; k < 45; k++) {
+      const d = new Date(); d.setDate(d.getDate() + k); const ds = ymd(d);
+      if (k >= 14) { out.push({ t: at(ds, c.manha), ti: oi, tx: 'Abra o MeuDia e veja suas tarefas de hoje.', u: '#hoje' }); continue; }
+      const hoje = pend.filter(x => x.c.due === ds), atr = pend.filter(x => x.c.due < ds);
+      const tx = hoje.length ? 'Hoje: ' + nomes(hoje) + '.' + (atr.length ? ' E ' + qt(atr.length, 'atrasada') + '.' : '')
+        : atr.length ? 'Nada novo hoje, mas ' + (atr.length === 1 ? 'tem 1 atrasada' : 'tem ' + atr.length + ' atrasadas') + ': ' + nomes(atr) + '.' : 'Nenhuma tarefa para hoje. Que tal planejar o seu dia?';
+      out.push({ t: at(ds, c.manha), ti: oi + (hoje.length ? ' ' + qt(hoje.length, 'tarefa') + ' hoje' : ''), tx, u: '#hoje' });
+      const ficou = pend.filter(x => x.c.due <= ds);
+      if (ficou.length) out.push({ t: at(ds, c.noite), ti: '🌙 Ficou para fazer: ' + qt(ficou.length, 'tarefa'), tx: nomes(ficou) + '. Toque para ver e remarcar.', u: '#hoje' });
+    }
+    pend.filter(x => x.c.dueTime).forEach(x => {
+      const t = at(x.c.due, x.c.dueTime), u = '#b-' + x.b.id + '-c-' + x.c.id, onde = x.c.place ? ' · 📍 ' + x.c.place : '';
+      if (c.antes > 0) out.push({ t: t - c.antes * 60000, ti: '⏰ Daqui a ' + (c.antes >= 60 ? c.antes / 60 + ' h' : c.antes + ' min') + ': ' + x.c.title, tx: 'Às ' + x.c.dueTime + onde + ' · ' + x.b.title, u });
+      out.push({ t, ti: '🔔 Agora: ' + x.c.title, tx: 'Está na hora' + onde + ' · ' + x.b.title, u });
+    });
+  }
+  const L = out.filter(x => x.t > now).sort((a, b) => a.t - b.t).slice(0, 450).map(x => ({ ...x, tx: String(x.tx).slice(0, 400) }));
+  const s = JSON.stringify(L); if (s === nativeAvisos.last) return; nativeAvisos.last = s;
+  try { window.MeuDiaApp.agendar(s); } catch { }
+}
+if (window.MeuDiaApp) { setTimeout(nativeAvisos, 1500); document.addEventListener('visibilitychange', () => { if (!document.hidden) { nativeAvisos.last = null; nativeAvisos(); if (me()) render(); } }); }
+Object.assign(A, {
+  appPermitir: () => { try { window.MeuDiaApp.abrirConfigAvisos(); } catch { } },
+  appTeste: () => { try { window.MeuDiaApp.testar('🔔 Teste do MeuDia', 'Pronto! É assim que os avisos vão aparecer.'); toast('Aviso de teste enviado. Olhe a barra de notificações.'); } catch { } },
+  appAvisos: () => { const c = avCfg(), op = [0, 5, 10, 15, 30, 60];
+    openModal('<div class="modal"><button class="x close" data-a="closeModal">✕</button><h2>🔔 Avisos no celular</h2>'
+      + '<p class="muted" style="margin-bottom:12px">O MeuDia avisa com o ícone dele, mesmo fechado e sem internet.</p>'
+      + '<form data-f="appAvSet">'
+      + '<label class="field"><span>☀️ De manhã, as tarefas do dia, às</span><input type="time" name="manha" value="' + c.manha + '" required></label>'
+      + '<label class="field"><span>⏰ Antes de cada tarefa com horário</span><select name="antes">' + op.map(m => '<option value="' + m + '"' + (m === c.antes ? ' selected' : '') + '>' + (m ? (m >= 60 ? '1 hora antes' : m + ' minutos antes') : 'Não avisar antes') + '</option>').join('') + '</select></label>'
+      + '<p class="muted sm" style="margin:-4px 0 12px">🔔 Na hora da tarefa ele também avisa.</p>'
+      + '<label class="field"><span>🌙 À noite, o que ficou sem fazer, às</span><input type="time" name="noite" value="' + c.noite + '" required></label>'
+      + '<button class="btn primary block lg">Salvar e ligar avisos</button></form>'
+      + '<button class="btn block" style="margin-top:8px" data-a="appTeste">Mandar um aviso de teste</button>'
+      + (!appPermitido() ? '<button class="btn block" style="margin-top:8px" data-a="appPermitir">Permitir notificações do MeuDia</button>' : '')
+      + (c.off ? '' : '<button class="btn block" style="margin-top:8px" data-a="appAvOff">Desligar avisos</button>') + '</div>'); },
+  appAvOff: () => { extra().avOff = true; save(); closeModal(); nativeAvisos(); render(); toast('Avisos desligados.'); },
+});
+Object.assign(F, { appAvSet(f, d) { const ex = extra(); ex.dailyHour = d.manha || '08:00'; ex.nightHour = d.noite || '20:00'; ex.avAntes = +d.antes || 0; ex.avOff = false; save(); closeModal(); nativeAvisos(); render(); toast('🔔 Avisos salvos! ' + avResumo(), 6000); } });
 
 /* ---------- Lembrete na tela (com o MeuDia aberto) ---------- */
 function checkReminders() {
